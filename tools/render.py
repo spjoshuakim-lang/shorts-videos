@@ -4,6 +4,7 @@ Spec keys (see example_spec.json):
   topic, basis, value_fmt ("{v:,.1f}조" style), items [{name, value}] rank1 first (10 items, values > 0),
   hook_top, hook_lines [2 lines], hook_big, fact_title, fact_bars [{label, value, text}] (2 bars),
   fact_big, cta_top, source, disclaimer
+Optional (for English or other languages): reveal_text, cta_button, cta_lines [3 lines]
 """
 import json, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -96,7 +97,7 @@ def main(spec_path, out):
         scaled(img, W / 2, 720, S["hook_lines"][0], 84, WHITE, pop(t / 0.5))
         if t > 0.7: scaled(img, W / 2, 880, S["hook_lines"][1], 64, GRAY, pop((t - 0.7) / 0.4))
         if t > 1.3: scaled(img, W / 2, 1110, S["hook_big"], 230, RED, pop((t - 1.3) / 0.5))
-        if t > 2.2: center(d, 1420, f"{n}위부터 공개합니다", 56, GOLD)
+        if t > 2.2: center(d, 1420, S.get("reveal_text", f"{n}위부터 공개합니다"), 56, GOLD)
         return img
     EACH = 1.4
     def s2(t):
@@ -122,11 +123,12 @@ def main(spec_path, out):
         if t > 0.5:
             a = ease((t - 0.5) / 0.4); x0 = (W - 640) / 2; y0 = 760 + (1 - a) * 60
             d.rounded_rectangle([x0, y0, x0 + 640, y0 + 150], 75, fill=RED)
-            center(d, y0 + 30, "구독하고 받아보기", 66, WHITE)
+            center(d, y0 + 30, S.get("cta_button", "구독하고 받아보기"), 66, WHITE, maxw=600)
         if t > 1.1:
-            center(d, 1080, "차트로 보는 자세한 분석은", 52, GRAY, bold=False)
-            center(d, 1160, "네이버 검색", 60, WHITE)
-            center(d, 1250, "'주식의 원리'", 96, GOLD)
+            l1, l2, l3 = S.get("cta_lines", ["차트로 보는 자세한 분석은", "네이버 검색", "'주식의 원리'"])
+            center(d, 1080, l1, 52, GRAY, bold=False)
+            center(d, 1160, l2, 60, WHITE)
+            center(d, 1250, l3, 96, GOLD)
         center(d, 1700, S["source"], 34, GRAY, bold=False)
         center(d, 1750, S.get("disclaimer", "정보 제공 목적이며 투자 권유가 아닙니다"), 34, GRAY, bold=False)
         return img

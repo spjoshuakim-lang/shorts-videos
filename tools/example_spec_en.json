@@ -1,0 +1,77 @@
+{
+  "topic": "Korea's Biggest Companies",
+  "basis": "KOSPI market cap, close on Nov 18, 2026",
+  "value_fmt": "₩{v:,.0f}T",
+  "items": [
+    {
+      "name": "Samsung Electronics",
+      "value": 1138.3
+    },
+    {
+      "name": "SK hynix",
+      "value": 808.6
+    },
+    {
+      "name": "Samsung Elec. (Pref)",
+      "value": 126.8
+    },
+    {
+      "name": "SK Square",
+      "value": 93.5
+    },
+    {
+      "name": "LG Energy Solution",
+      "value": 71.4
+    },
+    {
+      "name": "Samsung Biologics",
+      "value": 63.2
+    },
+    {
+      "name": "Samsung Electro-Mech.",
+      "value": 60.5
+    },
+    {
+      "name": "KB Financial",
+      "value": 55.5
+    },
+    {
+      "name": "Hyundai Motor",
+      "value": 54.3
+    },
+    {
+      "name": "Samsung Life",
+      "value": 51.0
+    }
+  ],
+  "hook_top": "Korea's TOP 10 stocks",
+  "hook_lines": [
+    "Samsung + SK hynix",
+    "vs. the next 8 combined"
+  ],
+  "hook_big": "3.4x?!",
+  "reveal_text": "Counting down from #10",
+  "fact_title": "Side by side",
+  "fact_bars": [
+    {
+      "label": "#1 + #2 combined",
+      "value": 1946.9,
+      "text": "₩1,947T"
+    },
+    {
+      "label": "#3 to #10 combined",
+      "value": 576.2,
+      "text": "₩576T"
+    }
+  ],
+  "fact_big": "3.4x bigger",
+  "cta_top": "Which ranking next?",
+  "cta_button": "Subscribe",
+  "cta_lines": [
+    "New stock rankings",
+    "every single day",
+    "Don't miss one"
+  ],
+  "source": "Source: KOSPI market cap, close on Nov 18, 2026",
+  "disclaimer": "For information only. Not investment advice."
+}
