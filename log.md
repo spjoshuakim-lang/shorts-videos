@@ -4,4 +4,4 @@
 |---|---|---|---|---|---|
 | 2026-12-03 | 새벽(수동) | 코스피 시가총액 TOP 10 | 2026-11-18 | 합성 비트 | PMACj5w-bps |
 | 2026-12-03 | 아침(재실행) | 코스닥 시가총액 TOP 10 | 2026-12-01 | trap | dPqNKwQxBYs |
-| 2026-12-03 | EN 오전 | Biggest US-listed stocks TOP 10 (미국 상장 시총 TOP 10) | 2026-12-01 | house | 업로드중 |
+| 2026-12-03 | EN 오전 | Biggest US-listed stocks TOP 10 (미국 상장 시총 TOP 10) | 2026-12-01 | house | edBzEYceT84 |
