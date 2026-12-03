@@ -6,3 +6,4 @@
 | 2026-12-03 | 아침(재실행) | 코스닥 시가총액 TOP 10 | 2026-12-01 | trap | dPqNKwQxBYs |
 | 2026-12-03 | EN 오전 | Biggest US-listed stocks TOP 10 (미국 상장 시총 TOP 10) | 2026-12-01 | house | edBzEYceT84 |
 | 2026-12-03 | 점심 | 외국인 5거래일 순매수 TOP 10 (ETF 제외) | 2026-12-02 (5거래일 누적) | phonk | H-QXrvNOwD0 |
+| 2026-12-03 | EN 저녁 | Korea's biggest companies TOP 10 (한국 시총 TOP 10, 우선주 포함) | 2026-11-27 | jersey | 업로드중 |
