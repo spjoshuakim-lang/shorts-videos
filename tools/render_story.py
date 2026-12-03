@@ -188,13 +188,14 @@ def main(spec_path, vdir, out):
     # ---- reveal card used by s3/s4/s6 ----
     def reveal(img, s, t, big=False, rank_label=""):
         v = val(s); m = mult(s)
-        col = GOLD if big else MINT
+        col = (GOLD if big else MINT) if v >= inv else RED
         done_at = 0.3 + (1.6 if big else 1.2)
-        if big and t >= done_at:  # confetti, drawn behind everything else
+        if big and t >= done_at and val(s) >= inv:  # confetti, drawn behind everything else
             k = t - done_at
             for j in range(16):
                 rnd = random.Random(j); x = rnd.choice([rnd.uniform(40, 230), rnd.uniform(W - 230, W - 40)])
                 y = -60 + (k * rnd.uniform(450, 800) + rnd.uniform(0, 1500)) % 1650
+                if 820 < y < 1350: continue  # keep the amount card clear
                 paste_c(img, emoji(rnd.choice(["🎉", "✨", "💵", "🚀"]), rnd.randint(60, 95)), x, y)
         if rank_label: pill(img, W / 2, 190, rank_label, 44, (255, 255, 255, 40), WHITE)
         sc = pop(t / 0.45)
@@ -207,7 +208,7 @@ def main(spec_path, vdir, out):
         cur = inv + (v - inv) * p
         txt(img, W / 2, 1080, money_man(cur), 132 if big else 118, col, stroke=4, sfill=(0, 0, 0))
         if p >= 1:
-            pill(img, W / 2, 1220, f"약 {m:.1f}배", 60, col + (255,), NAVY)
+            pill(img, W / 2, 1220, f"약 {m:.1f}배" if m >= 1 else f"{(m - 1) * 100:.0f}%", 60, col + (255,), NAVY if m >= 1 else WHITE)
 
     def s3(t):
         img = BG2.copy(); reveal(img, ST[0], t, rank_label="첫 번째"); caption(img, CAP["v3"], t); return img
@@ -233,8 +234,13 @@ def main(spec_path, vdir, out):
         txt(img, W / 2, 300, S["compare_note"], 40, GRAY, bold=False)
         vmax = max(val(s) for s in ST)
         order = sorted(ST, key=val, reverse=True)
+        xb = 230 + int(700 * inv / vmax)  # principal marker
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        for yy in range(420, 480 + 290 * len(ST) - 120, 26): d.line([(xb, yy), (xb, yy + 13)], fill=(255, 255, 255, 140), width=3)
+        img.alpha_composite(lay)
+        txt(img, xb, 400, f"원금 {inv:,}만원", 30, GRAY, bold=False)
         for i, s in enumerate(order):
-            y = 480 + i * 290; v = val(s); col = GOLD if i == 0 else (MINT if i == 1 else (150, 170, 255))
+            y = 480 + i * 290; v = val(s); col = (GOLD if i == 0 else (MINT if i == 1 else (150, 170, 255))) if v >= inv else RED
             paste_c(img, emoji(s["emoji"], 110), 140, y + 40)
             txt(img, 230 + text_im(s["name"], 56, WHITE).width / 2, y, s["name"], 56, WHITE)
             bw = max(30, int(700 * v / vmax * ease((t - 0.15 * i) / 0.8)))
