@@ -4,7 +4,9 @@ Writes out_dir/video.mp4 (silent 1080x1920 30fps), out_dir/timeline.json (scene 
 and preview stills out_dir/p1.png ... p8.png (one per scene).
 
 spec keys:
-  hook_tag, hook_l1, hook_l2, hook_big, years ["2016","2026"], invest_man (amount in 만원, e.g. 1000)
+  hook_tag, hook_l1, hook_l2, hook_big, years ["2016","2026"], year_labels ["10년 전","오늘"],
+  buy_label ("2016년 말"), invest_man (amount in 만원, e.g. 1000)
+  voice: {v1: [spoken text in Hangul words, ASR reference text with digits], ... v8}  (used by tts_best.py)
   stocks: [{name, emoji, p0, p1, p0_text, p1_text}]  (order = reveal order, last one is the big reveal)
   lineup_title, suspense_text, compare_title, compare_note,
   cta_top, cta_lines [3], source, disclaimer
@@ -151,7 +153,7 @@ def main(spec_path, vdir, out):
             ImageDraw.Draw(lay).rounded_rectangle([x - 150, 330, x + 150, 392], 30, fill=RED + (255,))
             ImageDraw.Draw(lay).rectangle([x - 150, 362, x + 150, 392], fill=RED + (255,))
             img.alpha_composite(lay)
-            txt(img, x, 362, "10년 전" if i == 0 else "오늘", 30, WHITE)
+            txt(img, x, 362, S.get("year_labels", ["그때", "오늘"])[i], 30, WHITE)
             txt(img, x, 458, yr, 78, NAVY)
         arrow_x = 540 + 14 * math.sin(t * 6)
         paste_c(img, emoji("➡️", 90), arrow_x, 425)
@@ -170,7 +172,7 @@ def main(spec_path, vdir, out):
     def s2(t):
         img = BG2.copy()
         txt(img, W / 2, 200, S["lineup_title"], 72, WHITE)
-        txt(img, W / 2, 285, f"{S['years'][0]}년 말 · 각 {inv:,}만원씩 매수", 42, GRAY, bold=False)
+        txt(img, W / 2, 285, f"{S.get('buy_label', S['years'][0] + '년 말')} · 각 {inv:,}만원씩 매수", 42, GRAY, bold=False)
         for i, s in enumerate(ST):
             a = ease((t - 0.35 * i) / 0.35); y = 470 + i * 300 + (1 - a) * 80
             if a <= 0: continue
