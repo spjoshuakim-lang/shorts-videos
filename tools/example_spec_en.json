@@ -51,6 +51,8 @@
   ],
   "hook_big": "3.4x?!",
   "reveal_text": "Counting down from #10",
+  "rank_fmt": "#{r}",
+  "mystery_text": "And #1 is...",
   "fact_title": "Side by side",
   "fact_bars": [
     {
