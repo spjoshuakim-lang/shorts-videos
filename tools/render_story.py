@@ -11,7 +11,8 @@ spec keys:
   lineup_title, suspense_text, compare_title, compare_note,
   cta_top, cta_lines [3], source, disclaimer
   captions: {v1: "...", ... v8: "..."}  on-screen subtitle per narration line
-  theme: one of night, paper, neon, forest, sunset, kstock, ocean, gold (default night) - colors, background
+  theme: one of night, paper, neon, forest, sunset, kstock, ocean, gold, cherry, retro, mono, matrix, royal, pop,
+         space, autumn, blueprint, chalk (default night) - colors, background
          pattern, fonts, caption style, compare-chart layout and hook emoji all change with it.
          Rotate it every upload (see log.md). Quick preview without encoding: STILLS_ONLY=1 python3 render_story.py ...
 Scenes / voice files: s1 hook(v1) s2 lineup(v2) s3 stock0(v3) s4 stock1(v4) s5 suspense(v5)
@@ -125,6 +126,100 @@ THEMES = {
         hook_emoji=("👑", "💰"), chip=(232, 192, 92, 40), panel=(0, 0, 0, 140), card=(232, 192, 92, 16),
         card_line=(232, 192, 92, 90), num_stroke=(0, 0, 0), big_stroke=(50, 36, 0), cap_fg=(250, 244, 225),
         cap_bg=(0, 0, 0)),
+    "cherry": dict(fg=(74, 30, 52), sub=(150, 100, 124), hi=(226, 46, 108), up=(30, 146, 128), dn=(80, 110, 220),
+        cta=(226, 46, 108), ink=(255, 255, 255), third=(190, 130, 200),
+        bg1=((255, 242, 247), (250, 212, 228), [(880, 320, 300, (255, 255, 255), 150), (160, 1300, 320, (255, 170, 200), 90)]),
+        bg2=((255, 246, 250), (246, 222, 234), [(150, 300, 260, (255, 200, 220), 90)]),
+        bgr=((255, 232, 240), (255, 196, 216), [(540, 760, 460, (255, 255, 255), 160)]),
+        bgs=((226, 196, 210), (196, 166, 182), [(540, 760, 260, (255, 255, 255), 110)]),
+        pattern="petals", pat_col=(255, 140, 180), cap="box", compare="columns", serif=False,
+        hook_emoji=("🌸", "💰"), chip=(120, 40, 80, 26), panel=(255, 255, 255, 220), card=(255, 255, 255, 170),
+        card_line=(226, 46, 108, 60), num_stroke=(255, 255, 255), big_stroke=(255, 255, 255), cap_fg=(255, 255, 255),
+        cap_bg=(120, 40, 80)),
+    "retro": dict(fg=(255, 240, 212), sub=(214, 186, 150), hi=(255, 176, 40), up=(120, 206, 176), dn=(236, 84, 60),
+        cta=(226, 92, 40), ink=(50, 26, 10), third=(236, 130, 90),
+        bg1=((70, 40, 22), (30, 17, 9), [(540, 500, 340, (255, 140, 40), 80)]),
+        bg2=((58, 36, 22), (26, 16, 9), [(880, 300, 260, (255, 176, 40), 60)]),
+        bgr=((96, 48, 14), (34, 16, 6), [(540, 760, 460, (255, 176, 40), 120)]),
+        bgs=((20, 12, 6), (6, 4, 2), [(540, 760, 260, (140, 90, 40), 90)]),
+        pattern="stripes", pat_col=(255, 176, 40), cap="tape", compare="bars", serif=True,
+        hook_emoji=("📺", "💵"), chip=(255, 240, 212, 36), panel=(0, 0, 0, 110), card=(255, 240, 212, 20),
+        card_line=(255, 176, 40, 80), num_stroke=(40, 20, 6), big_stroke=(60, 24, 0), cap_fg=(50, 26, 10),
+        cap_bg=(255, 176, 40)),
+    "mono": dict(fg=(20, 22, 28), sub=(105, 110, 120), hi=(255, 92, 0), up=(40, 44, 56), dn=(40, 100, 230),
+        cta=(20, 22, 28), ink=(255, 255, 255), third=(150, 155, 165),
+        bg1=((250, 250, 251), (228, 230, 235), []), bg2=((246, 247, 249), (232, 234, 238), []),
+        bgr=((255, 246, 238), (250, 228, 210), [(540, 760, 420, (255, 200, 150), 70)]),
+        bgs=((210, 212, 218), (180, 182, 190), []),
+        pattern="minimal", pat_col=(20, 22, 28), cap="box", compare="columns", serif=False,
+        hook_emoji=("🧊", "💵"), chip=(20, 22, 28, 22), panel=(255, 255, 255, 230), card=(255, 255, 255, 200),
+        card_line=(20, 22, 28, 40), num_stroke=(255, 255, 255), big_stroke=(255, 255, 255), cap_fg=(255, 255, 255),
+        cap_bg=(20, 22, 28)),
+    "matrix": dict(fg=(214, 255, 224), sub=(96, 176, 118), hi=(0, 255, 120), up=(170, 255, 210), dn=(255, 96, 96),
+        cta=(0, 170, 80), ink=(0, 20, 8), third=(110, 200, 150),
+        bg1=((0, 14, 6), (0, 0, 0), [(540, 400, 300, (0, 200, 90), 50)]), bg2=((0, 10, 4), (0, 0, 0), []),
+        bgr=((0, 30, 12), (0, 2, 1), [(540, 760, 460, (0, 255, 120), 80)]), bgs=((0, 4, 2), (0, 0, 0), []),
+        pattern="code", pat_col=(0, 255, 120), cap="tape", compare="bars", serif=False,
+        hook_emoji=("🖥️", "💸"), chip=(0, 255, 120, 30), panel=(0, 0, 0, 170), card=(0, 255, 120, 14),
+        card_line=(0, 255, 120, 90), num_stroke=(0, 0, 0), big_stroke=(0, 40, 10), cap_fg=(0, 20, 8),
+        cap_bg=(0, 255, 120)),
+    "royal": dict(fg=(255, 250, 255), sub=(200, 180, 225), hi=(255, 212, 80), up=(130, 220, 255), dn=(255, 104, 124),
+        cta=(150, 60, 220), ink=(40, 10, 60), third=(230, 160, 255),
+        bg1=((48, 14, 82), (14, 4, 28), [(540, 300, 320, (170, 80, 255), 90)]),
+        bg2=((40, 12, 70), (12, 4, 24), [(150, 1300, 300, (255, 212, 80), 45)]),
+        bgr=((70, 20, 90), (18, 4, 26), [(540, 760, 460, (255, 212, 80), 110)]),
+        bgs=((14, 4, 22), (4, 1, 8), [(540, 760, 260, (120, 60, 180), 90)]),
+        pattern="diamonds", pat_col=(255, 212, 80), cap="stroke", compare="columns", serif=True,
+        hook_emoji=("🏆", "💎"), chip=(255, 255, 255, 34), panel=(20, 0, 40, 140), card=(255, 255, 255, 18),
+        card_line=(255, 212, 80, 80), num_stroke=(30, 0, 50), big_stroke=(60, 20, 0), cap_fg=(255, 255, 255),
+        cap_bg=(40, 8, 60)),
+    "pop": dict(fg=(20, 20, 24), sub=(90, 70, 30), hi=(230, 30, 90), up=(0, 120, 200), dn=(120, 60, 200),
+        cta=(230, 30, 90), ink=(255, 255, 255), third=(40, 40, 50),
+        bg1=((255, 222, 40), (255, 170, 0), []), bg2=((255, 236, 120), (255, 200, 60), []),
+        bgr=((255, 120, 170), (240, 60, 120), [(540, 760, 460, (255, 230, 120), 120)]),
+        bgs=((236, 196, 70), (196, 146, 36), []),
+        pattern="halftone", pat_col=(20, 20, 24), cap="box", compare="bars", serif=False,
+        hook_emoji=("🎯", "💵"), chip=(20, 20, 24, 40), panel=(255, 255, 255, 235), card=(255, 255, 255, 190),
+        card_line=(20, 20, 24, 255), num_stroke=(255, 255, 255), big_stroke=(255, 255, 255), cap_fg=(255, 255, 255),
+        cap_bg=(20, 20, 24)),
+    "space": dict(fg=(245, 248, 255), sub=(160, 172, 210), hi=(255, 186, 84), up=(130, 200, 255), dn=(255, 104, 124),
+        cta=(90, 90, 255), ink=(10, 10, 30), third=(200, 160, 255),
+        bg1=((10, 10, 34), (0, 0, 6), [(260, 420, 320, (110, 60, 220), 90), (860, 1150, 300, (40, 120, 255), 80)]),
+        bg2=((6, 8, 28), (0, 0, 6), [(860, 300, 260, (80, 60, 200), 70)]),
+        bgr=((26, 14, 46), (2, 2, 8), [(540, 760, 460, (255, 170, 80), 90), (200, 400, 220, (120, 80, 255), 80)]),
+        bgs=((2, 2, 8), (0, 0, 2), []),
+        pattern="stars", pat_col=(255, 255, 255), cap="box", compare="columns", serif=False,
+        hook_emoji=("🪐", "💰"), chip=(255, 255, 255, 30), panel=(0, 0, 20, 140), card=(255, 255, 255, 16),
+        card_line=(130, 200, 255, 70), num_stroke=(0, 0, 0), big_stroke=(60, 30, 0), cap_fg=(255, 255, 255),
+        cap_bg=(16, 16, 50)),
+    "autumn": dict(fg=(255, 246, 232), sub=(230, 196, 170), hi=(255, 204, 72), up=(186, 232, 124), dn=(255, 112, 92),
+        cta=(214, 80, 30), ink=(60, 24, 6), third=(240, 150, 90),
+        bg1=((128, 54, 22), (42, 16, 8), [(880, 320, 300, (255, 150, 40), 90)]),
+        bg2=((96, 44, 22), (34, 14, 8), [(160, 1300, 300, (255, 120, 40), 70)]),
+        bgr=((150, 70, 16), (46, 18, 6), [(540, 760, 460, (255, 204, 72), 120)]),
+        bgs=((26, 10, 4), (8, 3, 1), [(540, 760, 260, (150, 70, 30), 90)]),
+        pattern="leaves", pat_col=(255, 255, 255), cap="stroke", compare="bars", serif=False,
+        hook_emoji=("🍁", "💰"), chip=(255, 255, 255, 36), panel=(30, 10, 0, 120), card=(255, 255, 255, 22),
+        card_line=(255, 204, 72, 70), num_stroke=(50, 20, 0), big_stroke=(70, 30, 0), cap_fg=(255, 255, 255),
+        cap_bg=(60, 20, 4)),
+    "blueprint": dict(fg=(255, 255, 255), sub=(176, 206, 245), hi=(255, 230, 80), up=(140, 232, 255), dn=(255, 128, 128),
+        cta=(255, 120, 60), ink=(8, 34, 90), third=(200, 220, 255),
+        bg1=((22, 72, 156), (8, 36, 96), []), bg2=((18, 64, 146), (8, 32, 88), []),
+        bgr=((30, 82, 170), (10, 40, 104), [(540, 760, 460, (120, 190, 255), 90)]),
+        bgs=((8, 30, 76), (4, 16, 44), []),
+        pattern="blueprint", pat_col=(255, 255, 255), cap="box", compare="columns", serif=False,
+        hook_emoji=("📐", "💵"), chip=(255, 255, 255, 36), panel=(4, 24, 70, 150), card=(255, 255, 255, 18),
+        card_line=(255, 255, 255, 90), num_stroke=(4, 24, 70), big_stroke=(4, 24, 70), cap_fg=(255, 255, 255),
+        cap_bg=(4, 24, 70)),
+    "chalk": dict(fg=(244, 244, 236), sub=(180, 184, 176), hi=(255, 232, 120), up=(150, 222, 255), dn=(255, 156, 150),
+        cta=(230, 110, 90), ink=(40, 44, 40), third=(255, 190, 220),
+        bg1=((54, 60, 62), (32, 36, 38), []), bg2=((50, 56, 58), (30, 34, 36), []),
+        bgr=((62, 66, 60), (34, 36, 32), [(540, 760, 420, (255, 232, 120), 60)]),
+        bgs=((24, 26, 28), (10, 11, 12), []),
+        pattern="chalk", pat_col=(255, 255, 255), cap="stroke", compare="bars", serif=False,
+        hook_emoji=("✏️", "💰"), chip=(255, 255, 255, 30), panel=(0, 0, 0, 80), card=(255, 255, 255, 16),
+        card_line=(255, 255, 255, 70), num_stroke=(30, 34, 36), big_stroke=(30, 34, 36), cap_fg=(255, 255, 255),
+        cap_bg=(30, 34, 36)),
 }
 T = THEMES["night"]
 def apply_theme(name):
@@ -242,6 +337,59 @@ def make_bg(spec, chart=True, seed=0):
         for x in range(-H, W, 90): d.line([(x, H), (x + H, 0)], fill=pc + (12,), width=2)
         d.rectangle([30, 30, W - 30, H - 30], outline=pc + (70,), width=3)
         d.rectangle([44, 44, W - 44, H - 44], outline=pc + (35,), width=1)
+    elif pat == "petals":
+        for i in range(70):
+            x, y, r = rnd.uniform(0, W), rnd.uniform(0, H), rnd.uniform(6, 16)
+            d.ellipse([x - r, y - r * 0.6, x + r, y + r * 0.6], fill=pc + (rnd.randint(30, 70),))
+        for i in range(6):
+            x, y = rnd.uniform(60, W - 60), rnd.uniform(1600, H - 40)
+            for k in range(5):
+                a = k * 2 * math.pi / 5; px, py = x + 18 * math.cos(a), y + 18 * math.sin(a)
+                d.ellipse([px - 14, py - 14, px + 14, py + 14], fill=pc + (60,))
+    elif pat == "stripes":  # 70s rainbow stripes
+        for k, c in enumerate([(255, 176, 40), (236, 120, 40), (214, 70, 40), (140, 60, 30)]):
+            d.rectangle([0, 1800 + k * 28, W, 1822 + k * 28], fill=c + (120,))
+            d.rectangle([0, 60 + k * 18, W, 70 + k * 18], fill=c + (70,))
+    elif pat == "minimal":
+        d.line([(60, 60), (60, H - 60)], fill=pc + (40,), width=2); d.line([(60, H - 60), (W - 60, H - 60)], fill=pc + (40,), width=2)
+        for y in range(160, H - 60, 100): d.line([(60, y), (78, y)], fill=pc + (40,), width=2)
+    elif pat == "code":  # falling digits
+        fm = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", 26)
+        for x in range(12, W, 34):
+            y0 = rnd.uniform(-400, H); n = rnd.randint(8, 26)
+            for k in range(n):
+                d.text((x, y0 + k * 30), rnd.choice("0123456789$%+-"), font=fm, fill=pc + (int(10 + 60 * k / n),))
+    elif pat == "diamonds":
+        for yy in range(0, H + 120, 120):
+            for xx in range(0, W + 120, 120):
+                cx = xx + (60 if (yy // 120) % 2 else 0)
+                d.polygon([(cx, yy - 50), (cx + 50, yy), (cx, yy + 50), (cx - 50, yy)], outline=pc + (44,), width=2)
+    elif pat == "halftone":  # pop-art dots, bigger toward bottom-right
+        for yy in range(0, H, 34):
+            for xx in range(0, W, 34):
+                r = 2 + 9 * max(0, (xx / W + yy / H) - 0.9)
+                if r > 2.2: d.ellipse([xx - r, yy - r, xx + r, yy + r], fill=pc + (40,))
+    elif pat == "stars":
+        for i in range(160):
+            x, y, r = rnd.uniform(0, W), rnd.uniform(0, H), rnd.choice([1, 1, 2, 2, 3])
+            d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, rnd.randint(50, 170)))
+        d.ellipse([-120, 1640, 260, 2020], fill=(140, 110, 220, 70))
+        d.ellipse([-260, 1790, 400, 1870], outline=(220, 200, 255, 80), width=5)
+    elif pat == "leaves":
+        for i in range(14):
+            paste_c(lay, emoji(rnd.choice(["🍁", "🍂"]), rnd.randint(50, 90)), rnd.uniform(0, W), rnd.uniform(0, H), alpha=0.5)
+    elif pat == "blueprint":
+        for y in range(0, H, 40): d.line([(0, y), (W, y)], fill=pc + (40 if y % 200 == 0 else 16,))
+        for x in range(0, W, 40): d.line([(x, 0), (x, H)], fill=pc + (40 if x % 200 == 0 else 16,))
+        d.ellipse([W - 260, 1600, W + 100, 1960], outline=pc + (50,), width=3)
+        d.line([(80, 1820), (520, 1820)], fill=pc + (60,), width=2)
+        for x in (80, 520): d.line([(x, 1800), (x, 1840)], fill=pc + (60,), width=2)
+    elif pat == "chalk":
+        for i in range(10):
+            x, y = rnd.uniform(0, W), rnd.uniform(0, H); glow(img, x, y, rnd.uniform(80, 200), (255, 255, 255), 14)
+        for i in range(60):
+            x, y = rnd.uniform(0, W), rnd.uniform(0, H); a = rnd.uniform(0, math.pi)
+            d.line([(x, y), (x + 40 * math.cos(a), y + 40 * math.sin(a))], fill=pc + (rnd.randint(22, 48),), width=3)
     elif pat == "candles":  # faint candlestick chart (KR colors: red up, blue down)
         for y in range(0, H, 160): d.line([(0, y), (W, y)], fill=pc + (8,))
         p = 1500
