@@ -11,6 +11,9 @@ spec keys:
   lineup_title, suspense_text, compare_title, compare_note,
   cta_top, cta_lines [3], source, disclaimer
   captions: {v1: "...", ... v8: "..."}  on-screen subtitle per narration line
+  theme: one of night, paper, neon, forest, sunset, kstock, ocean, gold (default night) - colors, background
+         pattern, fonts, caption style, compare-chart layout and hook emoji all change with it.
+         Rotate it every upload (see log.md). Quick preview without encoding: STILLS_ONLY=1 python3 render_story.py ...
 Scenes / voice files: s1 hook(v1) s2 lineup(v2) s3 stock0(v3) s4 stock1(v4) s5 suspense(v5)
                       s6 big reveal(v6) s7 compare(v7) s8 cta(v8)
 """
@@ -21,14 +24,115 @@ W, H, FPS = 1080, 1920, 30
 FB = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 FR = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
 FE = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
+FSB = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Black.ttc"
+FSR = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Medium.ttc"
+SERIF = False
 _fc = {}
 def font(size, bold=True):
-    k = (size, bold)
-    if k not in _fc: _fc[k] = ImageFont.truetype(FB if bold else FR, size, index=1)
+    k = (size, bold, SERIF)
+    if k not in _fc:
+        f = (FSB if bold else FSR) if SERIF else (FB if bold else FR)
+        _fc[k] = ImageFont.truetype(f, size, index=1)
     return _fc[k]
 
 WHITE, GRAY, GOLD, RED, MINT = (250, 250, 255), (175, 180, 205), (255, 202, 58), (255, 84, 98), (60, 230, 170)
 NAVY = (14, 18, 40)
+DARK = (14, 18, 40)  # always-dark text on white calendar chips
+
+# ---------------- visual themes (spec["theme"]) ----------------
+# fg/sub: main/secondary text, hi: big-reveal & highlight, up: normal gain, dn: loss, cta: subscribe pill,
+# ink: text drawn on hi/up-colored pills, bg1 hook+compare, bg2 lineup/reveals/cta, bgr big reveal, bgs suspense
+# (each bg = top, bottom, [(x, y, r, color, alpha)]), pattern: chart|grid|dots|neon|rays|candles,
+# cap: stroke|box|tape, compare: bars|columns, hook_emoji: two emoji for the hook scene
+THEMES = {
+    "night": dict(fg=(250, 250, 255), sub=(175, 180, 205), hi=(255, 202, 58), up=(60, 230, 170), dn=(255, 84, 98),
+        cta=(255, 84, 98), ink=(14, 18, 40), third=(150, 170, 255),
+        bg1=((22, 16, 58), (8, 10, 28), [(240, 380, 300, (120, 70, 255), 110), (900, 1250, 340, (255, 170, 40), 110)]),
+        bg2=((10, 26, 52), (6, 10, 24), [(880, 300, 280, (40, 140, 255), 110), (150, 1300, 300, (60, 230, 170), 110)]),
+        bgr=((44, 24, 6), (12, 8, 4), [(540, 760, 460, (255, 190, 40), 110), (180, 1500, 260, (255, 90, 60), 110)]),
+        bgs=((6, 6, 14), (2, 2, 6), [(540, 760, 260, (90, 90, 140), 110)]),
+        pattern="chart", pat_col=(255, 255, 255), cap="stroke", compare="bars", serif=False,
+        hook_emoji=("💰", "💸"), chip=(255, 255, 255, 40), panel=(0, 0, 0, 90), card=(255, 255, 255, 22),
+        card_line=(255, 255, 255, 50), num_stroke=(0, 0, 0), big_stroke=(60, 30, 0), cap_fg=(250, 250, 255),
+        cap_bg=(10, 10, 25)),
+    "paper": dict(fg=(28, 30, 48), sub=(100, 100, 115), hi=(212, 36, 48), up=(18, 128, 96), dn=(40, 92, 205),
+        cta=(212, 36, 48), ink=(255, 255, 255), third=(120, 110, 160),
+        bg1=((250, 245, 232), (234, 224, 204), [(880, 300, 300, (255, 190, 120), 70)]),
+        bg2=((246, 242, 234), (228, 222, 210), [(150, 1300, 300, (150, 200, 190), 60)]),
+        bgr=((255, 238, 205), (240, 214, 168), [(540, 760, 460, (255, 170, 90), 90)]),
+        bgs=((214, 206, 190), (184, 176, 160), [(540, 760, 260, (255, 255, 255), 90)]),
+        pattern="grid", pat_col=(60, 60, 80), cap="box", compare="columns", serif=True,
+        hook_emoji=("📰", "💵"), chip=(28, 30, 48, 30), panel=(255, 255, 255, 215), card=(255, 255, 255, 170),
+        card_line=(28, 30, 48, 45), num_stroke=(255, 255, 255), big_stroke=(255, 255, 255), cap_fg=(255, 255, 255),
+        cap_bg=(28, 30, 48)),
+    "neon": dict(fg=(255, 255, 255), sub=(165, 172, 215), hi=(0, 238, 255), up=(200, 130, 255), dn=(255, 70, 110),
+        cta=(255, 40, 200), ink=(6, 4, 22), third=(255, 120, 220),
+        bg1=((10, 4, 26), (2, 2, 8), [(200, 350, 280, (255, 40, 200), 120), (900, 1200, 320, (0, 200, 255), 110)]),
+        bg2=((6, 8, 26), (0, 0, 6), [(900, 300, 260, (0, 200, 255), 100), (150, 1250, 300, (160, 60, 255), 110)]),
+        bgr=((30, 0, 36), (6, 0, 12), [(540, 760, 460, (255, 40, 200), 120), (540, 1450, 300, (0, 230, 255), 90)]),
+        bgs=((4, 2, 10), (0, 0, 2), [(540, 760, 260, (150, 60, 255), 90)]),
+        pattern="neon", pat_col=(255, 60, 220), cap="tape", compare="columns", serif=False,
+        hook_emoji=("🚀", "💎"), chip=(255, 255, 255, 36), panel=(0, 0, 0, 140), card=(255, 255, 255, 18),
+        card_line=(0, 238, 255, 90), num_stroke=(0, 0, 0), big_stroke=(40, 0, 60), cap_fg=(6, 4, 22),
+        cap_bg=(0, 238, 255)),
+    "forest": dict(fg=(245, 255, 248), sub=(165, 205, 188), hi=(190, 255, 90), up=(90, 215, 255), dn=(255, 112, 100),
+        cta=(26, 168, 100), ink=(8, 34, 22), third=(255, 214, 120),
+        bg1=((8, 44, 32), (2, 14, 10), [(240, 380, 300, (60, 230, 140), 100), (900, 1250, 320, (200, 255, 120), 80)]),
+        bg2=((8, 34, 42), (2, 12, 14), [(880, 300, 280, (40, 200, 200), 90), (150, 1300, 300, (60, 230, 140), 90)]),
+        bgr=((36, 48, 8), (8, 14, 4), [(540, 760, 460, (190, 255, 90), 100), (180, 1500, 260, (255, 210, 60), 90)]),
+        bgs=((4, 12, 8), (1, 4, 3), [(540, 760, 260, (60, 140, 100), 100)]),
+        pattern="dots", pat_col=(200, 255, 220), cap="box", compare="bars", serif=False,
+        hook_emoji=("🌱", "💵"), chip=(255, 255, 255, 36), panel=(0, 0, 0, 100), card=(255, 255, 255, 20),
+        card_line=(190, 255, 90, 60), num_stroke=(0, 0, 0), big_stroke=(20, 50, 0), cap_fg=(255, 255, 255),
+        cap_bg=(4, 20, 12)),
+    "sunset": dict(fg=(255, 255, 255), sub=(255, 222, 232), hi=(255, 236, 110), up=(140, 255, 220), dn=(130, 205, 255),
+        cta=(255, 70, 110), ink=(70, 20, 60), third=(255, 190, 150),
+        bg1=((246, 110, 84), (86, 30, 104), [(540, 520, 360, (255, 210, 90), 120)]),
+        bg2=((126, 52, 146), (40, 18, 70), [(880, 300, 280, (255, 120, 150), 100), (150, 1300, 300, (255, 170, 80), 80)]),
+        bgr=((255, 140, 60), (140, 36, 70), [(540, 760, 460, (255, 230, 120), 130)]),
+        bgs=((40, 14, 40), (10, 4, 14), [(540, 760, 260, (200, 80, 120), 100)]),
+        pattern="rays", pat_col=(255, 255, 255), cap="stroke", compare="columns", serif=False,
+        hook_emoji=("⏰", "💰"), chip=(255, 255, 255, 50), panel=(40, 10, 40, 120), card=(255, 255, 255, 30),
+        card_line=(255, 255, 255, 70), num_stroke=(70, 20, 60), big_stroke=(90, 20, 60), cap_fg=(255, 255, 255),
+        cap_bg=(70, 16, 60)),
+    "kstock": dict(fg=(240, 242, 246), sub=(150, 156, 168), hi=(255, 72, 80), up=(255, 140, 110), dn=(70, 145, 255),
+        cta=(255, 72, 80), ink=(255, 255, 255), third=(200, 205, 215),
+        bg1=((22, 24, 30), (8, 9, 12), [(900, 300, 260, (255, 72, 80), 60)]),
+        bg2=((18, 20, 26), (7, 8, 11), [(150, 1300, 300, (70, 145, 255), 50)]),
+        bgr=((44, 10, 14), (12, 4, 6), [(540, 760, 460, (255, 60, 70), 110)]),
+        bgs=((6, 6, 8), (2, 2, 3), [(540, 760, 260, (120, 120, 140), 80)]),
+        pattern="candles", pat_col=(255, 255, 255), cap="box", compare="bars", serif=False,
+        hook_emoji=("📈", "🕰️"), chip=(255, 255, 255, 30), panel=(0, 0, 0, 120), card=(255, 255, 255, 16),
+        card_line=(255, 255, 255, 40), num_stroke=(0, 0, 0), big_stroke=(60, 0, 0), cap_fg=(255, 255, 255),
+        cap_bg=(0, 0, 0)),
+    "ocean": dict(fg=(12, 36, 80), sub=(80, 100, 140), hi=(255, 84, 56), up=(0, 140, 200), dn=(70, 100, 220),
+        cta=(0, 118, 220), ink=(255, 255, 255), third=(120, 140, 190),
+        bg1=((236, 246, 255), (196, 222, 250), [(880, 320, 300, (255, 255, 255), 140), (180, 1300, 320, (120, 200, 255), 80)]),
+        bg2=((240, 248, 255), (206, 228, 250), [(150, 300, 260, (255, 255, 255), 140)]),
+        bgr=((255, 240, 230), (255, 208, 186), [(540, 760, 460, (255, 255, 255), 150)]),
+        bgs=((190, 210, 232), (156, 178, 206), [(540, 760, 260, (255, 255, 255), 110)]),
+        pattern="waves", pat_col=(0, 100, 200), cap="stroke", compare="bars", serif=False,
+        hook_emoji=("🧭", "💵"), chip=(12, 36, 80, 28), panel=(255, 255, 255, 220), card=(255, 255, 255, 170),
+        card_line=(12, 36, 80, 40), num_stroke=(255, 255, 255), big_stroke=(255, 255, 255), cap_fg=(12, 36, 80),
+        cap_bg=(255, 255, 255)),
+    "gold": dict(fg=(250, 244, 225), sub=(182, 170, 142), hi=(232, 192, 92), up=(214, 216, 222), dn=(222, 92, 82),
+        cta=(186, 146, 56), ink=(24, 18, 8), third=(196, 136, 90),
+        bg1=((24, 21, 16), (4, 4, 3), [(540, 300, 320, (232, 192, 92), 60)]),
+        bg2=((18, 17, 15), (3, 3, 3), [(900, 1300, 300, (232, 192, 92), 45)]),
+        bgr=((40, 32, 14), (6, 5, 2), [(540, 760, 460, (240, 200, 100), 110)]),
+        bgs=((6, 6, 5), (1, 1, 1), [(540, 760, 260, (120, 100, 60), 80)]),
+        pattern="diagonal", pat_col=(232, 192, 92), cap="stroke", compare="columns", serif=True,
+        hook_emoji=("👑", "💰"), chip=(232, 192, 92, 40), panel=(0, 0, 0, 140), card=(232, 192, 92, 16),
+        card_line=(232, 192, 92, 90), num_stroke=(0, 0, 0), big_stroke=(50, 36, 0), cap_fg=(250, 244, 225),
+        cap_bg=(0, 0, 0)),
+}
+T = THEMES["night"]
+def apply_theme(name):
+    global T, WHITE, GRAY, GOLD, RED, MINT, NAVY, SERIF
+    if name not in THEMES: sys.exit(f"unknown theme {name}; choose from {', '.join(THEMES)}")
+    T = THEMES[name]
+    WHITE, GRAY, GOLD, MINT, RED, NAVY, SERIF = T["fg"], T["sub"], T["hi"], T["up"], T["dn"], T["ink"], T["serif"]
+    _fc.clear(); _tc.clear()
 
 def ease(t): t = max(0., min(1., t)); return 1 - (1 - t) ** 3
 def pop(t):
@@ -87,20 +191,71 @@ def glow(img, cx, cy, r, col, a=110):
     ImageDraw.Draw(lay).ellipse([cx - r, cy - r, cx + r, cy + r], fill=col + (a,))
     img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(r / 2.2)))
 
-def make_bg(top, bot, glows, chart=True, seed=0):
+def make_bg(spec, chart=True, seed=0):
+    top, bot, glows = spec
     img = gradient(top, bot).convert("RGBA")
-    for g in glows: glow(img, *g)
-    if chart:  # faint rising chart line + grid
-        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-        for y in range(0, H, 120): d.line([(0, y), (W, y)], fill=(255, 255, 255, 10))
-        rnd = random.Random(seed); pts = []; y = 1500
+    for x, y, r, c, a in glows: glow(img, x, y, r, c, a)
+    if not chart: return img
+    pat, pc = T["pattern"], T["pat_col"]
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); rnd = random.Random(seed)
+    if pat == "chart":  # faint rising chart line + grid
+        for y in range(0, H, 120): d.line([(0, y), (W, y)], fill=pc + (10,))
+        pts = []; y = 1500
         for x in range(-20, W + 60, 60):
             y -= rnd.uniform(-35, 70); pts.append((x, y))
-        d.line(pts, fill=(255, 255, 255, 28), width=8, joint="curve")
-        img.alpha_composite(lay)
+        d.line(pts, fill=pc + (28,), width=8, joint="curve")
+    elif pat == "grid":  # graph paper + hand-drawn trend line
+        for y in range(0, H, 54): d.line([(0, y), (W, y)], fill=pc + (16 if y % 270 else 30,))
+        for x in range(0, W, 54): d.line([(x, 0), (x, H)], fill=pc + (16 if x % 270 else 30,))
+        pts = []; y = 1650
+        for x in range(-20, W + 80, 80):
+            y -= rnd.uniform(-30, 80); pts.append((x, y))
+        d.line(pts, fill=(212, 36, 48, 40), width=6, joint="curve")
+    elif pat == "dots":
+        for yy in range(30, H, 60):
+            for xx in range(30 + (30 if (yy // 60) % 2 else 0), W, 60):
+                d.ellipse([xx - 4, yy - 4, xx + 4, yy + 4], fill=pc + (22,))
+    elif pat == "neon":  # synthwave perspective floor + horizon
+        hy = 1380
+        d.line([(0, hy), (W, hy)], fill=pc + (90,), width=3)
+        for i in range(-12, 13): d.line([(W / 2 + i * 30, hy), (W / 2 + i * 260, H)], fill=pc + (55,), width=2)
+        k = 0
+        while True:
+            yy = hy + 8 * (1.45 ** k); k += 1
+            if yy > H: break
+            d.line([(0, yy), (W, yy)], fill=pc + (55,), width=2)
+        for i in range(40):
+            x, y = rnd.uniform(0, W), rnd.uniform(0, hy - 100); s = rnd.choice([2, 3, 4])
+            d.ellipse([x - s, y - s, x + s, y + s], fill=(255, 255, 255, rnd.randint(40, 120)))
+    elif pat == "rays":  # soft sunburst
+        cx, cy = W / 2, 760
+        for i in range(24):
+            if i % 2: continue
+            a0, a1 = i * math.pi / 12, (i + 1) * math.pi / 12
+            d.polygon([(cx, cy), (cx + 2600 * math.cos(a0), cy + 2600 * math.sin(a0)),
+                       (cx + 2600 * math.cos(a1), cy + 2600 * math.sin(a1))], fill=pc + (14,))
+    elif pat == "waves":
+        for k in range(9):
+            y0 = 1200 + k * 90; pts = [(x, y0 + 26 * math.sin(x / 120 + k)) for x in range(-20, W + 40, 20)]
+            d.line(pts, fill=pc + (18 + k * 3,), width=4, joint="curve")
+    elif pat == "diagonal":  # thin art-deco diagonals + frame
+        for x in range(-H, W, 90): d.line([(x, H), (x + H, 0)], fill=pc + (12,), width=2)
+        d.rectangle([30, 30, W - 30, H - 30], outline=pc + (70,), width=3)
+        d.rectangle([44, 44, W - 44, H - 44], outline=pc + (35,), width=1)
+    elif pat == "candles":  # faint candlestick chart (KR colors: red up, blue down)
+        for y in range(0, H, 160): d.line([(0, y), (W, y)], fill=pc + (8,))
+        p = 1500
+        for x in range(30, W, 46):
+            o = p; c = o - rnd.uniform(-60, 85); hi_, lo_ = min(o, c) - rnd.uniform(10, 50), max(o, c) + rnd.uniform(10, 50)
+            col = (255, 72, 80, 46) if c < o else (70, 145, 255, 46)
+            d.line([(x, hi_), (x, lo_)], fill=col, width=3)
+            d.rectangle([x - 13, min(o, c), x + 13, max(o, c) + 2], fill=col)
+            p = c
+    img.alpha_composite(lay)
     return img
 
-def card(img, box, fill=(255, 255, 255, 22), outline=(255, 255, 255, 50), r=44, width=3):
+def card(img, box, fill=None, outline=None, r=44, width=3):
+    fill = T["card"] if fill is None else fill; outline = T["card_line"] if outline is None else outline
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(lay).rounded_rectangle(box, r, fill=fill, outline=outline, width=width)
     img.alpha_composite(lay)
@@ -122,10 +277,18 @@ def money_man(v):  # v in 만원 -> "2억 9,911만원" / "5,577만원"
 def caption(img, text, t):
     if not text: return
     a = ease(t / 0.15)
-    lines = text.split("\n")
+    lines = text.split("\n"); st = T["cap"]
     for i, ln in enumerate(lines):
-        txt(img, W / 2, 1490 + i * 78 - (len(lines) - 1) * 39, ln, 56, WHITE, alpha=a,
-            stroke=7, sfill=(10, 10, 25), maxw=W - 120)
+        y = 1490 + i * 78 - (len(lines) - 1) * 39
+        if st == "stroke":
+            txt(img, W / 2, y, ln, 56, T["cap_fg"], alpha=a, stroke=7, sfill=T["cap_bg"], maxw=W - 120)
+        else:  # box: dark rounded box per line / tape: accent highlighter strip per line
+            im = text_im(ln, 56, T["cap_fg"], maxw=W - 160)
+            w2, h2 = im.width / 2 + 22, 40
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            ImageDraw.Draw(lay).rounded_rectangle([W / 2 - w2, y - h2, W / 2 + w2, y + h2], 16 if st == "box" else 4,
+                                                  fill=T["cap_bg"] + (int((215 if st == "box" else 255) * a),))
+            img.alpha_composite(lay); paste_c(img, im, W / 2, y, alpha=a)
 
 def main(spec_path, vdir, out):
     S = json.load(open(spec_path, encoding="utf-8")); os.makedirs(out, exist_ok=True)
@@ -136,10 +299,11 @@ def main(spec_path, vdir, out):
     for k in ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8"]:
         with wave.open(f"{vdir}/{k}.wav") as w: vlen[k] = w.getnframes() / w.getframerate()
 
-    BG1 = make_bg((22, 16, 58), (8, 10, 28), [(240, 380, 300, (120, 70, 255)), (900, 1250, 340, (255, 170, 40))], seed=1)
-    BG2 = make_bg((10, 26, 52), (6, 10, 24), [(880, 300, 280, (40, 140, 255)), (150, 1300, 300, (60, 230, 170))], seed=2)
-    BGR = make_bg((44, 24, 6), (12, 8, 4), [(540, 760, 460, (255, 190, 40)), (180, 1500, 260, (255, 90, 60))], seed=3)
-    BGS = make_bg((6, 6, 14), (2, 2, 6), [(540, 760, 260, (90, 90, 140))], chart=False)
+    apply_theme(S.get("theme", "night")); print("theme", S.get("theme", "night"))
+    BG1 = make_bg(T["bg1"], seed=1)
+    BG2 = make_bg(T["bg2"], seed=2)
+    BGR = make_bg(T["bgr"], seed=3)
+    BGS = make_bg(T["bgs"], chart=False)
 
     # ---- s1 hook (full content at frame 0) ----
     def s1(t):
@@ -154,17 +318,18 @@ def main(spec_path, vdir, out):
             ImageDraw.Draw(lay).rectangle([x - 150, 362, x + 150, 392], fill=RED + (255,))
             img.alpha_composite(lay)
             txt(img, x, 362, S.get("year_labels", ["그때", "오늘"])[i], 30, WHITE)
-            txt(img, x, 458, yr, 78, NAVY)
+            txt(img, x, 458, yr, 78, DARK)
         arrow_x = 540 + 14 * math.sin(t * 6)
         paste_c(img, emoji("➡️", 90), arrow_x, 425)
         txt(img, W / 2, 650, S["hook_l1"], 96, WHITE, scale=0.92 + 0.08 * ease(t / 0.3))
         # money stack illustration
         bob = 10 * math.sin(t * 4)
-        paste_c(img, emoji("💰", 300), W / 2 - 170, 900 + bob)
-        paste_c(img, emoji("💸", 210), W / 2 + 190, 930 - bob)
+        e1, e2 = T["hook_emoji"]
+        paste_c(img, emoji(e1, 300), W / 2 - 170, 900 + bob)
+        paste_c(img, emoji(e2, 210), W / 2 + 190, 930 - bob)
         txt(img, W / 2, 1150, S["hook_l2"], 74, GRAY)
         s = 1 + 0.06 * math.sin(t * 7)
-        txt(img, W / 2, 1290, S["hook_big"], 130, GOLD, scale=s, stroke=6, sfill=(60, 30, 0))
+        txt(img, W / 2, 1290, S["hook_big"], 130, GOLD, scale=s, stroke=6, sfill=T["big_stroke"])
         caption(img, CAP["v1"], t + 1)
         return img
 
@@ -197,18 +362,18 @@ def main(spec_path, vdir, out):
                 y = -60 + (k * rnd.uniform(450, 800) + rnd.uniform(0, 1500)) % 1650
                 if 820 < y < 1350: continue  # keep the amount card clear
                 paste_c(img, emoji(rnd.choice(["🎉", "✨", "💵", "🚀"]), rnd.randint(60, 95)), x, y)
-        if rank_label: pill(img, W / 2, 190, rank_label, 44, (255, 255, 255, 40), WHITE)
+        if rank_label: pill(img, W / 2, 190, rank_label, 44, T["chip"], WHITE)
         sc = pop(t / 0.45)
         paste_c(img, emoji(s["emoji"], 300 if big else 250), W / 2, 450 + 8 * math.sin(t * 5), scale=sc)
         txt(img, W / 2, 680, s["name"], 104, WHITE, scale=sc)
         txt(img, W / 2, 790, f"{s['p0_text']}  →  {s['p1_text']}", 50, GRAY, bold=False)
-        card(img, [70, 870, W - 70, 1300], fill=(0, 0, 0, 90), outline=col + (160,), width=5)
+        card(img, [70, 870, W - 70, 1300], fill=T["panel"], outline=col + (160,), width=5)
         txt(img, W / 2, 950, f"{inv:,}만원이 지금은", 50, GRAY)
         p = ease((t - 0.3) / (1.6 if big else 1.2))
         cur = inv + (v - inv) * p
-        txt(img, W / 2, 1080, money_man(cur), 132 if big else 118, col, stroke=4, sfill=(0, 0, 0))
+        txt(img, W / 2, 1080, money_man(cur), 132 if big else 118, col, stroke=4, sfill=T["num_stroke"])
         if p >= 1:
-            pill(img, W / 2, 1220, f"약 {m:.1f}배" if m >= 1 else f"{(m - 1) * 100:.0f}%", 60, col + (255,), NAVY if m >= 1 else WHITE)
+            pill(img, W / 2, 1220, f"약 {m:.1f}배" if m >= 1 else f"{(m - 1) * 100:.0f}%", 60, col + (255,), NAVY if m >= 1 else (255, 255, 255))
 
     def s3(t):
         img = BG2.copy(); reveal(img, ST[0], t, rank_label="첫 번째"); caption(img, CAP["v3"], t); return img
@@ -221,7 +386,7 @@ def main(spec_path, vdir, out):
         sil = emoji(ST[2]["emoji"], 360).copy()
         sil.putalpha(sil.getchannel("A").point(lambda v: int(v * 0.25)))
         paste_c(img, sil, W / 2, 760, scale=1 + 0.04 * math.sin(t * 10))
-        txt(img, W / 2, 1080, "? ? ?", 150, GOLD if int(t * 6) % 2 else (120, 100, 40))
+        txt(img, W / 2, 1080, "? ? ?", 150, GOLD if int(t * 6) % 2 else tuple(int(c * 0.45) for c in GOLD))
         caption(img, CAP["v5"], t)
         return img
 
@@ -234,13 +399,32 @@ def main(spec_path, vdir, out):
         txt(img, W / 2, 300, S["compare_note"], 40, GRAY, bold=False)
         vmax = max(val(s) for s in ST)
         order = sorted(ST, key=val, reverse=True)
+        colof = lambda s: (GOLD if s is order[0] else (MINT if s is order[1] else T["third"])) if val(s) >= inv else RED
+        if T["compare"] == "columns":  # vertical columns in reveal order, highlight last
+            base, hmax = 1250, 680
+            yb = base - hmax * inv / vmax
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+            for xx in range(60, W - 60, 30): d.line([(xx, yb), (xx + 15, yb)], fill=WHITE + (130,), width=3)
+            d.line([(60, base), (W - 60, base)], fill=WHITE + (90,), width=3)
+            img.alpha_composite(lay)
+            txt(img, 955, yb - 62, "원금", 28, GRAY, bold=False)
+            txt(img, 955, yb - 28, f"{inv:,}만원", 28, GRAY, bold=False)
+            for i, s in enumerate(ST):
+                cx = 190 + i * 280; v = val(s); col = colof(s)
+                hh = max(20, hmax * v / vmax * ease((t - 0.2 * i) / 0.8)); top = base - hh
+                card(img, [cx - 90, top, cx + 90, base], fill=col + (255,), outline=(0, 0, 0, 0), r=22)
+                paste_c(img, emoji(s["emoji"], 96), cx, top - 150)
+                txt(img, cx, top - 60, money_man(v), 46, col, maxw=270, stroke=3, sfill=T["num_stroke"])
+                txt(img, cx, base + 50, s["name"], 44, WHITE, maxw=270)
+            caption(img, CAP["v7"], t)
+            return img
         xb = 230 + int(700 * inv / vmax)  # principal marker
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-        for yy in range(420, 480 + 290 * len(ST) - 120, 26): d.line([(xb, yy), (xb, yy + 13)], fill=(255, 255, 255, 140), width=3)
+        for yy in range(420, 480 + 290 * len(ST) - 120, 26): d.line([(xb, yy), (xb, yy + 13)], fill=WHITE + (140,), width=3)
         img.alpha_composite(lay)
         txt(img, xb, 400, f"원금 {inv:,}만원", 30, GRAY, bold=False)
         for i, s in enumerate(order):
-            y = 480 + i * 290; v = val(s); col = (GOLD if i == 0 else (MINT if i == 1 else (150, 170, 255))) if v >= inv else RED
+            y = 480 + i * 290; v = val(s); col = colof(s)
             paste_c(img, emoji(s["emoji"], 110), 140, y + 40)
             txt(img, 230 + text_im(s["name"], 56, WHITE).width / 2, y, s["name"], 56, WHITE)
             bw = max(30, int(700 * v / vmax * ease((t - 0.15 * i) / 0.8)))
@@ -256,7 +440,7 @@ def main(spec_path, vdir, out):
         paste_c(img, emoji("💬", 170), W / 2 - 120, 540 + 8 * math.sin(t * 5))
         paste_c(img, emoji("👇", 150), W / 2 + 120, 560 + 12 * math.sin(t * 6))
         a = ease((t - 0.3) / 0.4)
-        pill(img, W / 2, 760 + (1 - a) * 40, "구독하고 매일 순위 받기", 62, RED + (255,), WHITE, padx=60, pady=40)
+        pill(img, W / 2, 760 + (1 - a) * 40, "구독하고 매일 순위 받기", 62, T["cta"] + (255,), (255, 255, 255), padx=60, pady=40)
         l1, l2, l3 = S["cta_lines"]
         txt(img, W / 2, 940, l1, 48, GRAY, bold=False)
         txt(img, W / 2, 1020, l2, 56, WHITE)
@@ -278,6 +462,8 @@ def main(spec_path, vdir, out):
         tl["voices"].append([t0 + pre, f"{vdir}/{v}.wav"])
         tl["cues"] += [[t0 + a, k] for a, k in sfx_map[name]]
         tmp = f"{out}/{name}.mp4"
+        if os.environ.get("STILLS_ONLY"):  # quick look: preview stills only, no video
+            files.append(f"{name}.mp4"); fn(dur - 0.05).convert("RGB").save(f"{out}/p{len(files)}.png"); t0 += dur; continue
         p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",
                               f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
                               "-crf", "18", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
@@ -291,6 +477,8 @@ def main(spec_path, vdir, out):
         files.append(f"{name}.mp4")
         fn(dur - 0.05).convert("RGB").save(f"{out}/p{len(files)}.png")
         t0 += nfr / FPS
+    if os.environ.get("STILLS_ONLY"):
+        s1(0).convert("RGB").save(f"{out}/p0.png"); print("stills only"); return
     with open(f"{out}/list.txt", "w") as f: f.writelines(f"file '{x}'\n" for x in files)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{out}/list.txt",
                     "-c", "copy", f"{out}/video.mp4"], check=True)
