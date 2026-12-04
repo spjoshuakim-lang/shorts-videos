@@ -11,6 +11,15 @@ spec keys:
   lineup_title, suspense_text, compare_title, compare_note,
   cta_top, cta_lines [3], source, disclaimer
   captions: {v1: "...", ... v8: "..."}  on-screen subtitle per narration line
+  format: classic | quiz | ranking | spoiler (default classic) - story structure:
+         classic  hook(calendar) -> lineup -> 1st -> 2nd -> suspense -> big reveal -> compare -> cta
+         quiz     hook "Q." with A/B/C options; lineup shows letters (lineup_order, default [0,2,1] so the answer
+                  isn't C); reveal pills "A번"/"정답! B번"; captions/voice should play the quiz (guess, 오답, 정답)
+         ranking  stocks must be ordered worst -> best (3위, 2위, 1위); medal podium hook, medals on reveals,
+                  podium compare
+         spoiler  hook shows the big result first ("1,000만원 -> X, 어떤 종목?"); reveals "후보 1/2" then
+                  "정답 공개"; slope-chart compare (same start, different endings)
+  compare: optional override of the compare chart: bars | columns | podium | slope
   theme: one of night, paper, neon, forest, sunset, kstock, ocean, gold, cherry, retro, mono, matrix, royal, pop,
          space, autumn, blueprint, chalk (default night) - colors, background
          pattern, fonts, caption style, compare-chart layout and hook emoji all change with it.
@@ -454,7 +463,79 @@ def main(spec_path, vdir, out):
     BGS = make_bg(T["bgs"], chart=False)
 
     # ---- s1 hook (full content at frame 0) ----
+    FMT = S.get("format", "classic")
+    if FMT not in ("classic", "quiz", "ranking", "spoiler"): sys.exit(f"unknown format {FMT}")
+    print("format", FMT)
+    HL = ST[-1]
+    lineup = S.get("lineup_order") or ([0, 2, 1] if FMT == "quiz" else [0, 1, 2])  # quiz: answer not last
+    LINE = [ST[i] for i in lineup]
+    LET = {id(x): "ABC"[i] for i, x in enumerate(LINE)}
+    RANK = {id(x): r + 1 for r, x in enumerate(sorted(ST, key=val, reverse=True))}
+    MEDAL = {1: "🥇", 2: "🥈", 3: "🥉"}
+    COMP = S.get("compare") or {"ranking": "podium", "spoiler": "slope"}.get(FMT, T["compare"])
+    def label_for(x, k):  # pill over reveal cards; k = 0,1 (normal) or 2 (big reveal)
+        if FMT == "quiz": return f"정답! {LET[id(x)]}번" if k == 2 else f"{LET[id(x)]}번"
+        if FMT == "ranking": return f"{RANK[id(x)]}위"
+        if FMT == "spoiler": return "정답 공개" if k == 2 else f"후보 {k + 1}"
+        return ["첫 번째", "두 번째", "마지막"][k]
+
     def s1(t):
+        return {"quiz": s1_quiz, "ranking": s1_rank, "spoiler": s1_spoiler}.get(FMT, s1_classic)(t)
+
+    def s1_quiz(t):  # big "Q." + question + A/B/C options
+        img = BG1.copy()
+        pill(img, W / 2, 200, S["hook_tag"], 46, GOLD + (255,), NAVY)
+        txt(img, W / 2, 380, "Q.", 170, GOLD, scale=0.9 + 0.1 * ease(t / 0.3), stroke=6, sfill=T["big_stroke"])
+        txt(img, W / 2, 560, S["hook_l1"], 80, WHITE)
+        txt(img, W / 2, 665, S["hook_l2"], 66, GRAY)
+        for i, x in enumerate(LINE):
+            y = 820 + i * 150
+            card(img, [150, y - 60, W - 150, y + 60], r=60)
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            ImageDraw.Draw(lay).ellipse([175, y - 45, 265, y + 45], fill=GOLD + (255,)); img.alpha_composite(lay)
+            txt(img, 220, y, "ABC"[i], 54, NAVY)
+            paste_c(img, emoji(x["emoji"], 80), 340, y)
+            txt(img, 420 + text_im(x["name"], 58, WHITE).width / 2, y, x["name"], 58, WHITE)
+        s_ = 1 + 0.06 * math.sin(t * 7)
+        txt(img, W / 2, 1300, S["hook_big"], 104, GOLD, scale=s_, stroke=6, sfill=T["big_stroke"])
+        caption(img, CAP["v1"], t + 1)
+        return img
+
+    def s1_rank(t):  # podium with medals
+        img = BG1.copy()
+        pill(img, W / 2, 200, S["hook_tag"], 46, GOLD + (255,), NAVY)
+        txt(img, W / 2, 340, S["hook_l1"], 92, WHITE, scale=0.92 + 0.08 * ease(t / 0.3))
+        txt(img, W / 2, 450, S["hook_l2"], 62, GRAY)
+        base = 1150
+        for cx, hh, m in [(W / 2 - 280, 220, 2), (W / 2, 330, 1), (W / 2 + 280, 150, 3)]:
+            col = [GOLD, T["third"], MINT][m - 1]
+            card(img, [cx - 130, base - hh, cx + 130, base], fill=col + (235,), outline=(0, 0, 0, 0), r=18)
+            txt(img, cx, base - hh / 2, str(m), 110, NAVY)
+            paste_c(img, emoji(MEDAL[m], 130), cx, base - hh - 85 + 10 * math.sin(t * 4 + m))
+            txt(img, cx, base - hh - 190, "?", 90, WHITE)
+        s_ = 1 + 0.06 * math.sin(t * 7)
+        txt(img, W / 2, 1300, S["hook_big"], 120, GOLD, scale=s_, stroke=6, sfill=T["big_stroke"])
+        caption(img, CAP["v1"], t + 1)
+        return img
+
+    def s1_spoiler(t):  # result first: 1,000만원 -> X, which stock?
+        img = BG1.copy()
+        pill(img, W / 2, 200, S["hook_tag"], 46, GOLD + (255,), NAVY)
+        txt(img, W / 2, 350, f"{S.get('buy_label', S['years'][0] + '년 말')}에 넣은", 54, GRAY)
+        txt(img, W / 2, 450, f"{inv:,}만원", 110, WHITE)
+        paste_c(img, emoji("⬇️", 110), W / 2, 590 + 12 * math.sin(t * 6))
+        sc = 1 + 0.05 * math.sin(t * 6)
+        txt(img, W / 2, 760, money_man(val(HL)), 150, GOLD, scale=sc, stroke=6, sfill=T["big_stroke"])
+        pill(img, W / 2, 900, f"약 {mult(HL):.1f}배" if mult(HL) >= 1 else f"{(mult(HL) - 1) * 100:.0f}%", 56,
+             GOLD + (255,), NAVY)
+        sil = emoji(HL["emoji"], 220).copy(); sil.putalpha(sil.getchannel("A").point(lambda v: int(v * 0.22)))
+        paste_c(img, sil, W / 2, 1090)
+        txt(img, W / 2, 1090, "?", 150, WHITE)
+        txt(img, W / 2, 1300, S["hook_big"], 104, GOLD, stroke=6, sfill=T["big_stroke"])
+        caption(img, CAP["v1"], t + 1)
+        return img
+
+    def s1_classic(t):
         img = BG1.copy()
         pill(img, W / 2, 230, S["hook_tag"], 46, GOLD + (255,), NAVY)
         y0, y1 = S["years"]
@@ -486,15 +567,19 @@ def main(spec_path, vdir, out):
         img = BG2.copy()
         txt(img, W / 2, 200, S["lineup_title"], 72, WHITE)
         txt(img, W / 2, 285, f"{S.get('buy_label', S['years'][0] + '년 말')} · 각 {inv:,}만원씩 매수", 42, GRAY, bold=False)
-        for i, s in enumerate(ST):
+        for i, s in enumerate(LINE):
             a = ease((t - 0.35 * i) / 0.35); y = 470 + i * 300 + (1 - a) * 80
             if a <= 0: continue
             card(img, [70, y - 120, W - 70, y + 120])
             paste_c(img, emoji(s["emoji"], 150), 200, y, alpha=a)
+            if FMT == "quiz":
+                lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                ImageDraw.Draw(lay).ellipse([90, y - 115, 160, y - 45], fill=GOLD + (255,)); img.alpha_composite(lay)
+                txt(img, 125, y - 80, LET[id(s)], 42, NAVY)
             txt(img, 300 + text_im(s["name"], 70, WHITE).width / 2, y - 40, s["name"], 70, WHITE, alpha=a)
             line = f"매수가 {s['p0_text']}"
             txt(img, 300 + text_im(line, 44, GRAY, bold=False).width / 2, y + 48, line, 44, GRAY, alpha=a, bold=False)
-            txt(img, W - 160, y, "?", 120, GOLD, alpha=a)
+            txt(img, W - 160, y, "?위" if FMT == "ranking" else "?", 100 if FMT == "ranking" else 120, GOLD, alpha=a)
         caption(img, CAP["v2"], t)
         return img
 
@@ -511,6 +596,7 @@ def main(spec_path, vdir, out):
                 if 820 < y < 1350: continue  # keep the amount card clear
                 paste_c(img, emoji(rnd.choice(["🎉", "✨", "💵", "🚀"]), rnd.randint(60, 95)), x, y)
         if rank_label: pill(img, W / 2, 190, rank_label, 44, T["chip"], WHITE)
+        if FMT == "ranking": paste_c(img, emoji(MEDAL[RANK[id(s)]], 110), W / 2 + 260, 300, scale=pop(t / 0.45))
         sc = pop(t / 0.45)
         paste_c(img, emoji(s["emoji"], 300 if big else 250), W / 2, 450 + 8 * math.sin(t * 5), scale=sc)
         txt(img, W / 2, 680, s["name"], 104, WHITE, scale=sc)
@@ -524,9 +610,9 @@ def main(spec_path, vdir, out):
             pill(img, W / 2, 1220, f"약 {m:.1f}배" if m >= 1 else f"{(m - 1) * 100:.0f}%", 60, col + (255,), NAVY if m >= 1 else (255, 255, 255))
 
     def s3(t):
-        img = BG2.copy(); reveal(img, ST[0], t, rank_label="첫 번째"); caption(img, CAP["v3"], t); return img
+        img = BG2.copy(); reveal(img, ST[0], t, rank_label=label_for(ST[0], 0)); caption(img, CAP["v3"], t); return img
     def s4(t):
-        img = BG2.copy(); reveal(img, ST[1], t, rank_label="두 번째"); caption(img, CAP["v4"], t); return img
+        img = BG2.copy(); reveal(img, ST[1], t, rank_label=label_for(ST[1], 1)); caption(img, CAP["v4"], t); return img
 
     def s5(t):
         img = BGS.copy()
@@ -539,7 +625,7 @@ def main(spec_path, vdir, out):
         return img
 
     def s6(t):
-        img = BGR.copy(); reveal(img, ST[2], t, big=True, rank_label="마지막"); caption(img, CAP["v6"], t); return img
+        img = BGR.copy(); reveal(img, ST[2], t, big=True, rank_label=label_for(ST[2], 2)); caption(img, CAP["v6"], t); return img
 
     def s7(t):
         img = BG1.copy()
@@ -548,7 +634,53 @@ def main(spec_path, vdir, out):
         vmax = max(val(s) for s in ST)
         order = sorted(ST, key=val, reverse=True)
         colof = lambda s: (GOLD if s is order[0] else (MINT if s is order[1] else T["third"])) if val(s) >= inv else RED
-        if T["compare"] == "columns":  # vertical columns in reveal order, highlight last
+        if COMP == "podium":  # 2nd - 1st - 3rd podium, medals, amounts
+            base = 1250
+            for slot, (cx, hh) in zip([2, 1, 3], [(W / 2 - 300, 330), (W / 2, 480), (W / 2 + 300, 230)]):
+                x = order[slot - 1]; col = colof(x); a = ease((t - 0.25 * (3 - slot)) / 0.6)
+                if a <= 0: continue
+                top = base - hh * a
+                card(img, [cx - 135, top, cx + 135, base], fill=col + (255,), outline=(0, 0, 0, 0), r=18)
+                txt(img, cx, top + 70, f"{slot}위", 64, NAVY)
+                paste_c(img, emoji(x["emoji"], 90), cx - 60, top - 210)
+                paste_c(img, emoji(MEDAL[slot], 90), cx + 60, top - 210)
+                txt(img, cx, top - 120, x["name"], 48, WHITE, maxw=290)
+                txt(img, cx, top - 55, money_man(val(x)), 48, col, maxw=290, stroke=3, sfill=T["num_stroke"])
+            caption(img, CAP["v7"], t)
+            return img
+        if COMP == "slope":  # same start, different endings
+            xl, xr, ytop, ybot = 200, 700, 470, 1250
+            vmin = min([inv] + [val(x) for x in ST]); vtop = max(val(x) for x in ST)
+            ymap = lambda v: ybot - (v - vmin) / max(1e-9, vtop - vmin) * (ybot - ytop) if vtop > vmin else ybot
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+            for xx in (xl, xr): d.line([(xx, ytop - 40), (xx, ybot + 20)], fill=WHITE + (70,), width=3)
+            img.alpha_composite(lay)
+            txt(img, xl, ybot + 70, S.get("year_labels", ["그때", "오늘"])[0], 40, GRAY)
+            txt(img, xr, ybot + 70, S.get("year_labels", ["그때", "오늘"])[1], 40, GRAY)
+            y0 = ymap(inv); p = ease(t / 1.0)
+            ends = sorted(((ymap(val(x)), x) for x in ST), key=lambda z: z[0])
+            labs = []; last = -1e9
+            for ye, x in ends:  # de-overlap labels, min 120px apart
+                ly = max(ye, last + 120); labs.append((ye, ly, x)); last = ly
+            shift = max(0, labs[-1][1] - (ybot + 10)); labs = [(ye, ly - shift, x) for ye, ly, x in labs]
+            for ye, ly, x in labs:
+                col = colof(x); lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+                xe, yy = xl + (xr - xl) * p, y0 + (ye - y0) * p
+                d.line([(xl, y0), (xe, yy)], fill=col + (255,), width=12)
+                d.ellipse([xe - 16, yy - 16, xe + 16, yy + 16], fill=col + (255,))
+                if p >= 1: d.line([(xr + 18, ye), (xr + 40, ly)], fill=col + (200,), width=3)
+                img.alpha_composite(lay)
+                if p >= 1:
+                    txt(img, xr + 50 + text_im(x["name"], 40, WHITE, maxw=300).width / 2, ly - 26, x["name"], 40, WHITE, maxw=300)
+                    lab = money_man(val(x))
+                    txt(img, xr + 50 + text_im(lab, 44, col, maxw=300).width / 2, ly + 22, lab, 44, col, maxw=300)
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(lay).ellipse([xl - 18, y0 - 18, xl + 18, y0 + 18], fill=WHITE + (255,))
+            img.alpha_composite(lay)
+            txt(img, xl - 105, y0 - 50, "원금", 32, GRAY, bold=False)
+            txt(img, xl - 105, y0, f"{inv:,}만원", 36, WHITE, maxw=190)
+            caption(img, CAP["v7"], t)
+            return img
+        if COMP == "columns":  # vertical columns in reveal order, highlight last
             base, hmax = 1250, 680
             yb = base - hmax * inv / vmax
             lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
