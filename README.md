@@ -9,3 +9,9 @@
 - `tools/example_spec_en.json` — spec 예시 (영어, 해외 시청자용)
 - `log.md` — 업로드 기록 (주제 중복 방지용)
 - 영상 파일은 `videos` 브랜치의 `YYYY-MM/` 폴더에 저장되고, raw.githubusercontent.com 주소로 Zapier가 가져가 YouTube에 업로드합니다.
+
+## 롱폼 '주식 전망' 시리즈 (가로 16:9, 매일 1편)
+- `tools/longform/make_lo.py SPEC.json OUT_DIR` — 신경망 음성(GitHub Actions) → 장면 렌더링 → 배경음악 → final.mp4, thumb.jpg, chapters.txt
+- `tools/longform/render_lo.py` 상단에 장면 유형(hook, cards, line_chart, range_bars, bars, flow, timeline, pros_cons, checklist, big_number, outro)과 테마 설명
+- 예시: `tools/longform/example_spec_lo.json`
+- 음성: `tools/tts_cloud.py` + `.github/workflows/tts.yml` (edge-tts, ko-KR-SunHiNeural 등)
