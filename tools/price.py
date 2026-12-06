@@ -90,9 +90,12 @@ def main():
             else:
                 chk = (f"MISMATCH ({src} {float(y):,.0f}, {diff:+.1f}%) -> 이후 유상증자·무상증자·합병 등으로 수정주가가 "
                        f"다르거나 한쪽 데이터 오류. 이 종목·기간은 피하거나 기사로 확인")
-        tick = 1 if c < 1000 else 5 if c < 5000 else 10 if c < 10000 else 50 if c < 50000 else 100
+        etf = nm[code].split()[0] in ("KODEX", "TIGER", "ACE", "SOL", "RISE", "PLUS", "KIWOOM", "HANARO")
+        tick = 5 if etf else 1 if c < 1000 else 5 if c < 5000 else 10 if c < 10000 else 50 if c < 50000 else 100
         if not idx and (c != int(c) or int(c) % tick):
             chk += "  ※수정주가(호가 단위 아님): 이후 증자 등 이벤트 있음 -> whatif 에서 피하기"
+        if etf and "MISMATCH" in chk:
+            chk += "  ※ETF: 네이버·야후의 분배금 반영 방식 차이일 수 있음 -> 이 날짜 가격은 기사로 확인"
         cl = f"{c:,.2f}" if idx else (f"{int(c):,}원" if c == int(c) else f"{c:,.1f}원")
         print(f"  asked {q} -> trading day {r['date']}: close {cl}  [{chk}]")
 
