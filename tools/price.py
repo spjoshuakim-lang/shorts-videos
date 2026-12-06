@@ -2,7 +2,7 @@
 usage:
   python3 tools/price.py 현대차 2021-12-30 2026-12-04      # name or 6-digit code, one or more dates
   python3 tools/price.py 005380 last                       # most recent close
-  python3 tools/price.py --list                            # available stocks + last date
+  python3 tools/price.py --list                            # available stocks (206 + KOSPI/KOSDAQ index) + last date
   python3 tools/price.py --status                          # when the data was last updated
 For each date it prints the trading day ON OR BEFORE that date (e.g. 2021-12-31 -> 2021-12-30 last trading day),
 close (Naver daily chart = KRX 정규장 종가, split-adjusted 수정주가 - NOT the NXT/after-market 통합 price that some
@@ -30,16 +30,22 @@ def ensure():
     subprocess.run(["tar", "-x", "-C", D], input=tar, check=True)
 
 
+ALIAS = {}
+
+
 def names():
     st = json.load(open(os.path.join(D, "prices", "_status.json"), encoding="utf-8"))
+    ALIAS.update({c: v["naver_name"] for c, v in st["stocks"].items() if v.get("naver_name")})
     return st, {c: v.get("name", "") for c, v in st["stocks"].items()}
 
 
 def resolve(q, nm):
     if q in nm:
         return q
-    hits = [c for c, n in nm.items() if n.replace(" ", "").lower() == q.replace(" ", "").lower()]
-    hits = hits or [c for c, n in nm.items() if q.replace(" ", "").lower() in n.replace(" ", "").lower()]
+    k = lambda x: x.replace(" ", "").replace("&amp;", "&").lower()
+    al = {c: [n] + ([ALIAS[c]] if c in ALIAS else []) for c, n in nm.items()}
+    hits = [c for c, ns in al.items() if any(k(n) == k(q) for n in ns)]
+    hits = hits or [c for c, ns in al.items() if any(k(q) in k(n) for n in ns)]
     if len(hits) != 1:
         sys.exit(f"'{q}': {'not in list (add it to main/.github/prices/tickers.csv)' if not hits else 'ambiguous ' + str([nm[h] for h in hits])}")
     return hits[0]
