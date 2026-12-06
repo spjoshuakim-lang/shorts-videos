@@ -1,0 +1,49 @@
+name: KRX daily closes
+
+on:
+  schedule:
+    - cron: "40 7 * * 1-5"   # 16:40 KST, after the KRX close
+    - cron: "15 20 * * *"    # 05:15 KST, backup run before the morning short
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prices
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main
+      - name: Check out prices branch (create if missing)
+        run: |
+          git clone --depth 1 --no-single-branch "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" data
+          cd data
+          if git ls-remote --exit-code --heads origin prices >/dev/null; then
+            git checkout prices
+          else
+            git checkout --orphan prices && git rm -rf -q . || true
+          fi
+      - name: Fetch closes
+        run: python3 main/.github/prices/fetch_prices.py main/.github/prices/tickers.csv data/prices
+      - name: Commit
+        run: |
+          cd data
+          cat > README.md <<'EOF'
+          # KRX 일별 종가 (자동 수집)
+          `prices/<종목코드>.csv` — date, close(네이버 일별 시세·수정주가), yahoo_close(야후 교차확인용), open, high, low, volume.
+          `.github/workflows/prices.yml` (main 브랜치)가 평일 16:40 KST·매일 05:15 KST 에 갱신합니다. 종목 추가는 main 의 `.github/prices/tickers.csv`.
+          EOF
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "no change"; exit 0; }
+          git commit -q -m "prices: $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M') KST"
+          git push origin prices
