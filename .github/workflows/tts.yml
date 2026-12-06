@@ -1,0 +1,41 @@
+name: Neural TTS (edge-tts)
+
+# 자동 쇼츠 작업이 tts_queue/<job>.json 을 push 하면, 문장별 mp3 를 tts_out/<job>/ 에 만들어 다시 push 합니다.
+on:
+  push:
+    branches: [videos]
+    paths: ["tts_queue/*.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tts
+  cancel-in-progress: false
+
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: videos
+          fetch-depth: 1
+          lfs: false
+      - name: Install edge-tts
+        run: pip install -q edge-tts
+      - name: Synthesize
+        run: python3 .github/tts/make_tts.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A tts_out tts_queue
+          git diff --cached --quiet && { echo "no change"; exit 0; }
+          git commit -q -m "tts: $(ls tts_out | tail -3 | tr '\n' ' ')"
+          for i in 1 2 3 4 5; do
+            git push origin HEAD:videos && exit 0
+            git pull -q --rebase --depth=50 origin videos || git pull -q --rebase origin videos
+          done
+          exit 1
