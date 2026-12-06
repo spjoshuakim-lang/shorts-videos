@@ -45,8 +45,12 @@ def yahoo(code, market):
         return out
     try:
         import yfinance as yf
-        sym = {"KOSPI": "^KS11", "KOSDAQ": "^KQ11"}.get(code) or f"{code}.{market}"
-        df = yf.Ticker(sym).history(start="2013-01-01", auto_adjust=False, actions=False)
+        alt = {"KS": "KQ", "KQ": "KS"}.get(market)
+        syms = [{"KOSPI": "^KS11", "KOSDAQ": "^KQ11"}.get(code) or f"{code}.{market}"] + ([f"{code}.{alt}"] if alt else [])
+        for sym in syms:  # a stock may have moved between KOSDAQ and KOSPI
+            df = yf.Ticker(sym).history(start="2013-01-01", auto_adjust=False, actions=False)
+            if len(df):
+                break
         for idx, c in df["Close"].items():
             if c == c:  # not NaN
                 out[idx.strftime("%Y-%m-%d")] = f"{c:.2f}" if code in ("KOSPI", "KOSDAQ") else str(int(round(c)))
