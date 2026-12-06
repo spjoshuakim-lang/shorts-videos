@@ -11,12 +11,13 @@ from datetime import datetime, timezone, timedelta
 
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"}
 KST = timezone(timedelta(hours=9))
+YFAIL = 0  # consecutive Yahoo failures; after 3 we stop asking Yahoo this run
 
 
-def get(url, tries=3):
+def get(url, tries=3, timeout=20):
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
                 return r.read()
         except Exception as e:  # noqa
             err = e
@@ -41,10 +42,13 @@ def yahoo(code, market):
     sym = urllib.request.quote(sym)
     p2 = int(time.time()) + 86400
     out = {}
+    global YFAIL
+    if YFAIL >= 3:
+        return out
     for host in ("query1", "query2"):
         try:
             j = json.loads(get(f"https://{host}.finance.yahoo.com/v8/finance/chart/{sym}?period1=946684800&period2={p2}"
-                               f"&interval=1d&events=split", tries=2))
+                               f"&interval=1d&events=split", tries=1, timeout=15))
             res = j["chart"]["result"][0]
             ts, cl = res.get("timestamp") or [], res["indicators"]["quote"][0].get("close") or []
             for t, c in zip(ts, cl):
@@ -52,9 +56,12 @@ def yahoo(code, market):
                     continue
                 d = datetime.fromtimestamp(t, KST).strftime("%Y-%m-%d")
                 out[d] = f"{c:.2f}" if code in ("KOSPI", "KOSDAQ") else str(int(round(c)))
+            YFAIL = 0
             return out
-        except Exception:  # noqa
+        except Exception as e:  # noqa
+            print("  yahoo", host, "fail:", repr(e)[:120], flush=True)
             continue
+    YFAIL += 1
     return out
 
 
@@ -70,7 +77,7 @@ def main():
         except Exception as e:  # noqa
             st["error"] = f"naver: {e}"
             status["stocks"][code] = st
-            print(code, name, "NAVER FAIL", e, flush=True)
+            print(code, name, "NAVER FAIL", repr(e)[:200], flush=True)
             continue
         y = yahoo(code, mkt)
         st.update(naver_name=nname, rows=len(rows), first=min(rows) if rows else None,
