@@ -1,0 +1,788 @@
+{
+ "updated_kst": "2026-12-06 09:52",
+ "stocks": {
+  "KOSPI": {
+   "name": "코스피 지수",
+   "naver_name": "코스피",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "KOSDAQ": {
+   "name": "코스닥 지수",
+   "naver_name": "코스닥",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "005930": {
+   "name": "삼성전자",
+   "naver_name": "삼성전자",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "005935": {
+   "name": "삼성전자우",
+   "naver_name": "삼성전자우",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "000660": {
+   "name": "SK하이닉스",
+   "naver_name": "SK하이닉스",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "005380": {
+   "name": "현대차",
+   "naver_name": "현대차",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "000270": {
+   "name": "기아",
+   "naver_name": "기아",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "012330": {
+   "name": "현대모비스",
+   "naver_name": "현대모비스",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "086280": {
+   "name": "현대글로비스",
+   "naver_name": "현대글로비스",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "307950": {
+   "name": "현대오토에버",
+   "naver_name": "현대오토에버",
+   "rows": 1889,
+   "first": "2019-03-28",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "035420": {
+   "name": "NAVER",
+   "naver_name": "NAVER",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "035720": {
+   "name": "카카오",
+   "naver_name": "카카오",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "323410": {
+   "name": "카카오뱅크",
+   "naver_name": "카카오뱅크",
+   "rows": 1303,
+   "first": "2021-08-06",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "377300": {
+   "name": "카카오페이",
+   "naver_name": "카카오페이",
+   "rows": 1246,
+   "first": "2021-11-03",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "373220": {
+   "name": "LG에너지솔루션",
+   "naver_name": "LG에너지솔루션",
+   "rows": 1186,
+   "first": "2022-01-27",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "006400": {
+   "name": "삼성SDI",
+   "naver_name": "삼성SDI",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "051910": {
+   "name": "LG화학",
+   "naver_name": "LG화학",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "003670": {
+   "name": "포스코퓨처엠",
+   "naver_name": "포스코퓨처엠",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "005490": {
+   "name": "POSCO홀딩스",
+   "naver_name": "POSCO홀딩스",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "096770": {
+   "name": "SK이노베이션",
+   "naver_name": "SK이노베이션",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "207940": {
+   "name": "삼성바이오로직스",
+   "naver_name": "삼성바이오로직스",
+   "rows": 2469,
+   "first": "2016-11-10",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "068270": {
+   "name": "셀트리온",
+   "naver_name": "셀트리온",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "000100": {
+   "name": "유한양행",
+   "naver_name": "유한양행",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "326030": {
+   "name": "SK바이오팜",
+   "naver_name": "SK바이오팜",
+   "rows": 1576,
+   "first": "2020-07-02",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "012450": {
+   "name": "한화에어로스페이스",
+   "naver_name": "한화에어로스페이스",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "064350": {
+   "name": "현대로템",
+   "naver_name": "현대로템",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "079550": {
+   "name": "LIG넥스원",
+   "naver_name": "LIG디펜스앤에어로스페이스",
+   "rows": 2741,
+   "first": "2015-10-02",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "047810": {
+   "name": "한국항공우주",
+   "naver_name": "한국항공우주",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "329180": {
+   "name": "HD현대중공업",
+   "naver_name": "HD현대중공업",
+   "rows": 1274,
+   "first": "2021-09-17",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "009540": {
+   "name": "HD한국조선해양",
+   "naver_name": "HD한국조선해양",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "042660": {
+   "name": "한화오션",
+   "naver_name": "한화오션",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "010140": {
+   "name": "삼성중공업",
+   "naver_name": "삼성중공업",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "034020": {
+   "name": "두산에너빌리티",
+   "naver_name": "두산에너빌리티",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "267260": {
+   "name": "HD현대일렉트릭",
+   "naver_name": "HD현대일렉트릭",
+   "rows": 2348,
+   "first": "2017-05-10",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "010120": {
+   "name": "LS ELECTRIC",
+   "naver_name": "LS ELECTRIC",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "298040": {
+   "name": "효성중공업",
+   "naver_name": "효성중공업",
+   "rows": 2060,
+   "first": "2018-07-13",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "105560": {
+   "name": "KB금융",
+   "naver_name": "KB금융",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "055550": {
+   "name": "신한지주",
+   "naver_name": "신한지주",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "086790": {
+   "name": "하나금융지주",
+   "naver_name": "하나금융지주",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "316140": {
+   "name": "우리금융지주",
+   "naver_name": "우리금융지주",
+   "rows": 1919,
+   "first": "2019-02-13",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "138040": {
+   "name": "메리츠금융지주",
+   "naver_name": "메리츠금융지주",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "024110": {
+   "name": "기업은행",
+   "naver_name": "기업은행",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "032830": {
+   "name": "삼성생명",
+   "naver_name": "삼성생명",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "000810": {
+   "name": "삼성화재",
+   "naver_name": "삼성화재",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "005830": {
+   "name": "DB손해보험",
+   "naver_name": "DB손해보험",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "066570": {
+   "name": "LG전자",
+   "naver_name": "LG전자",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "009150": {
+   "name": "삼성전기",
+   "naver_name": "삼성전기",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "018260": {
+   "name": "삼성에스디에스",
+   "naver_name": "삼성에스디에스",
+   "rows": 2959,
+   "first": "2014-11-14",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "042700": {
+   "name": "한미반도체",
+   "naver_name": "한미반도체",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "028260": {
+   "name": "삼성물산",
+   "naver_name": "삼성물산",
+   "rows": 2935,
+   "first": "2014-12-18",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "034730": {
+   "name": "SK",
+   "naver_name": "SK",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "003550": {
+   "name": "LG",
+   "naver_name": "LG",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "402340": {
+   "name": "SK스퀘어",
+   "naver_name": "SK스퀘어",
+   "rows": 1228,
+   "first": "2021-11-29",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "017670": {
+   "name": "SK텔레콤",
+   "naver_name": "SK텔레콤",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "030200": {
+   "name": "KT",
+   "naver_name": "KT",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "015760": {
+   "name": "한국전력",
+   "naver_name": "한국전력",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "010130": {
+   "name": "고려아연",
+   "naver_name": "고려아연",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "352820": {
+   "name": "하이브",
+   "naver_name": "하이브",
+   "rows": 1506,
+   "first": "2020-10-15",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "251270": {
+   "name": "넷마블",
+   "naver_name": "넷마블",
+   "rows": 2346,
+   "first": "2017-05-12",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "036570": {
+   "name": "엔씨소프트",
+   "naver_name": "NC",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "259960": {
+   "name": "크래프톤",
+   "naver_name": "크래프톤",
+   "rows": 1301,
+   "first": "2021-08-10",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "097950": {
+   "name": "CJ제일제당",
+   "naver_name": "CJ제일제당",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "271560": {
+   "name": "오리온",
+   "naver_name": "오리온",
+   "rows": 2307,
+   "first": "2017-07-07",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "033780": {
+   "name": "KT&G",
+   "naver_name": "KT&amp;G",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "090430": {
+   "name": "아모레퍼시픽",
+   "naver_name": "아모레퍼시픽",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "003490": {
+   "name": "대한항공",
+   "naver_name": "대한항공",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "011200": {
+   "name": "HMM",
+   "naver_name": "HMM",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "000720": {
+   "name": "현대건설",
+   "naver_name": "현대건설",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "247540": {
+   "name": "에코프로비엠",
+   "naver_name": "에코프로비엠",
+   "rows": 1906,
+   "first": "2019-03-05",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "086520": {
+   "name": "에코프로",
+   "naver_name": "에코프로",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "196170": {
+   "name": "알테오젠",
+   "naver_name": "알테오젠",
+   "rows": 2939,
+   "first": "2014-12-12",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "028300": {
+   "name": "HLB",
+   "naver_name": "HLB",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "141080": {
+   "name": "리가켐바이오",
+   "naver_name": "리가켐바이오",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "214450": {
+   "name": "파마리서치",
+   "naver_name": "파마리서치",
+   "rows": 2788,
+   "first": "2015-07-24",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "145020": {
+   "name": "휴젤",
+   "naver_name": "휴젤",
+   "rows": 2683,
+   "first": "2015-12-24",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "214150": {
+   "name": "클래시스",
+   "naver_name": "클래시스",
+   "rows": 2865,
+   "first": "2015-04-03",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "277810": {
+   "name": "레인보우로보틱스",
+   "naver_name": "레인보우로보틱스",
+   "rows": 1430,
+   "first": "2021-02-03",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "058470": {
+   "name": "리노공업",
+   "naver_name": "리노공업",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "403870": {
+   "name": "HPSP",
+   "naver_name": "HPSP",
+   "rows": 1073,
+   "first": "2022-07-15",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "039030": {
+   "name": "이오테크닉스",
+   "naver_name": "이오테크닉스",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "240810": {
+   "name": "원익IPS",
+   "naver_name": "원익IPS",
+   "rows": 2599,
+   "first": "2016-05-02",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "357780": {
+   "name": "솔브레인",
+   "naver_name": "솔브레인",
+   "rows": 1551,
+   "first": "2020-08-06",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "041510": {
+   "name": "에스엠",
+   "naver_name": "에스엠",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "035900": {
+   "name": "JYP Ent.",
+   "naver_name": "JYP Ent.",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "122870": {
+   "name": "와이지엔터테인먼트",
+   "naver_name": "와이지엔터테인먼트",
+   "rows": 3000,
+   "first": "2014-09-16",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "263750": {
+   "name": "펄어비스",
+   "naver_name": "펄어비스",
+   "rows": 2259,
+   "first": "2017-09-14",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  },
+  "293490": {
+   "name": "카카오게임즈",
+   "naver_name": "카카오게임즈",
+   "rows": 1527,
+   "first": "2020-09-10",
+   "last": "2026-12-04",
+   "yahoo_rows": 0,
+   "yahoo_mismatch_since_2016": 0
+  }
+ }
+}
