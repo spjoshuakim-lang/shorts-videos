@@ -29,8 +29,11 @@ def main(vdir, out, lang="ko"):
     dur = t_o2 + v["o2"] + 0.8
     BG = R.make_bg(R.T["bg2"], seed=7)
     PX0, PY0, PX1, PY1 = 230, 250, 850, 1380
-    NAME = R.text_im("@주식의 원리", 38, (255, 255, 255))
+    NAME = R.text_im("@주식의 원리", 32 if lang == "en" else 38, (255, 255, 255))
     BX, BY = PX0 + 120 + NAME.width + 80, 1250  # subscribe button centre, right after the channel name
+    if lang == "en":  # wider English pill: keep it clear of the name and inside the phone
+        half = max(R.text_im(X["off"], 30, (255, 255, 255)).width, R.text_im(X["on"], 30, (255, 255, 255)).width) / 2 + 26
+        BX = min(PX0 + 120 + NAME.width + 24 + half, PX1 - 14 - half)
     TAP = 3.6
 
     def frame(t):
@@ -61,15 +64,15 @@ def main(vdir, out, lang="ko"):
                                 outline=(255, 202, 58, a), width=6)
             img.alpha_composite(lay)
         sc = 0.88 if TAP <= t < TAP + 0.12 else 1.0
-        R.pill(img, BX, BY, X["on"] if done else X["off"], int(34 * sc), ((90, 90, 100, 255) if done else (230, 33, 23, 255)),
-               (255, 255, 255), padx=int(30 * sc), pady=int(22 * sc))
+        R.pill(img, BX, BY, X["on"] if done else X["off"], int((30 if lang == "en" else 34) * sc), ((90, 90, 100, 255) if done else (230, 33, 23, 255)),
+               (255, 255, 255), padx=int((24 if lang == "en" else 30) * sc), pady=int(22 * sc))
         if done:
             k = R.pop((t - TAP - 0.1) / 0.4)
             R.paste_c(img, R.emoji("🔔", 60), min(BX + 115, PX1 - 40), BY - 70, scale=k)
             R.paste_c(img, R.emoji("✅", 120), W / 2, 560, scale=k)
             R.txt(img, W / 2, 700, X["done"], 80, R.GOLD, scale=k)
         else:
-            R.txt(img, BX - 40, BY - 150, X["here"], 56, R.GOLD, scale=1 + 0.06 * math.sin(t * 8))
+            R.txt(img, BX - (150 if lang == "en" else 40), BY - 150, X["here"], 56, R.GOLD, scale=1 + 0.06 * math.sin(t * 8))
             R.paste_c(img, R.emoji("⬇️", 70), BX, BY - 85 + 8 * math.sin(t * 8))
         # finger: slides in, taps, leaves
         if 2.4 < t < TAP + 1.4:
