@@ -1,5 +1,5 @@
 {
- "updated_kst": "2026-12-09 13:50",
+ "updated_kst": "2026-12-10 07:44",
  "stocks": {
   "KOSPI": {
    "name": "코스피 지수",
@@ -8,7 +8,7 @@
    "first": "2014-09-19",
    "last": "2026-12-09",
    "check_src": "yahoo",
-   "check_rows": 3418,
+   "check_rows": 3417,
    "check_mismatch_since_2016": 0,
    "check_mismatch_last_dates": []
   },
@@ -19,7 +19,7 @@
    "first": "2014-09-19",
    "last": "2026-12-09",
    "check_src": "yahoo",
-   "check_rows": 3418,
+   "check_rows": 3417,
    "check_mismatch_since_2016": 0,
    "check_mismatch_last_dates": []
   },
@@ -65,13 +65,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 61,
+   "check_mismatch_since_2016": 60,
    "check_mismatch_last_dates": [
+    "2026-12-01",
     "2026-12-02",
     "2026-12-04",
     "2026-12-07",
-    "2026-12-08",
-    "2026-12-09"
+    "2026-12-08"
    ]
   },
   "005380": {
@@ -133,13 +133,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 37,
+   "check_mismatch_since_2016": 38,
    "check_mismatch_last_dates": [
-    "2026-11-24",
     "2026-11-25",
     "2026-11-30",
     "2026-12-02",
-    "2026-12-03"
+    "2026-12-03",
+    "2026-12-09"
    ]
   },
   "307950": {
@@ -218,13 +218,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 1246,
-   "check_mismatch_since_2016": 44,
+   "check_mismatch_since_2016": 45,
    "check_mismatch_last_dates": [
-    "2026-11-25",
     "2026-11-27",
     "2026-12-01",
     "2026-12-04",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-09"
    ]
   },
   "373220": {
@@ -252,13 +252,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 2298,
+   "check_mismatch_since_2016": 2297,
    "check_mismatch_last_dates": [
+    "2026-11-26",
     "2026-12-01",
     "2026-12-02",
     "2026-12-04",
-    "2026-12-07",
-    "2026-12-09"
+    "2026-12-07"
    ]
   },
   "051910": {
@@ -269,13 +269,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 41,
+   "check_mismatch_since_2016": 42,
    "check_mismatch_last_dates": [
-    "2026-11-24",
     "2026-11-27",
     "2026-12-03",
     "2026-12-04",
-    "2026-12-08"
+    "2026-12-08",
+    "2026-12-09"
    ]
   },
   "003670": {
@@ -303,13 +303,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 41,
+   "check_mismatch_since_2016": 42,
    "check_mismatch_last_dates": [
-    "2026-11-25",
     "2026-11-30",
     "2026-12-01",
     "2026-12-04",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-09"
    ]
   },
   "096770": {
@@ -456,13 +456,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 50,
+   "check_mismatch_since_2016": 49,
    "check_mismatch_last_dates": [
+    "2026-11-30",
     "2026-12-02",
     "2026-12-04",
     "2026-12-07",
-    "2026-12-08",
-    "2026-12-09"
+    "2026-12-08"
    ]
   },
   "329180": {
@@ -490,13 +490,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 376,
+   "check_mismatch_since_2016": 377,
    "check_mismatch_last_dates": [
-    "2026-11-18",
     "2026-11-24",
     "2026-11-25",
     "2026-12-01",
-    "2026-12-03"
+    "2026-12-03",
+    "2026-12-09"
    ]
   },
   "042660": {
@@ -575,13 +575,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 59,
+   "check_mismatch_since_2016": 58,
    "check_mismatch_last_dates": [
+    "2026-12-01",
     "2026-12-02",
     "2026-12-03",
     "2026-12-04",
-    "2026-12-07",
-    "2026-12-09"
+    "2026-12-07"
    ]
   },
   "298040": {
@@ -779,13 +779,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 58,
+   "check_mismatch_since_2016": 57,
    "check_mismatch_last_dates": [
+    "2026-11-25",
     "2026-12-01",
     "2026-12-02",
     "2026-12-03",
-    "2026-12-04",
-    "2026-12-09"
+    "2026-12-04"
    ]
   },
   "018260": {
@@ -796,13 +796,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3012,
-   "check_mismatch_since_2016": 46,
+   "check_mismatch_since_2016": 47,
    "check_mismatch_last_dates": [
-    "2026-11-25",
     "2026-12-02",
     "2026-12-04",
     "2026-12-07",
-    "2026-12-08"
+    "2026-12-08",
+    "2026-12-09"
    ]
   },
   "042700": {
@@ -847,13 +847,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 53,
+   "check_mismatch_since_2016": 54,
    "check_mismatch_last_dates": [
-    "2026-12-01",
     "2026-12-02",
     "2026-12-03",
     "2026-12-04",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-09"
    ]
   },
   "003550": {
@@ -864,13 +864,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 1367,
+   "check_mismatch_since_2016": 1368,
    "check_mismatch_last_dates": [
-    "2026-11-25",
     "2026-12-01",
     "2026-12-03",
     "2026-12-07",
-    "2026-12-08"
+    "2026-12-08",
+    "2026-12-09"
    ]
   },
   "402340": {
@@ -898,13 +898,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 1491,
+   "check_mismatch_since_2016": 1492,
    "check_mismatch_last_dates": [
-    "2026-11-25",
     "2026-11-27",
     "2026-12-02",
     "2026-12-04",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-09"
    ]
   },
   "030200": {
@@ -966,13 +966,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 1506,
-   "check_mismatch_since_2016": 39,
+   "check_mismatch_since_2016": 40,
    "check_mismatch_last_dates": [
-    "2026-11-18",
     "2026-11-19",
     "2026-11-24",
     "2026-11-25",
-    "2026-11-26"
+    "2026-11-26",
+    "2026-12-09"
    ]
   },
   "251270": {
@@ -983,13 +983,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 2343,
-   "check_mismatch_since_2016": 38,
+   "check_mismatch_since_2016": 39,
    "check_mismatch_last_dates": [
-    "2026-11-24",
     "2026-11-25",
     "2026-11-26",
     "2026-12-01",
-    "2026-12-08"
+    "2026-12-08",
+    "2026-12-09"
    ]
   },
   "036570": {
@@ -1153,13 +1153,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 1906,
-   "check_mismatch_since_2016": 1858,
+   "check_mismatch_since_2016": 1859,
    "check_mismatch_last_dates": [
-    "2026-11-25",
     "2026-11-26",
     "2026-12-01",
     "2026-12-04",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-09"
    ]
   },
   "086520": {
@@ -1170,13 +1170,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 1375,
+   "check_mismatch_since_2016": 1376,
    "check_mismatch_last_dates": [
-    "2026-12-01",
     "2026-12-02",
     "2026-12-04",
     "2026-12-07",
-    "2026-12-08"
+    "2026-12-08",
+    "2026-12-09"
    ]
   },
   "196170": {
@@ -1323,13 +1323,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 1075,
-   "check_mismatch_since_2016": 41,
+   "check_mismatch_since_2016": 42,
    "check_mismatch_last_dates": [
-    "2026-11-24",
     "2026-11-25",
     "2026-12-01",
     "2026-12-02",
-    "2026-12-03"
+    "2026-12-03",
+    "2026-12-09"
    ]
   },
   "039030": {
@@ -1357,13 +1357,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 2597,
-   "check_mismatch_since_2016": 58,
+   "check_mismatch_since_2016": 57,
    "check_mismatch_last_dates": [
+    "2026-12-01",
     "2026-12-02",
     "2026-12-04",
     "2026-12-07",
-    "2026-12-08",
-    "2026-12-09"
+    "2026-12-08"
    ]
   },
   "357780": {
@@ -1476,13 +1476,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 983,
+   "check_mismatch_since_2016": 982,
    "check_mismatch_last_dates": [
+    "2026-12-01",
     "2026-12-02",
     "2026-12-03",
     "2026-12-04",
-    "2026-12-07",
-    "2026-12-09"
+    "2026-12-07"
    ]
   },
   "241560": {
@@ -1527,13 +1527,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 1751,
-   "check_mismatch_since_2016": 57,
+   "check_mismatch_since_2016": 58,
    "check_mismatch_last_dates": [
-    "2026-11-26",
     "2026-12-01",
     "2026-12-02",
     "2026-12-04",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-09"
    ]
   },
   "011070": {
@@ -1544,13 +1544,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 54,
+   "check_mismatch_since_2016": 53,
    "check_mismatch_last_dates": [
+    "2026-12-01",
     "2026-12-02",
     "2026-12-03",
     "2026-12-04",
-    "2026-12-07",
-    "2026-12-09"
+    "2026-12-07"
    ]
   },
   "034220": {
@@ -1748,13 +1748,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 35,
+   "check_mismatch_since_2016": 36,
    "check_mismatch_last_dates": [
-    "2026-11-19",
     "2026-11-20",
     "2026-11-25",
     "2026-12-03",
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-09"
    ]
   },
   "175330": {
@@ -1867,13 +1867,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 2346,
-   "check_mismatch_since_2016": 49,
+   "check_mismatch_since_2016": 48,
    "check_mismatch_last_dates": [
+    "2026-12-01",
     "2026-12-03",
     "2026-12-04",
     "2026-12-07",
-    "2026-12-08",
-    "2026-12-09"
+    "2026-12-08"
    ]
   },
   "443060": {
@@ -2020,13 +2020,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 48,
+   "check_mismatch_since_2016": 47,
    "check_mismatch_last_dates": [
+    "2026-11-19",
     "2026-11-23",
     "2026-11-24",
     "2026-11-25",
-    "2026-12-07",
-    "2026-12-09"
+    "2026-12-07"
    ]
   },
   "000670": {
@@ -2054,13 +2054,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 39,
+   "check_mismatch_since_2016": 40,
    "check_mismatch_last_dates": [
-    "2026-11-24",
     "2026-11-25",
     "2026-11-30",
     "2026-12-04",
-    "2026-12-08"
+    "2026-12-08",
+    "2026-12-09"
    ]
   },
   "204320": {
@@ -2071,13 +2071,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 2986,
-   "check_mismatch_since_2016": 44,
+   "check_mismatch_since_2016": 45,
    "check_mismatch_last_dates": [
-    "2026-11-27",
     "2026-11-30",
     "2026-12-02",
     "2026-12-04",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-09"
    ]
   },
   "011210": {
@@ -2105,13 +2105,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 2443,
+   "check_mismatch_since_2016": 2444,
    "check_mismatch_last_dates": [
-    "2026-11-25",
     "2026-11-30",
     "2026-12-01",
     "2026-12-04",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-09"
    ]
   },
   "017800": {
@@ -2156,13 +2156,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 768,
+   "check_mismatch_since_2016": 767,
    "check_mismatch_last_dates": [
+    "2026-11-25",
     "2026-11-27",
     "2026-11-30",
     "2026-12-03",
-    "2026-12-07",
-    "2026-12-09"
+    "2026-12-07"
    ]
   },
   "035250": {
@@ -2224,13 +2224,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 38,
+   "check_mismatch_since_2016": 37,
    "check_mismatch_last_dates": [
+    "2026-11-24",
     "2026-11-25",
     "2026-11-26",
     "2026-12-01",
-    "2026-12-02",
-    "2026-12-09"
+    "2026-12-02"
    ]
   },
   "139480": {
@@ -2309,13 +2309,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 677,
-   "check_mismatch_since_2016": 27,
+   "check_mismatch_since_2016": 28,
    "check_mismatch_last_dates": [
-    "2026-11-20",
     "2026-11-24",
     "2026-11-26",
     "2026-12-02",
-    "2026-12-03"
+    "2026-12-03",
+    "2026-12-09"
    ]
   },
   "192820": {
@@ -2326,13 +2326,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3106,
-   "check_mismatch_since_2016": 254,
+   "check_mismatch_since_2016": 253,
    "check_mismatch_last_dates": [
+    "2026-11-24",
     "2026-11-25",
     "2026-11-26",
     "2026-12-02",
-    "2026-12-04",
-    "2026-12-09"
+    "2026-12-04"
    ]
   },
   "161890": {
@@ -2377,13 +2377,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 38,
+   "check_mismatch_since_2016": 39,
    "check_mismatch_last_dates": [
-    "2026-11-18",
     "2026-11-20",
     "2026-11-24",
     "2026-11-25",
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-09"
    ]
   },
   "004370": {
@@ -2462,13 +2462,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 1011,
+   "check_mismatch_since_2016": 1012,
    "check_mismatch_last_dates": [
-    "2026-11-19",
     "2026-11-24",
     "2026-11-25",
     "2026-11-26",
-    "2026-12-01"
+    "2026-12-01",
+    "2026-12-09"
    ]
   },
   "008930": {
@@ -2564,13 +2564,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 2949,
-   "check_mismatch_since_2016": 45,
+   "check_mismatch_since_2016": 46,
    "check_mismatch_last_dates": [
-    "2026-11-30",
     "2026-12-01",
     "2026-12-02",
     "2026-12-03",
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-09"
    ]
   },
   "001440": {
@@ -2581,13 +2581,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 1550,
+   "check_mismatch_since_2016": 1551,
    "check_mismatch_last_dates": [
-    "2026-12-01",
     "2026-12-02",
     "2026-12-04",
     "2026-12-07",
-    "2026-12-08"
+    "2026-12-08",
+    "2026-12-09"
    ]
   },
   "006260": {
@@ -2598,13 +2598,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 53,
+   "check_mismatch_since_2016": 52,
    "check_mismatch_last_dates": [
+    "2026-12-01",
     "2026-12-02",
     "2026-12-04",
     "2026-12-07",
-    "2026-12-08",
-    "2026-12-09"
+    "2026-12-08"
    ]
   },
   "052690": {
@@ -2615,13 +2615,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 59,
+   "check_mismatch_since_2016": 58,
    "check_mismatch_last_dates": [
+    "2026-12-01",
     "2026-12-02",
     "2026-12-03",
     "2026-12-04",
-    "2026-12-07",
-    "2026-12-09"
+    "2026-12-07"
    ]
   },
   "051600": {
@@ -2683,13 +2683,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 57,
+   "check_mismatch_since_2016": 58,
    "check_mismatch_last_dates": [
-    "2026-11-30",
     "2026-12-02",
     "2026-12-04",
     "2026-12-07",
-    "2026-12-08"
+    "2026-12-08",
+    "2026-12-09"
    ]
   },
   "047040": {
@@ -2700,13 +2700,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 57,
+   "check_mismatch_since_2016": 58,
    "check_mismatch_last_dates": [
-    "2026-12-01",
     "2026-12-02",
     "2026-12-03",
     "2026-12-04",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-09"
    ]
   },
   "375500": {
@@ -2717,13 +2717,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 1437,
-   "check_mismatch_since_2016": 43,
+   "check_mismatch_since_2016": 44,
    "check_mismatch_last_dates": [
-    "2026-11-25",
     "2026-11-30",
     "2026-12-02",
     "2026-12-04",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-09"
    ]
   },
   "066970": {
@@ -2734,13 +2734,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 1161,
+   "check_mismatch_since_2016": 1162,
    "check_mismatch_last_dates": [
-    "2026-11-26",
     "2026-12-01",
     "2026-12-03",
     "2026-12-04",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-09"
    ]
   },
   "450080": {
@@ -2751,13 +2751,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 744,
-   "check_mismatch_since_2016": 37,
+   "check_mismatch_since_2016": 36,
    "check_mismatch_last_dates": [
+    "2026-11-30",
     "2026-12-01",
     "2026-12-02",
     "2026-12-04",
-    "2026-12-07",
-    "2026-12-09"
+    "2026-12-07"
    ]
   },
   "069500": {
@@ -2864,13 +2864,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 2789,
-   "check_mismatch_since_2016": 2184,
+   "check_mismatch_since_2016": 2183,
    "check_mismatch_last_dates": [
+    "2026-11-25",
     "2026-12-01",
     "2026-12-02",
     "2026-12-04",
-    "2026-12-08",
-    "2026-12-09"
+    "2026-12-08"
    ]
   },
   "298380": {
@@ -2898,13 +2898,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 2562,
-   "check_mismatch_since_2016": 36,
+   "check_mismatch_since_2016": 35,
    "check_mismatch_last_dates": [
+    "2026-11-27",
     "2026-11-30",
     "2026-12-01",
     "2026-12-04",
-    "2026-12-07",
-    "2026-12-09"
+    "2026-12-07"
    ]
   },
   "310210": {
@@ -2915,13 +2915,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 1089,
-   "check_mismatch_since_2016": 72,
+   "check_mismatch_since_2016": 71,
    "check_mismatch_last_dates": [
+    "2026-11-25",
     "2026-11-26",
     "2026-12-03",
     "2026-12-04",
-    "2026-12-07",
-    "2026-12-09"
+    "2026-12-07"
    ]
   },
   "085660": {
@@ -2983,13 +2983,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 1342,
+   "check_mismatch_since_2016": 1343,
    "check_mismatch_last_dates": [
-    "2026-11-25",
     "2026-11-26",
     "2026-11-30",
     "2026-12-01",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-09"
    ]
   },
   "039200": {
@@ -3034,13 +3034,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 2116,
+   "check_mismatch_since_2016": 2117,
    "check_mismatch_last_dates": [
-    "2026-11-27",
     "2026-12-01",
     "2026-12-02",
     "2026-12-04",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-09"
    ]
   },
   "095340": {
@@ -3051,13 +3051,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 53,
+   "check_mismatch_since_2016": 54,
    "check_mismatch_last_dates": [
-    "2026-12-01",
     "2026-12-02",
     "2026-12-03",
     "2026-12-04",
-    "2026-12-08"
+    "2026-12-08",
+    "2026-12-09"
    ]
   },
   "222800": {
@@ -3068,13 +3068,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 2777,
-   "check_mismatch_since_2016": 1096,
+   "check_mismatch_since_2016": 1095,
    "check_mismatch_last_dates": [
+    "2026-11-30",
     "2026-12-01",
     "2026-12-02",
     "2026-12-04",
-    "2026-12-08",
-    "2026-12-09"
+    "2026-12-08"
    ]
   },
   "064760": {
@@ -3085,13 +3085,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 53,
+   "check_mismatch_since_2016": 54,
    "check_mismatch_last_dates": [
-    "2026-12-01",
     "2026-12-02",
     "2026-12-03",
     "2026-12-04",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-09"
    ]
   },
   "036930": {
@@ -3153,13 +3153,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 61,
+   "check_mismatch_since_2016": 60,
    "check_mismatch_last_dates": [
+    "2026-11-27",
     "2026-12-01",
     "2026-12-02",
     "2026-12-04",
-    "2026-12-07",
-    "2026-12-09"
+    "2026-12-07"
    ]
   },
   "131970": {
@@ -3170,13 +3170,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3220,
-   "check_mismatch_since_2016": 1207,
+   "check_mismatch_since_2016": 1206,
    "check_mismatch_last_dates": [
+    "2026-12-02",
     "2026-12-03",
     "2026-12-04",
     "2026-12-07",
-    "2026-12-08",
-    "2026-12-09"
+    "2026-12-08"
    ]
   },
   "319660": {
@@ -3187,13 +3187,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 49,
+   "check_mismatch_since_2016": 50,
    "check_mismatch_last_dates": [
-    "2026-11-26",
     "2026-12-01",
     "2026-12-02",
     "2026-12-04",
-    "2026-12-08"
+    "2026-12-08",
+    "2026-12-09"
    ]
   },
   "089030": {
@@ -3357,13 +3357,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 48,
+   "check_mismatch_since_2016": 49,
    "check_mismatch_last_dates": [
-    "2026-11-24",
     "2026-11-26",
     "2026-12-02",
     "2026-12-03",
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-09"
    ]
   },
   "253450": {
@@ -3391,13 +3391,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 1241,
-   "check_mismatch_since_2016": 38,
+   "check_mismatch_since_2016": 39,
    "check_mismatch_last_dates": [
-    "2026-11-26",
     "2026-11-30",
     "2026-12-02",
     "2026-12-03",
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-09"
    ]
   },
   "112040": {
@@ -3459,13 +3459,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 2742,
-   "check_mismatch_since_2016": 328,
+   "check_mismatch_since_2016": 329,
    "check_mismatch_last_dates": [
-    "2026-11-24",
     "2026-11-25",
     "2026-11-26",
     "2026-11-27",
-    "2026-12-02"
+    "2026-12-02",
+    "2026-12-09"
    ]
   },
   "034230": {
@@ -3493,13 +3493,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 3418,
-   "check_mismatch_since_2016": 57,
+   "check_mismatch_since_2016": 56,
    "check_mismatch_last_dates": [
+    "2026-11-19",
     "2026-11-20",
     "2026-11-23",
     "2026-11-26",
-    "2026-11-30",
-    "2026-12-09"
+    "2026-11-30"
    ]
   },
   "042000": {
@@ -3510,13 +3510,13 @@
    "last": "2026-12-09",
    "check_src": "yahoo",
    "check_rows": 2163,
-   "check_mismatch_since_2016": 57,
+   "check_mismatch_since_2016": 58,
    "check_mismatch_last_dates": [
-    "2026-12-01",
     "2026-12-02",
     "2026-12-03",
     "2026-12-04",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-09"
    ]
   }
  }
