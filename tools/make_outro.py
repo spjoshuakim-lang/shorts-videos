@@ -1,5 +1,6 @@
 """Build the 'how to subscribe on Shorts' outro clip (1080x1920, ~9s, with narration + soft beat).
-usage: python3 make_outro.py voice_dir out.mp4      (voice_dir holds o1.wav and o2.wav; tools/assets has the built clip)
+usage: python3 make_outro.py voice_dir out.mp4 [ko|en]   (en -> tools/assets/subscribe_outro_en.mp4)
+           (voice_dir holds o1.wav and o2.wav; tools/assets has the built clip)
 Append it to any finished short with:  bash tools/add_outro.sh in.mp4 out.mp4
 The screen is a generic phone mock-up (no YouTube logo): channel row at the bottom-left with a red '구독' button,
 a finger taps it, it turns into '구독중' and a bell appears.
@@ -11,7 +12,15 @@ import render_story as R
 
 W, H, FPS = R.W, R.H, R.FPS
 
-def main(vdir, out):
+TX_KO = dict(title="쇼츠에서 구독하는 법", sub_line="오늘의 주식 순위 #shorts", on="구독중", off="구독", done="구독 완료!",
+             here="여기!", cap1="화면 아래 채널 이름 옆\n'구독' 버튼을 눌러주세요!", cap2="매일 새로운 주식 영상을\n올려드릴게요!",
+             bell="알림 설정까지 하면 새 영상을 바로 받아요")
+TX_EN = dict(title="How to subscribe on Shorts", sub_line="Korea stock outlook #shorts", on="Subscribed", off="Subscribe",
+             done="Subscribed!", here="Tap here!", cap1="Tap 'Subscribe' next to\nthe channel name below!",
+             cap2="New Korea stock videos\nevery day!", bell="Turn on the bell to get new videos first")
+
+def main(vdir, out, lang="ko"):
+    X = TX_EN if lang == "en" else TX_KO
     R.apply_theme("night")
     v = {}
     for k in ("o1", "o2"):
@@ -26,7 +35,7 @@ def main(vdir, out):
 
     def frame(t):
         img = BG.copy()
-        R.txt(img, W / 2, 150, "쇼츠에서 구독하는 법", 74, R.WHITE)
+        R.txt(img, W / 2, 150, X["title"], 74, R.WHITE)
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
         d.rounded_rectangle([PX0 - 18, PY0 - 18, PX1 + 18, PY1 + 18], 70, fill=(40, 42, 52, 255))
         d.rounded_rectangle([PX0, PY0, PX1, PY1], 56, fill=(14, 15, 22, 255))
@@ -41,9 +50,9 @@ def main(vdir, out):
         img.alpha_composite(lay)
         R.paste_c(img, R.emoji("📈", 50), PX0 + 66, BY)
         R.paste_c(img, NAME, PX0 + 120 + NAME.width / 2, BY)
-        R.txt(img, PX0 + 200, BY + 70, "오늘의 주식 순위 #shorts", 30, (200, 200, 210), bold=False)
+        R.txt(img, PX0 + 200, BY + 70, X["sub_line"], 30, (200, 200, 210), bold=False)
         done = t >= TAP + 0.1
-        bw, bh = 140, 64
+        bw, bh = (230 if lang == "en" else 140), 64
         if not done and t > 0.6:  # pulse ring
             r = 1 + 0.25 * ((t * 1.4) % 1)
             lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
@@ -52,26 +61,26 @@ def main(vdir, out):
                                 outline=(255, 202, 58, a), width=6)
             img.alpha_composite(lay)
         sc = 0.88 if TAP <= t < TAP + 0.12 else 1.0
-        R.pill(img, BX, BY, "구독중" if done else "구독", int(34 * sc), ((90, 90, 100, 255) if done else (230, 33, 23, 255)),
+        R.pill(img, BX, BY, X["on"] if done else X["off"], int(34 * sc), ((90, 90, 100, 255) if done else (230, 33, 23, 255)),
                (255, 255, 255), padx=int(30 * sc), pady=int(22 * sc))
         if done:
             k = R.pop((t - TAP - 0.1) / 0.4)
             R.paste_c(img, R.emoji("🔔", 60), min(BX + 115, PX1 - 40), BY - 70, scale=k)
             R.paste_c(img, R.emoji("✅", 120), W / 2, 560, scale=k)
-            R.txt(img, W / 2, 700, "구독 완료!", 80, R.GOLD, scale=k)
+            R.txt(img, W / 2, 700, X["done"], 80, R.GOLD, scale=k)
         else:
-            R.txt(img, BX - 40, BY - 150, "여기!", 56, R.GOLD, scale=1 + 0.06 * math.sin(t * 8))
+            R.txt(img, BX - 40, BY - 150, X["here"], 56, R.GOLD, scale=1 + 0.06 * math.sin(t * 8))
             R.paste_c(img, R.emoji("⬇️", 70), BX, BY - 85 + 8 * math.sin(t * 8))
         # finger: slides in, taps, leaves
         if 2.4 < t < TAP + 1.4:
             p = R.ease((t - 2.4) / (TAP - 2.4)); x = 980 + (BX + 30 - 980) * p; y = 1700 + (BY + 70 - 1700) * p
             if t > TAP + 0.6: y += (t - TAP - 0.6) * 500
             R.paste_c(img, R.emoji("👆", 130), x, y, scale=0.9 if TAP <= t < TAP + 0.12 else 1)
-        cap = "화면 아래 채널 이름 옆\n'구독' 버튼을 눌러주세요!" if t < t_o2 else "매일 새로운 주식 영상을\n올려드릴게요!"
+        cap = X["cap1"] if t < t_o2 else X["cap2"]
         lines = cap.split("\n")
         for i, ln in enumerate(lines):
             R.txt(img, W / 2, 1530 + i * 78, ln, 56, R.T["cap_fg"], stroke=7, sfill=R.T["cap_bg"], maxw=W - 120)
-        R.txt(img, W / 2, 1760, "알림 설정까지 하면 새 영상을 바로 받아요", 36, R.GRAY, bold=False)
+        R.txt(img, W / 2, 1760, X["bell"], 36, R.GRAY, bold=False)
         fade = min(1, t / 0.25)
         img = img.convert("RGB")
         if fade < 1: img = Image.blend(Image.new("RGB", (W, H), (0, 0, 0)), img, fade)
@@ -94,4 +103,4 @@ def main(vdir, out):
     print("ok", out, round(dur, 1), "previews:", tmp)
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])

@@ -116,8 +116,9 @@ def badge(img, cx, cy, r, col, text, size, fg=(255, 255, 255)):
     R.txt(img, cx, cy - 2, text, size, fg)
 
 
+BRAND = ["주식의 원리"]
 def brand(img):
-    t = R.text_im("주식의 원리", 46, INK)
+    t = R.text_im(BRAND[0], 46, INK)
     w, h = t.width + 70, t.height + 26
     shadow_box(img, [W / 2 - w / 2, H - 130 - h / 2, W / 2 + w / 2, H - 130 + h / 2], h / 2, (255, 255, 255, 255),
                blur=10, off=(0, 8), alpha=80)
@@ -166,19 +167,20 @@ def whatif(S, img, pal):
 
 
 def outlook(S, img, pal):
-    acc = pal[2]
-    tag(img, S.get("thumb_tag") or "증권사 전망 정리", acc)
+    acc = pal[2]; en = S.get("lang") == "en"
+    if en or S.get("brand"): BRAND[0] = S.get("brand") or "Korea Stock Insight"
+    tag(img, S.get("thumb_tag") or ("KOREA STOCK OUTLOOK" if en else "증권사 전망 정리"), acc)
     shadow_box(img, [W / 2 - 170, 250, W / 2 + 170, 590], 80, (255, 255, 255, 255))
     R.paste_c(img, R.emoji(S.get("emoji", "📈"), 220), W / 2, 420)
     big_text(img, W / 2, 760, S.get("thumb_l1") or S["name"], 170, (255, 255, 255))
-    ribbon(img, W / 2, 930, S.get("thumb_l2") or "앞으로 어떻게 될까?", 72, pal[3])
-    chips = S.get("thumb_chips") or [("🎯", "목표주가 ?"), ("📈", "호재는?"), ("📉", "리스크는?")]
+    ribbon(img, W / 2, 930, S.get("thumb_l2") or ("What's next?" if en else "앞으로 어떻게 될까?"), 72, pal[3])
+    chips = S.get("thumb_chips") or ([("🎯", "Price target?"), ("📈", "Tailwinds?"), ("📉", "Risks?")] if en else [("🎯", "목표주가 ?"), ("📈", "호재는?"), ("📉", "리스크는?")])
     for k, (em, t) in enumerate(chips):
         y = 1135 + k * 150
         shadow_box(img, [190, y - 58, W - 190, y + 58], 58, (255, 255, 255, 255), blur=14, off=(0, 10))
         R.paste_c(img, R.emoji(em, 74), 280, y)
         R.txt(img, W / 2 + 40, y, t, 62, INK)
-    big_text(img, W / 2, 1610, S.get("thumb_big") or "오른다 vs 내린다", 120, YEL, stroke=14, angle=3)
+    big_text(img, W / 2, 1610, S.get("thumb_big") or ("Bull or Bear?" if en else "오른다 vs 내린다"), 120, YEL, stroke=14, angle=3)
     brand(img)
 
 
