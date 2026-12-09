@@ -57,7 +57,7 @@ def main():
     # chapters
     c = 0.0; ch = []
     for s in spec['scenes']:
-        label = s.get('chapter') or s.get('title') or ('인트로' if s['type'] == 'hook' else '마무리')
+        label = s.get('chapter') or s.get('title') or ((('Intro', 'Outro') if spec.get('lang') == 'en' else ('인트로', '마무리'))[0 if s['type'] == 'hook' else 1])
         ch.append(f'{int(c // 60)}:{int(c % 60):02d} {label}'); c += timing[s['id']]['dur']
     open(f'{out}/chapters.txt', 'w', encoding='utf-8').write('\n'.join(ch) + '\n')
     run('python3', f'{HERE}/thumb_lo.py', spec_path, f'{out}/thumb.jpg')

@@ -20,7 +20,8 @@ Scene types and their data (every element may carry "at": line index when it app
   big_number  value, decimals, prefix, suffix, label, sub, tone, bullets[{text, at}]
   outro       vs[a, b] (question cards), next (teaser text) — comments prompt, blog card and animated subscribe
               button are built in (line 0-1 vs/comment, 2 blog, 3+ subscribe)
-tone: up (red, KR convention), down (blue), gold, mint, purple, orange, pink, accent (theme colour)
+lang: "ko" (default) | "en" (English built-in labels + western colours: up green, down red); ui{key: text} overrides labels (see UI_KO)
+tone: up (red, KR convention; green when lang=en), down (blue; red when lang=en), gold, mint, purple, orange, pink, accent (theme colour)
 """
 import json, math, os, random, subprocess, sys
 from functools import lru_cache
@@ -78,6 +79,26 @@ def blit(cv, im, x, y, alpha=1.0, anchor='lt'):
 def scaled(im, s):
     if abs(s - 1) < 0.01: return im
     return im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.BILINEAR)
+
+UI_KO = {'pros': '호재', 'cons': '리스크', 'vs': ['오른다', '내린다'], 'comment': '댓글로 여러분 생각을 남겨 주세요!',
+         'blog': '블로그 「주식의 원리」', 'link': '▼ 설명란 링크 클릭', 'subscribe': '구독', 'subscribed': '구독중',
+         'like': '좋아요', 'bell': '알림', 'ask': '구독 · 좋아요 · 알림 설정 부탁드려요!',
+         'disc': '※ 정보 제공 목적이며 투자 권유가 아닙니다.', 'brand': '주식의 원리'}
+UI_EN = {'pros': 'Tailwinds', 'cons': 'Risks', 'vs': ['Bullish', 'Bearish'], 'comment': 'Tell us what you think in the comments!',
+         'blog': 'More charts on our blog', 'link': '▼ Link in the description', 'subscribe': 'SUBSCRIBE', 'subscribed': 'SUBSCRIBED',
+         'like': 'Like', 'bell': 'Bell', 'ask': 'Subscribe · Like · Turn on notifications!',
+         'disc': 'For information only. Not investment advice.', 'brand': 'Korea Stock Insight'}
+UI = dict(UI_KO)
+
+def set_lang(spec):
+    """spec["lang"] == "en": English built-in labels (spec["ui"] can override any key) and western colours
+    (tone up = green, down = red; pros green, cons red, vs[0] green, vs[1] red)."""
+    global RED, BLUE
+    en = spec.get('lang') == 'en'
+    UI.clear(); UI.update(UI_EN if en else UI_KO); UI.update(spec.get('ui', {}))
+    if en:
+        RED, BLUE = (40, 210, 120), (255, 76, 92)
+        TONE['up'], TONE['down'] = RED, BLUE
 
 def tone(t, accent):
     if isinstance(t, (list, tuple)): return tuple(t)
@@ -168,7 +189,7 @@ def brand_img(name):
     return C(('brand', name), mk)
 
 def header(cv, c, t, num):
-    b = brand_img(c.spec.get('brand', '주식의 원리')); blit(cv, b, W - b.width - 40, 34)
+    b = brand_img(c.spec.get('brand', UI['brand'])); blit(cv, b, W - b.width - 40, 34)
     title = c.scene.get('title', '')
     if not title: return
     def mk():
@@ -398,7 +419,7 @@ def d_timeline(cv, c, t, li):
 
 def d_pros_cons(cv, c, t, li):
     d = c.d; dr = ImageDraw.Draw(cv, 'RGBA')
-    for side, (key, title, col, x) in enumerate([('pros', d.get('pros_title', '호재'), RED, 520), ('cons', d.get('cons_title', '리스크'), BLUE, 1420)]):
+    for side, (key, title, col, x) in enumerate([('pros', d.get('pros_title', UI['pros']), RED, 520), ('cons', d.get('cons_title', UI['cons']), BLUE, 1420)]):
         items = d.get(key, [])[:4]
         if not items: continue
         a0 = min(c.at(it, i, len(items), 1) for i, it in enumerate(items)) if items else 0
@@ -444,22 +465,22 @@ def d_big_number(cv, c, t, li):
 def d_outro(cv, c, t, li):
     d = c.d; dr = ImageDraw.Draw(cv, 'RGBA')
     if li <= 1:
-        vs = d.get('vs', ['오른다', '내린다'])
+        vs = d.get('vs', UI['vs'])
         pop(cv, card(700, 200, vs[0], None, RED, tsize=64), 560, 380, t - c.st[0], 0, 0.5, 'pop')
         pop(cv, card(700, 200, vs[1], None, BLUE, tsize=64), 1360, 380, t - c.st[0], 0.5, 0.5, 'pop')
         blit(cv, text_img('VS', 90, GOLD, 'Black'), W // 2, 380, ease((t - c.st[0] - 0.9) / 0.3), 'mm')
-        if li >= 1: pop(cv, card(900, 110, '댓글로 여러분 생각을 남겨 주세요!', None, GOLD, tsize=44, fill=(90, 70, 0, 240)), W // 2, 650, t - c.st[1], 0, 0.4, 'pop')
+        if li >= 1: pop(cv, card(900, 110, UI['comment'], None, GOLD, tsize=44, fill=(90, 70, 0, 240)), W // 2, 650, t - c.st[1], 0, 0.4, 'pop')
     elif li == 2:
-        pop(cv, card(1200, 220, '블로그 「주식의 원리」', c.spec.get('blog', 'blog.naver.com/spjoshuakim'), MINT, tsize=70, ssize=44), W // 2, 400, t - c.st[2], 0, 0.5, 'pop')
-        k = t - c.st[2]; blit(cv, text_img('▼ 설명란 링크 클릭', 48, WHITE, 'Black'), W // 2, 640 + 10 * math.sin(k * 5), ease(k / 0.4), 'mm')
+        pop(cv, card(1200, 220, UI['blog'], c.spec.get('blog', 'blog.naver.com/spjoshuakim'), MINT, tsize=70, ssize=44), W // 2, 400, t - c.st[2], 0, 0.5, 'pop')
+        k = t - c.st[2]; blit(cv, text_img(UI['link'], 48, WHITE, 'Black'), W // 2, 640 + 10 * math.sin(k * 5), ease(k / 0.4), 'mm')
     else:
         k = t - c.st[3]; clicked = k > 1.6
         def btn(on):
             im = Image.new('RGBA', (560, 150), (0, 0, 0, 0)); ImageDraw.Draw(im).rounded_rectangle([0, 0, 559, 149], 75, fill=(90, 90, 100) if on else (235, 30, 45))
-            tx = text_img('구독중' if on else '구독', 70, WHITE, 'Black'); im.alpha_composite(tx, ((560 - tx.width) // 2, (150 - tx.height) // 2)); return im
+            tx = text_img(UI['subscribed'] if on else UI['subscribe'], 70, WHITE, 'Black'); im.alpha_composite(tx, ((560 - tx.width) // 2, (150 - tx.height) // 2)); return im
         bi = C(('btn', clicked), lambda: btn(clicked)); s = 0.92 if 1.4 < k < 1.8 else 1.0
         blit(cv, scaled(bi, s * (0.6 + 0.4 * ease_back(k / 0.5))), W // 2 - 200, 400, ease(k / 0.3), 'mm')
-        for j, (lab, dl) in enumerate([('좋아요', 2.2), ('알림', 2.8)]):
+        for j, (lab, dl) in enumerate([(UI['like'], 2.2), (UI['bell'], 2.8)]):
             kk = k - dl
             if kk > 0:
                 cx = W // 2 + 260 + j * 200; r = 70 * (0.6 + 0.4 * ease_back(kk / 0.4))
@@ -471,10 +492,10 @@ def d_outro(cv, c, t, li):
         if clicked:
             rr = (k - 1.6) * 400
             if rr < 300: dr.ellipse([W // 2 - 200 - rr, 400 - rr, W // 2 - 200 + rr, 400 + rr], outline=(255, 255, 255, int(200 * (1 - rr / 300))), width=6)
-        blit(cv, text_img('구독 · 좋아요 · 알림 설정 부탁드려요!', 60, WHITE, 'Black'), W // 2, 600, ease((k - 0.3) / 0.4), 'mm')
+        blit(cv, text_img(UI['ask'], 60, WHITE, 'Black'), W // 2, 600, ease((k - 0.3) / 0.4), 'mm')
         if li >= 4 and d.get('next'):
             pop(cv, card(1200, 100, d['next'], None, GOLD, tsize=42), W // 2, 740, t - c.st[4], 0, 0.4, 'pop')
-        blit(cv, text_img(c.spec.get('disclaimer', '※ 정보 제공 목적이며 투자 권유가 아닙니다.'), 24, GREY, 'Regular', maxw=1700), W // 2, 830, 0.9, 'mt')
+        blit(cv, text_img(c.spec.get('disclaimer', UI['disc']), 24, GREY, 'Regular', maxw=1700), W // 2, 830, 0.9, 'mt')
 
 DRAW = {'hook': d_hook, 'cards': d_cards, 'line_chart': d_line_chart, 'range_bars': d_range_bars, 'bars': d_bars,
         'flow': d_flow, 'timeline': d_timeline, 'pros_cons': d_pros_cons, 'checklist': d_checklist,
@@ -525,6 +546,7 @@ def render(c, num, out_dir, stills=False):
 
 if __name__ == '__main__':
     spec = json.load(open(sys.argv[1], encoding='utf-8')); timing = json.load(open(sys.argv[2])); out_dir = sys.argv[3]
+    set_lang(spec)
     args = sys.argv[4:]; stills = '--stills' in args; only = [a for a in args if a != '--stills']
     for c, num in contexts(spec, timing):
         if only and c.scene['id'] not in only: continue

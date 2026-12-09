@@ -28,6 +28,7 @@ def fit(d, text, size, maxw, w='Black'):
 
 def main(spec_path, out):
     spec = json.load(open(spec_path, encoding='utf-8')); th = spec.get('thumb', {})
+    if spec.get('lang') == 'en': TONE['up'], TONE['down'] = (40, 210, 120), (255, 70, 90)
     top, bot, ga, gb = PAL.get(th.get('palette', spec.get('theme', 'navy')), PAL['navy'])
     im = Image.new('RGB', (W, H)); d = ImageDraw.Draw(im)
     for y in range(H):
@@ -42,7 +43,7 @@ def main(spec_path, out):
         for i in range(14):
             s = rnd.choice([-1, 1, 1]) if i > 3 else -1
             o = v; c = v - s * rnd.uniform(18, 36); hi = min(o, c) - rnd.uniform(8, 18); lo = max(o, c) + rnd.uniform(8, 18)
-            col = (255, 70, 90) if s > 0 else (70, 150, 255)
+            col = TONE['up'] if s > 0 else TONE['down']
             d.line([(x + 16, hi + 300), (x + 16, lo + 300)], fill=col, width=4); d.rectangle([x, min(o, c) + 300, x + 32, max(o, c) + 300], fill=col)
             v = c; x += 40
     elif art == 'bars':
@@ -73,8 +74,10 @@ def main(spec_path, out):
         txt((cx, 622), s['t'], fit(d, s['t'], 50, 140), col, 0, anchor='mm')
         if i < len(strip) - 1: txt((cx + 92, 622), '→', F(40), (255, 255, 255), 0, anchor='mm')
     if th.get('sub'): txt((40 if not strip else 940, 600 if not strip else 694), th['sub'], fit(d, th['sub'], 40 if not strip else 32, 600 if not strip else 600), (255, 255, 255), 5, anchor='lm' if not strip else 'mm')
-    d.rounded_rectangle([1040, 30, 1250, 84], 27, fill=(255, 255, 255, 40))
-    txt((1145, 57), spec.get('brand', '주식의 원리'), F(28), (255, 255, 255), 0, anchor='mm')
+    brand = spec.get('brand', 'Korea Stock Insight' if spec.get('lang') == 'en' else '주식의 원리')
+    bw = max(210, int(F(28).getlength(brand)) + 56)
+    d.rounded_rectangle([1250 - bw, 30, 1250, 84], 27, fill=(255, 255, 255, 40))
+    txt((1250 - bw // 2, 57), brand, F(28), (255, 255, 255), 0, anchor='mm')
     im.save(out, quality=92); print('thumb ok', out)
 
 if __name__ == '__main__':
