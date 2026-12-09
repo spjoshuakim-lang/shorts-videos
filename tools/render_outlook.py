@@ -12,6 +12,14 @@ spec keys (see example_spec_outlook.json):
   bulls: [3 short strings]  bears: [3 short strings]   (each <= ~16 chars so it fits one line)
   checks: [[when, what], ...]  2-3 upcoming events (e.g. ["1월 말", "4분기 실적 발표"])
   cta_top, vote: ["오른다", "내린다"], source, disclaimer
+  -- market / index outlooks ('1월 주식 전망', '2027년 주식 전망'): same 8 scenes, all optional keys --
+  unit ("원" default; "pt" for an index), decimals (0 default; 2 for an index level)
+  labels: {hook_price ("현재가"), now ("지금 주가는?"), ytd ("올해"), range ("52주 범위에서 지금 위치"),
+           targets ("증권사 목표주가"), low ("최저 목표"), high ("최고 목표"), gap ("현재가보다"),
+           note ("애널리스트 의견일 뿐, 실제 주가와 다를 수 있어요")}
+  e.g. KOSPI 2027 band: unit "pt", decimals 2, labels {now: "지금 코스피는?", targets: "증권사 2027 코스피 밴드",
+       low: "밴드 하단", high: "밴드 상단", gap: "현재보다"}, targets {avg, high, low, n, label: "증권사 9곳 상단 평균"}
+  thumb_chips: [[emoji, text] x3] overrides the thumbnail chips (default 목표주가?/호재는?/리스크는?)
   captions: {v1..v8}, voice: {v1..v8: [spoken, asr_ref]}   (same rules as render_story.py)
 Scenes / voice: s1 hook(v1) s2 where it is now(v2) s3 analyst targets(v3) s4 earnings(v4) s5 positives(v5)
                 s6 risks(v6) s7 checkpoints(v7) s8 vote+cta(v8)
@@ -26,11 +34,19 @@ import render_story as R
 W, H, FPS = R.W, R.H, R.FPS
 ease, pop, emoji, paste_c, txt, text_im, card, pill = R.ease, R.pop, R.emoji, R.paste_c, R.txt, R.text_im, R.card, R.pill
 
+UNIT, DEC = "원", 0
 def won(v):
-    return f"{int(round(v)):,}원"
+    if DEC: return f"{v:,.{DEC}f}{UNIT}"
+    return f"{int(round(v)):,}{UNIT}"
 
 def main(spec_path, vdir, out):
     S = json.load(open(spec_path, encoding="utf-8")); os.makedirs(out, exist_ok=True)
+    global UNIT, DEC
+    UNIT, DEC = S.get("unit", "원"), int(S.get("decimals", 0))
+    L = {"hook_price": "현재가", "now": "지금 주가는?", "ytd": "올해", "range": "52주 범위에서 지금 위치",
+         "targets": "증권사 목표주가", "low": "최저 목표", "high": "최고 목표", "gap": "현재가보다",
+         "note": "애널리스트 의견일 뿐, 실제 주가와 다를 수 있어요"}
+    L.update(S.get("labels", {}))
     CAP = S["captions"]
     vlen = {}
     for k in ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8"]:
@@ -52,23 +68,23 @@ def main(spec_path, vdir, out):
         txt(img, W / 2, 830, S["hook_title"], 130, C("WHITE"), scale=0.94 + 0.06 * ease(t / 0.3),
             stroke=6, sfill=T["big_stroke"])
         txt(img, W / 2, 990, S["hook_q"], 76, C("GOLD"), scale=1 + 0.04 * math.sin(t * 6))
-        txt(img, W / 2, 1110, f"현재가 {won(price)} · {S['asof']}", 42, C("GRAY"), bold=False)
+        txt(img, W / 2, 1110, f"{L['hook_price']} {won(price)} · {S['asof']}", 42, C("GRAY"), bold=False)
         R.caption(img, CAP["v1"], t + 1)
         return img
 
     def s2(t):  # where the price is now: YTD + 52-week range
-        img = BG2.copy(); header(img, "지금 주가는?")
+        img = BG2.copy(); header(img, L["now"])
         card(img, [70, 260, W - 70, 1290])
         txt(img, W / 2, 380, won(price), 120, C("WHITE"), stroke=3, sfill=T["num_stroke"])
         y = S["ytd_pct"]; col = C("MINT") if y >= 0 else C("RED")
-        pill(img, W / 2, 530, f"올해 {y:+.1f}%", 60, col + (255,), C("NAVY") if y >= 0 else (255, 255, 255))
+        pill(img, W / 2, 530, f"{L['ytd']} {y:+.1f}%", 60, col + (255,), C("NAVY") if y >= 0 else (255, 255, 255))
         lo, hi = S["low52"], S["high52"]; x0, x1, yb = 160, W - 160, 830
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
         d.rounded_rectangle([x0, yb - 16, x1, yb + 16], 16, fill=C("GRAY") + (110,))
         f = ease((t - 0.3) / 1.0); xp = x0 + (x1 - x0) * (price - lo) / max(1, hi - lo) * f
         d.rounded_rectangle([x0, yb - 16, max(x0 + 32, xp), yb + 16], 16, fill=col + (255,))
         img.alpha_composite(lay)
-        txt(img, W / 2, 660, "52주 범위에서 지금 위치", 44, C("GRAY"))
+        txt(img, W / 2, 660, L["range"], 44, C("GRAY"))
         paste_c(img, emoji("📍", 90), xp, yb - 70)
         txt(img, x0 + 40, 920, "최저", 38, C("GRAY"), bold=False); txt(img, x0 + 40, 980, won(lo), 42, C("WHITE"))
         txt(img, x1 - 40, 920, "최고", 38, C("GRAY"), bold=False); txt(img, x1 - 40, 980, won(hi), 42, C("WHITE"))
@@ -79,14 +95,14 @@ def main(spec_path, vdir, out):
         return img
 
     def s3(t):  # broker target prices
-        img = BG2.copy(); header(img, "증권사 목표주가")
+        img = BG2.copy(); header(img, L["targets"])
         card(img, [70, 260, W - 70, 1290])
         txt(img, W / 2, 330, tg.get("label", f"애널리스트 {tg['n']}명 평균"), 44, C("GRAY"))
         f = ease((t - 0.2) / 1.2); avg = price + (tg["avg"] - price) * f
         txt(img, W / 2, 450, won(avg), 120, C("GOLD"), stroke=3, sfill=T["num_stroke"])
         gap = (tg["avg"] / price - 1) * 100
         if f >= 1:
-            pill(img, W / 2, 590, f"현재가보다 {gap:+.0f}%", 56, (C("MINT") if gap >= 0 else C("RED")) + (255,),
+            pill(img, W / 2, 590, f"{L['gap']} {gap:+.0f}%", 56, (C("MINT") if gap >= 0 else C("RED")) + (255,),
                  C("NAVY") if gap >= 0 else (255, 255, 255))
         # horizontal scale: low .. high with current and avg markers
         lo, hi = min(tg["low"], price) * 0.95, max(tg["high"], price) * 1.03
@@ -98,9 +114,9 @@ def main(spec_path, vdir, out):
             d.ellipse([X(v) - 20, yb - 20, X(v) + 20, yb + 20], fill=c + (255,), outline=T["num_stroke"] + (255,), width=4)
         img.alpha_composite(lay)
         txt(img, X(price), yb - 75, "현재", 38, C("WHITE")); txt(img, X(tg["avg"]), yb + 75, "평균", 38, C("GOLD"))
-        txt(img, W / 2 - 230, 1060, "최저 목표", 38, C("GRAY"), bold=False); txt(img, W / 2 - 230, 1120, won(tg["low"]), 46, C("WHITE"))
-        txt(img, W / 2 + 230, 1060, "최고 목표", 38, C("GRAY"), bold=False); txt(img, W / 2 + 230, 1120, won(tg["high"]), 46, C("WHITE"))
-        txt(img, W / 2, 1225, "애널리스트 의견일 뿐, 실제 주가와 다를 수 있어요", 32, C("GRAY"), bold=False)
+        txt(img, W / 2 - 230, 1060, L["low"], 38, C("GRAY"), bold=False); txt(img, W / 2 - 230, 1120, won(tg["low"]), 46, C("WHITE"))
+        txt(img, W / 2 + 230, 1060, L["high"], 38, C("GRAY"), bold=False); txt(img, W / 2 + 230, 1120, won(tg["high"]), 46, C("WHITE"))
+        txt(img, W / 2, 1225, L["note"], 32, C("GRAY"), bold=False)
         R.caption(img, CAP["v3"], t)
         return img
 

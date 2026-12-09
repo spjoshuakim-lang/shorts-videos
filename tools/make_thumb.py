@@ -172,7 +172,7 @@ def outlook(S, img, pal):
     R.paste_c(img, R.emoji(S.get("emoji", "📈"), 220), W / 2, 420)
     big_text(img, W / 2, 760, S.get("thumb_l1") or S["name"], 170, (255, 255, 255))
     ribbon(img, W / 2, 930, S.get("thumb_l2") or "앞으로 어떻게 될까?", 72, pal[3])
-    chips = [("🎯", "목표주가 ?"), ("📈", "호재는?"), ("📉", "리스크는?")]
+    chips = S.get("thumb_chips") or [("🎯", "목표주가 ?"), ("📈", "호재는?"), ("📉", "리스크는?")]
     for k, (em, t) in enumerate(chips):
         y = 1135 + k * 150
         shadow_box(img, [190, y - 58, W - 190, y + 58], 58, (255, 255, 255, 255), blur=14, off=(0, 10))
