@@ -1,0 +1,700 @@
+{
+ "title": "Korea Stock Market 2027: Will Foreign Money Come Back?",
+ "lang": "en",
+ "theme": "emerald",
+ "music": "bright",
+ "seed": 4127,
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+5%",
+ "brand": "Korea Stock Insight",
+ "blog": "blog.naver.com/spjoshuakim",
+ "disclaimer": "As of Dec 10, 2026. For information only, not investment advice. Do your own research.",
+ "thumb": {
+  "tag": "2027 OUTLOOK",
+  "l1": "Foreign Money",
+  "big": "Coming Back?",
+  "strip": [
+   {
+    "t": "-41%",
+    "tone": "down"
+   },
+   {
+    "t": "₩1,321",
+    "tone": "up"
+   },
+   {
+    "t": "MSCI",
+    "tone": "gold"
+   }
+  ],
+  "sub": "Korea stock outlook",
+  "art": "line",
+  "palette": "emerald"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "hook",
+   "chapter": "Intro: three numbers",
+   "data": {
+    "cards": [
+     {
+      "big": "-41%",
+      "sub": "KOSPI from June peak",
+      "tone": "down"
+     },
+     {
+      "big": "₩1,321",
+      "sub": "per US dollar",
+      "tone": "up"
+     },
+     {
+      "big": "₩4.0T",
+      "sub": "foreign selling, 5 days",
+      "tone": "down"
+     }
+    ],
+    "headline": "Korea Stock Outlook 2027",
+    "headline2": "Will Foreign Money Come Back?",
+    "tag": "KOSPI · Korean won · MSCI",
+    "chips": [
+     "Where we are",
+     "Foreign flows",
+     "Why MSCI said no",
+     "Road to 2027",
+     "Won forecasts",
+     "KOSPI targets",
+     "Tailwinds & risks",
+     "Checklist"
+    ],
+    "head_at": 3,
+    "chips_at": 4
+   },
+   "lines": [
+    {
+     "say": "Korea's KOSPI is down 41% from its June peak. Yet the Korean won is far stronger than it was in June.",
+     "cap": "KOSPI -41% from peak, but the won is much stronger"
+    },
+    {
+     "say": "And in just five trading days, foreign investors sold about 4 trillion won of Korean stocks.",
+     "cap": "Foreigners sold ~₩4 trillion in 5 sessions"
+    },
+    {
+     "say": "So here is the big question for 2027.",
+     "cap": "The big question for 2027"
+    },
+    {
+     "say": "Will global money come back to Korea, and what could bring it back?",
+     "cap": "Will global money come back to Korea?"
+    },
+    {
+     "say": "We'll cover the flows, the won, the MSCI upgrade story, and what Korean brokers expect. Let's get into it.",
+     "cap": "Flows · the won · MSCI · broker forecasts"
+    }
+   ]
+  },
+  {
+   "id": "now",
+   "type": "line_chart",
+   "title": "KOSPI in 2026: boom, then bust",
+   "chapter": "Where KOSPI stands now",
+   "data": {
+    "points": [
+     {
+      "x": "Dec '25",
+      "v": 4214.17,
+      "label": "4,214",
+      "at": 1
+     },
+     {
+      "x": "Feb",
+      "v": 6244.13,
+      "at": 1,
+      "label": ""
+     },
+     {
+      "x": "Mar",
+      "v": 5052.46,
+      "at": 1,
+      "label": ""
+     },
+     {
+      "x": "May",
+      "v": 8476.15,
+      "at": 1,
+      "label": ""
+     },
+     {
+      "x": "Jun 19",
+      "v": 9052.42,
+      "label": "9,052",
+      "at": 1
+     },
+     {
+      "x": "Sep",
+      "v": 6838.04,
+      "at": 2,
+      "label": ""
+     },
+     {
+      "x": "Nov 25",
+      "v": 4697.51,
+      "label": "4,698",
+      "at": 2
+     },
+     {
+      "x": "Dec 10",
+      "v": 5351.09,
+      "label": "5,351",
+      "at": 2
+     }
+    ],
+    "callouts": [
+     {
+      "i": 6,
+      "text": "-48% low",
+      "tone": "down",
+      "at": 2,
+      "dy": 110
+     },
+     {
+      "i": 7,
+      "text": "+27% YTD",
+      "tone": "up",
+      "at": 3,
+      "dy": -170
+     }
+    ],
+    "side": {
+     "title": "-41%",
+     "sub": "from the June 19 record",
+     "tone": "down",
+     "at": 2
+    }
+   },
+   "lines": [
+    {
+     "say": "First, where we are. KOSPI is Korea's main stock index, and 2026 was a wild ride.",
+     "cap": "KOSPI, Korea's main index: a wild 2026"
+    },
+    {
+     "say": "Driven by the memory chip boom, it hit a record close of 9,052 on June 19th.",
+     "cap": "Record close 9,052 on June 19"
+    },
+    {
+     "say": "Then it fell hard, all the way to 4,698 on November 25th, before bouncing to 5,351 on December 10th.",
+     "cap": "Low 4,698 on Nov 25 → 5,351 on Dec 10"
+    },
+    {
+     "say": "That is still up about 27% for the year, but roughly 41% below the peak.",
+     "cap": "Still +27% this year, but -41% from the peak"
+    }
+   ]
+  },
+  {
+   "id": "flows",
+   "type": "bars",
+   "title": "Foreign flows swing hard",
+   "chapter": "Foreign investor flows",
+   "data": {
+    "unit": "trillion KRW",
+    "rows": [
+     {
+      "name": "November: -11.8",
+      "value": -11.8,
+      "label": "",
+      "tone": "down",
+      "at": 1
+     },
+     {
+      "name": "Nov 27 - Dec 1",
+      "value": 5.1,
+      "label": "+5.1",
+      "tone": "up",
+      "at": 2
+     },
+     {
+      "name": "Dec 4 - 10: -4.0",
+      "value": -4.0,
+      "label": "",
+      "tone": "down",
+      "at": 4
+     }
+    ]
+   },
+   "lines": [
+    {
+     "say": "Now the money. Foreign investors drive this market, and their flows have been swinging hard.",
+     "cap": "Foreign flows drive this market"
+    },
+    {
+     "say": "In November, foreigners were net sellers of about 11.8 trillion won on the KOSPI, based on provisional data.",
+     "cap": "November: about ₩11.8T net selling"
+    },
+    {
+     "say": "Then, over three sessions from November 27th, they bought about 5.1 trillion won, mostly Samsung Electronics and SK hynix.",
+     "cap": "Nov 27 – Dec 1: ₩5.1T net buying"
+    },
+    {
+     "say": "Part of that came from passive funds tracking the MSCI index review, so KB Securities called it a one-off.",
+     "cap": "Partly MSCI rebalancing, a one-off"
+    },
+    {
+     "say": "And through December 10th, they sold again for five straight sessions, about 4 trillion won.",
+     "cap": "5 straight sell days: about ₩4.0T"
+    }
+   ]
+  },
+  {
+   "id": "scale",
+   "type": "big_number",
+   "title": "Selling close to a 2008 level",
+   "chapter": "How big is the foreign selling?",
+   "data": {
+    "value": 4.31,
+    "decimals": 2,
+    "suffix": "%",
+    "label": "of KOSPI market cap sold",
+    "sub": "Foreigners, 2026 YTD (Kiwoom, Dec 2)",
+    "tone": "down",
+    "bullets": [
+     {
+      "text": "2008: 4.56% (the record)",
+      "at": 1
+     },
+     {
+      "text": "2007: 3.28%",
+      "at": 1
+     },
+     {
+      "text": "Kiwoom: limited selling left?",
+      "at": 2
+     }
+    ]
+   },
+   "lines": [
+    {
+     "say": "How big is this selling? Kiwoom Securities says foreigners have sold an amount equal to 4.31% of KOSPI's market value this year.",
+     "cap": "Foreign selling = 4.31% of market cap this year"
+    },
+    {
+     "say": "That is second only to 2008, the global financial crisis, at 4.56%.",
+     "cap": "Second only to 2008 at 4.56%"
+    },
+    {
+     "say": "Kiwoom's view is that after this much selling, the remaining selling pressure may be limited.",
+     "cap": "Kiwoom: remaining selling pressure may be limited"
+    }
+   ]
+  },
+  {
+   "id": "msci",
+   "type": "cards",
+   "title": "Why MSCI said no in June",
+   "chapter": "The MSCI upgrade story",
+   "data": {
+    "cards": [
+     {
+      "title": "Won not tradable offshore",
+      "sub": "The biggest hurdle",
+      "tone": "down",
+      "at": 1
+     },
+     {
+      "title": "Short-selling rules",
+      "sub": "Heavy surveillance burden",
+      "tone": "orange",
+      "at": 2
+     },
+     {
+      "title": "Account frictions",
+      "sub": "Few omnibus accounts",
+      "tone": "purple",
+      "at": 2
+     },
+     {
+      "title": "Korea >20% of MSCI EM",
+      "sub": "Upgrade = big shift",
+      "tone": "gold",
+      "at": 4
+     }
+    ]
+   },
+   "lines": [
+    {
+     "say": "Global index provider MSCI still classifies Korea as an emerging market. In June 2026, it again left Korea off its watch list for an upgrade.",
+     "cap": "June 2026: Korea again left off MSCI's watch list"
+    },
+    {
+     "say": "The biggest reason: the won still cannot be freely delivered and settled offshore.",
+     "cap": "Biggest hurdle: the won isn't deliverable offshore"
+    },
+    {
+     "say": "MSCI also pointed to the burden of new short-selling surveillance rules, and limited use of omnibus accounts.",
+     "cap": "Plus short-selling rules and account frictions"
+    },
+    {
+     "say": "Korea was on the watch list from 2008 but was removed in 2014, and it hasn't returned since.",
+     "cap": "On the watch list 2008, removed 2014"
+    },
+    {
+     "say": "One twist: Korea is over 20% of MSCI emerging markets, so CLSA notes an upgrade could also mean forced selling by EM funds.",
+     "cap": "CLSA: an upgrade could trigger EM fund selling"
+    }
+   ]
+  },
+  {
+   "id": "road",
+   "type": "timeline",
+   "title": "The road to developed-market status",
+   "chapter": "Key dates: FX reforms and MSCI",
+   "data": {
+    "events": [
+     {
+      "date": "Jul 6, 2026",
+      "title": "Won trades almost 24 hours",
+      "sub": "Weekdays, around the clock",
+      "stars": 2,
+      "tone": "mint"
+     },
+     {
+      "date": "Sep 2026",
+      "title": "Offshore won steps",
+      "sub": "Non-residents can trade won",
+      "stars": 2,
+      "tone": "mint"
+     },
+     {
+      "date": "Jan 2027",
+      "title": "24-hour won settlement",
+      "sub": "Full launch planned",
+      "stars": 3,
+      "tone": "gold"
+     },
+     {
+      "date": "Jun 2027",
+      "title": "MSCI annual review",
+      "sub": "Watch list hopes",
+      "stars": 3,
+      "tone": "up"
+     },
+     {
+      "date": "2028-2029",
+      "title": "Possible upgrade",
+      "sub": "Industry projection only",
+      "stars": 1,
+      "tone": "purple"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "say": "Seoul is trying to fix this. Since July 6th, the won trades almost around the clock on weekdays.",
+     "cap": "Since Jul 6: near 24-hour won trading"
+    },
+    {
+     "say": "In September, new rules let non-residents trade won with each other, and the Bank of Korea started a 24-hour settlement pilot.",
+     "cap": "Sep: non-residents can trade won; settlement pilot"
+    },
+    {
+     "say": "The full launch of that 24-hour won settlement network is scheduled for January 2027.",
+     "cap": "Jan 2027: full 24-hour settlement launch"
+    },
+    {
+     "say": "The next big test is MSCI's annual review in June 2027, when Korea hopes to rejoin the watch list.",
+     "cap": "Jun 2027: MSCI review, watch list hopes"
+    },
+    {
+     "say": "Even then, an industry projection puts an actual upgrade around 2028 to 2029. So this is a slow story.",
+     "cap": "Actual upgrade: maybe 2028–2029"
+    }
+   ]
+  },
+  {
+   "id": "won",
+   "type": "range_bars",
+   "title": "Won forecasts for 2027 (KRW per USD)",
+   "chapter": "Korean won forecasts for 2027",
+   "data": {
+    "rows": [
+     {
+      "name": "KB (Kookmin Bank)",
+      "lo": 1270,
+      "hi": 1380,
+      "tone": "mint",
+      "at": 2
+     },
+     {
+      "name": "Korea Investment",
+      "lo": 1210,
+      "hi": 1410,
+      "tone": "gold",
+      "at": 3
+     },
+     {
+      "name": "Hanwha Investment",
+      "lo": 1250,
+      "hi": 1400,
+      "tone": "purple",
+      "at": 3
+     },
+     {
+      "name": "Woori Bank",
+      "lo": 1340,
+      "hi": 1540,
+      "tone": "orange",
+      "at": 4
+     }
+    ],
+    "band": {
+     "lo": 1200,
+     "hi": 1299,
+     "label": "7 of 10 brokers: 1,200s",
+     "at": 5
+    },
+    "marker": {
+     "v": 1321.2,
+     "label": "Dec 10: 1,321.2",
+     "at": 1
+    },
+    "min": 1150,
+    "max": 1600,
+    "step": 50
+   },
+   "lines": [
+    {
+     "say": "Why does the won matter so much? Because foreign investors earn returns in dollars. A stronger won adds to their gains.",
+     "cap": "A stronger won = extra returns in dollars"
+    },
+    {
+     "say": "The won weakened to about 1,560 per dollar in June, but closed at 1,321 on December 10th.",
+     "cap": "~1,560 in June → 1,321.2 on Dec 10"
+    },
+    {
+     "say": "Remember, a lower number means a stronger won. KB sees a 2027 range of 1,270 to 1,380, averaging 1,320.",
+     "cap": "Lower = stronger won. KB: 1,270–1,380"
+    },
+    {
+     "say": "Korea Investment sees 1,210 to 1,410, and Hanwha 1,250 to 1,400.",
+     "cap": "Korea Investment 1,210–1,410 · Hanwha 1,250–1,400"
+    },
+    {
+     "say": "Woori Bank is more cautious, at 1,340 to 1,540.",
+     "cap": "Woori Bank: 1,340–1,540"
+    },
+    {
+     "say": "In an Edaily survey, 7 of 10 Korean brokers expect the won to reach the 1,200s at some point in 2027.",
+     "cap": "7 of 10 brokers: the won reaches the 1,200s"
+    }
+   ]
+  },
+  {
+   "id": "targets",
+   "type": "bars",
+   "title": "KOSPI 2027 targets vs. today",
+   "chapter": "What brokers expect for KOSPI",
+   "data": {
+    "unit": "% vs. 5,351",
+    "rows": [
+     {
+      "name": "MS bear 4,000: -25%",
+      "value": -25.2,
+      "label": "",
+      "tone": "down",
+      "at": 2
+     },
+     {
+      "name": "MS base 7,000",
+      "value": 30.8,
+      "label": "+31%",
+      "tone": "up",
+      "at": 1
+     },
+     {
+      "name": "MS bull 9,000",
+      "value": 68.2,
+      "label": "+68%",
+      "tone": "up",
+      "at": 2
+     },
+     {
+      "name": "Hyundai Sec. 9,000",
+      "value": 68.2,
+      "label": "+68%",
+      "tone": "gold",
+      "at": 3
+     }
+    ]
+   },
+   "lines": [
+    {
+     "say": "So what do brokers expect for the index itself?",
+     "cap": "What about KOSPI in 2027?"
+    },
+    {
+     "say": "Morgan Stanley cut its end-2027 KOSPI target to 7,000 from 9,000, but kept Korea at overweight.",
+     "cap": "Morgan Stanley: target cut to 7,000, still overweight"
+    },
+    {
+     "say": "Its bull case is 9,000 and its bear case 4,000, and it expects a gradual recovery, not a V-shaped rebound.",
+     "cap": "Bull 9,000 · Bear 4,000 · gradual recovery"
+    },
+    {
+     "say": "Hyundai Motor Securities is more upbeat, with a 2027 band of 6,000 to 10,500 and a year-end target of 9,000.",
+     "cap": "Hyundai Motor Sec.: 6,000–10,500, target 9,000"
+    },
+    {
+     "say": "Morgan Stanley says foreign money needs two things to fully return: clarity from the Fed, and AI investment staying on track.",
+     "cap": "For foreign money: Fed clarity + AI spending intact"
+    }
+   ]
+  },
+  {
+   "id": "pc",
+   "type": "pros_cons",
+   "title": "Tailwinds & risks for foreign money",
+   "chapter": "Tailwinds and risks",
+   "data": {
+    "pros": [
+     {
+      "text": "Stronger won forecasts",
+      "at": 1
+     },
+     {
+      "text": "FX reforms, MSCI hopes",
+      "at": 1
+     },
+     {
+      "text": "Chip exports, AI demand",
+      "at": 2
+     },
+     {
+      "text": "Market stabilization fund",
+      "at": 2
+     }
+    ],
+    "cons": [
+     {
+      "text": "Fed hikes: 4.00-4.25%",
+      "at": 3
+     },
+     {
+      "text": "Doubts on AI spending",
+      "at": 3
+     },
+     {
+      "text": "Record dividend outflows Q2",
+      "at": 4
+     },
+     {
+      "text": "Extreme volatility",
+      "at": 4
+     }
+    ]
+   },
+   "lines": [
+    {
+     "say": "Let's weigh it up. On the positive side, many forecasters expect a firmer won in 2027.",
+     "cap": "Tailwind: a firmer won expected"
+    },
+    {
+     "say": "FX reforms keep the MSCI story alive, and chip exports remain strong on AI demand.",
+     "cap": "Tailwinds: FX reforms, chip exports"
+    },
+    {
+     "say": "There is also a market stabilization fund of about 10.8 trillion won, with talk of expanding it.",
+     "cap": "Tailwind: ~₩10.8T stabilization fund"
+    },
+    {
+     "say": "On the risk side, the Fed raised rates to 4.00 to 4.25% this week, and doubts about AI spending linger.",
+     "cap": "Risks: Fed hike to 4.00–4.25%, AI doubts"
+    },
+    {
+     "say": "Hana Securities also warns that record dividend payouts to foreigners in the second quarter could weigh on the won.",
+     "cap": "Risk: Q2 dividend outflows could hit the won"
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "type": "checklist",
+   "title": "Checklist for foreign investors",
+   "chapter": "Checklist for foreign investors",
+   "data": {
+    "head": "Screenshot this!",
+    "items": [
+     {
+      "text": "Track daily foreign net buying on KOSPI"
+     },
+     {
+      "text": "Watch USD/KRW: 1,300 is a key line"
+     },
+     {
+      "text": "Jan 2027: 24-hour won settlement launch"
+     },
+     {
+      "text": "June 2027: MSCI watch list decision"
+     },
+     {
+      "text": "Fed path and AI capex headlines"
+     },
+     {
+      "text": "Mind FX risk on top of stock risk"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "say": "Here is a quick checklist for foreign investors. Grab a screenshot.",
+     "cap": "Checklist for foreign investors"
+    },
+    {
+     "say": "One, track daily foreign net buying on the KOSPI. Two, watch the won, with 1,300 per dollar as a key line.",
+     "cap": "Foreign net buying · the won near 1,300"
+    },
+    {
+     "say": "Three, the 24-hour won settlement launch in January. Four, MSCI's watch list decision in June.",
+     "cap": "Jan settlement launch · June MSCI review"
+    },
+    {
+     "say": "Five, the Fed and AI spending headlines. And six, remember you carry currency risk on top of stock risk.",
+     "cap": "Fed & AI headlines · FX risk on top"
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "type": "outro",
+   "chapter": "Your take",
+   "data": {
+    "vs": [
+     "Money flows back",
+     "Still waiting"
+    ],
+    "next": "Next: January 2027 Korea Stock Outlook"
+   },
+   "lines": [
+    {
+     "say": "So, will foreign money flow back into Korea in 2027, or will investors keep waiting?",
+     "cap": "Flows back in 2027, or still waiting?"
+    },
+    {
+     "say": "Tell us bullish or bearish in the comments. We read every one.",
+     "cap": "Bullish or bearish? Tell us below!"
+    },
+    {
+     "say": "For more chart analysis, check out our blog in the description. It's in Korean, but the charts speak for themselves.",
+     "cap": "More charts on our blog (Korean) — link below"
+    },
+    {
+     "say": "If this helped, please subscribe, hit like, and turn on notifications.",
+     "cap": "Subscribe · Like · Notifications!"
+    },
+    {
+     "say": "Subscribe for a new Korea stock outlook every day. Thanks for watching, and see you next time.",
+     "cap": "A new Korea stock outlook every day. Thanks!"
+    }
+   ]
+  }
+ ]
+}
