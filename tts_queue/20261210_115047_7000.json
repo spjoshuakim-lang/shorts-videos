@@ -1,0 +1,14 @@
+{
+ "voice": "en-US-AvaMultilingualNeural",
+ "rate": "+5%",
+ "lines": {
+  "v1": "KOSPI crashed 42% from its peak. So where do Korean brokers see it in 2027?",
+  "v2": "KOSPI is Korea's main stock index. It closed at 5,260 on December 9th. Still up 25% this year, but down 42% from its June high.",
+  "v3": "Seven big Korean brokers gave 2027 ranges. The tops average about 8,600, and the highest reaches 9,300. The lowest floor is 4,500.",
+  "v4": "Wall Street got cautious too. JP Morgan cut its base case from 12,500 to 7,200, with a bull case of 9,000 and a bear case of 5,000.",
+  "v5": "The bull case: memory chip demand still beats supply, new value-up rules push shareholder returns, and Fed hikes may end in 2027.",
+  "v6": "The risks: doubts about AI spending, more memory supply coming, and wild swings with heavy foreign selling.",
+  "v7": "Key dates: Samsung's Q4 results in early January. Brokers are split on whether the second quarter is the low or the peak. And one broker sees Fed hikes ending around June.",
+  "v8": "Bullish or bearish? Comment below, and subscribe for a new Korea stock outlook every day."
+ }
+}
