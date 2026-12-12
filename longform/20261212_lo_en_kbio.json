@@ -1,0 +1,726 @@
+{
+ "title": "Korea Bio Stocks January 2027 Outlook",
+ "lang": "en",
+ "theme": "plum",
+ "music": "lofi",
+ "seed": 4817,
+ "voice": "en-US-AvaMultilingualNeural",
+ "rate": "+5%",
+ "brand": "Korea Stock Insight",
+ "blog": "blog.naver.com/spjoshuakim",
+ "disclaimer": "As of Dec 11, 2026 close. For information only, not investment advice. Do your own research.",
+ "thumb": {
+  "tag": "JANUARY 2027 OUTLOOK",
+  "l1": "K-Bio Stocks",
+  "big": "Rebound or Trap?",
+  "strip": [
+   {
+    "t": "-46%",
+    "tone": "down"
+   },
+   {
+    "t": "+27%",
+    "tone": "up"
+   },
+   {
+    "t": "JPM",
+    "tone": "gold"
+   }
+  ],
+  "sub": "Korea stock outlook",
+  "art": "line",
+  "palette": "plum"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "hook",
+   "title": "",
+   "chapter": "Korean biotech: bottom or trap?",
+   "data": {
+    "cards": [
+     {
+      "big": "-46%",
+      "sub": "KOSDAQ pharma 2026",
+      "tone": "down"
+     },
+     {
+      "big": "+27%",
+      "sub": "Celltrion this year",
+      "tone": "up"
+     },
+     {
+      "big": "Jan 11-14",
+      "sub": "JPM Healthcare Conf.",
+      "tone": "gold"
+     }
+    ],
+    "headline": "Korea Bio Stocks",
+    "headline2": "January 2027: Rebound or Trap?",
+    "tag": "JPM HEALTHCARE WEEK",
+    "chips": [
+     "2026 scorecard",
+     "Profits vs prices",
+     "Celltrion",
+     "Samsung Biologics",
+     "Alteogen shock",
+     "Key dates",
+     "Tailwinds & risks",
+     "Checklist"
+    ],
+    "head_at": 2,
+    "chips_at": 4
+   },
+   "lines": [
+    {
+     "say": "KOSDAQ pharma stocks fell about 46% this year. Yet Celltrion is up roughly 27%.",
+     "cap": "KOSDAQ pharma about -46% in 2026, Celltrion about +27%"
+    },
+    {
+     "say": "And in January, the biggest deal-making week in global healthcare puts two Korean giants on the main stage.",
+     "cap": "January: JPM Healthcare Conference, Korea on the main stage"
+    },
+    {
+     "say": "So is Korean biotech finally bottoming out, or is it a value trap?",
+     "cap": "Korean biotech: bottom, or value trap?"
+    },
+    {
+     "say": "Let's look at what Korean brokers expect for January and beyond, stock by stock.",
+     "cap": "What Korean brokers expect, stock by stock"
+    },
+    {
+     "say": "We will cover the winners, the losers, the key dates, and a checklist for foreign investors.",
+     "cap": "Winners, losers, key dates, and a checklist"
+    }
+   ]
+  },
+  {
+   "id": "score",
+   "type": "bars",
+   "title": "2026 scorecard: big gaps",
+   "chapter": "2026 scorecard: winners and losers",
+   "data": {
+    "unit": "%",
+    "rows": [
+     {
+      "name": "Celltrion",
+      "value": 27,
+      "label": "+27%",
+      "tone": "up",
+      "at": 1
+     },
+     {
+      "name": "Hanmi Pharm",
+      "value": 1,
+      "label": "+1%",
+      "tone": "up",
+      "at": 2
+     },
+     {
+      "name": "Samsung Biologics",
+      "value": -14,
+      "label": "-14%",
+      "tone": "down",
+      "at": 2
+     },
+     {
+      "name": "SK Biopharm",
+      "value": -30,
+      "label": "-30%",
+      "tone": "down",
+      "at": 3
+     },
+     {
+      "name": "Alteogen",
+      "value": -51,
+      "label": "-51%",
+      "tone": "down",
+      "at": 3
+     }
+    ]
+   },
+   "lines": [
+    {
+     "say": "First, the 2026 scorecard for five big Korean health care names, from the end of last year to the December 11 close.",
+     "cap": "2026 change, end of 2025 to Dec 11 close (approx.)"
+    },
+    {
+     "say": "Celltrion, the biosimilar maker, leads with a gain of about 27%.",
+     "cap": "Celltrion about +27%"
+    },
+    {
+     "say": "Hanmi Pharmaceutical is roughly flat, while Samsung Biologics is down about 14%.",
+     "cap": "Hanmi about flat, Samsung Biologics about -14%"
+    },
+    {
+     "say": "SK Biopharm lost about 30%, and Alteogen, once the top stock on KOSDAQ, has roughly halved.",
+     "cap": "SK Biopharm about -30%, Alteogen about -51%"
+    },
+    {
+     "say": "For context, KOSDAQ is Korea's tech and growth market, home to many smaller biotechs.",
+     "cap": "KOSDAQ = Korea's growth market, home to many biotechs"
+    }
+   ]
+  },
+  {
+   "id": "gap",
+   "type": "cards",
+   "title": "Profits up, prices down",
+   "chapter": "Why brokers say the bottom may be in",
+   "data": {
+    "cards": [
+     {
+      "title": "-46.3%",
+      "sub": "KOSDAQ pharma, 2026",
+      "tone": "down",
+      "at": 0
+     },
+     {
+      "title": "-10.3%",
+      "sub": "KOSPI pharma, 2026",
+      "tone": "down",
+      "at": 0
+     },
+     {
+      "title": "+25.3%",
+      "sub": "US biotech ETF, 2026",
+      "tone": "up",
+      "at": 1
+     },
+     {
+      "title": "+62.5%",
+      "sub": "Celltrion 2026E op. profit",
+      "tone": "up",
+      "at": 2
+     },
+     {
+      "title": "+16.1%",
+      "sub": "Samsung Bio 2026E op. profit",
+      "tone": "up",
+      "at": 2
+     },
+     {
+      "title": "Bottom in?",
+      "sub": "NH Investment & Securities",
+      "tone": "gold",
+      "at": 3
+     }
+    ]
+   },
+   "lines": [
+    {
+     "say": "NH Investment and Securities says KOSDAQ pharma fell 46.3% this year, and KOSPI pharma 10.3%, as of mid November.",
+     "cap": "KOSDAQ pharma -46.3%, KOSPI pharma -10.3% (NH, mid-Nov)"
+    },
+    {
+     "say": "Over the same period, a US biotech ETF rose 25.3%. Korea clearly lagged.",
+     "cap": "US biotech ETF +25.3% over the same period"
+    },
+    {
+     "say": "The odd part: NH expects Celltrion's operating profit to grow 62.5% this year, and Samsung Biologics' about 16%.",
+     "cap": "Yet 2026E operating profit: Celltrion +62.5%, Samsung Bio +16.1%"
+    },
+    {
+     "say": "Profits up, prices down. NH calls it a historic valuation low and expects a rebound in 2027.",
+     "cap": "NH: historic valuation low, rebound expected in 2027"
+    }
+   ]
+  },
+  {
+   "id": "cell",
+   "type": "line_chart",
+   "title": "Celltrion: the sector leader",
+   "chapter": "Celltrion: record profits",
+   "data": {
+    "unit": "KRW",
+    "points": [
+     {
+      "x": "Dec '25",
+      "v": 172.5,
+      "label": "₩173K",
+      "at": 0
+     },
+     {
+      "x": "Feb '26",
+      "v": 236.9,
+      "label": "₩237K",
+      "at": 1
+     },
+     {
+      "x": "Jun '26",
+      "v": 159.4,
+      "label": "₩159K",
+      "at": 1
+     },
+     {
+      "x": "Nov 4",
+      "v": 202.0,
+      "label": "₩202K",
+      "at": 2
+     },
+     {
+      "x": "Dec 11",
+      "v": 218.5,
+      "label": "₩218.5K",
+      "at": 3
+     }
+    ],
+    "callouts": [
+     {
+      "i": 2,
+      "text": "2026 low",
+      "tone": "down",
+      "at": 1
+     },
+     {
+      "i": 4,
+      "text": "+27% YTD",
+      "tone": "up",
+      "at": 3
+     }
+    ],
+    "side": {
+     "title": "Q3 op. profit +74%",
+     "sub": "₩525.3B, a record",
+     "tone": "up",
+     "at": 2
+    }
+   },
+   "lines": [
+    {
+     "say": "Let's start with the leader, Celltrion, which ended last year near 173,000 won.",
+     "cap": "Celltrion: about ₩173,000 at end-2025 (adjusted)"
+    },
+    {
+     "say": "It peaked in February, then slid to a low near 159,000 won in June.",
+     "cap": "Peak in February, low near ₩159,000 in June"
+    },
+    {
+     "say": "Then came record third quarter results: revenue up 53%, and operating profit up 74% to 525 billion won.",
+     "cap": "Record Q3: revenue +53%, operating profit +74% to ₩525.3B"
+    },
+    {
+     "say": "The stock closed at 218,500 won on December 11, up about 27% this year.",
+     "cap": "Dec 11 close ₩218,500, about +27% YTD"
+    }
+   ]
+  },
+  {
+   "id": "targets",
+   "type": "range_bars",
+   "title": "Celltrion: broker targets vs price",
+   "chapter": "Celltrion target prices",
+   "data": {
+    "min": 200000,
+    "max": 360000,
+    "step": 40000,
+    "rows": [
+     {
+      "name": "Mirae Asset",
+      "lo": 218500,
+      "hi": 350000,
+      "tone": "up",
+      "at": 1
+     },
+     {
+      "name": "Yuanta",
+      "lo": 218500,
+      "hi": 320000,
+      "tone": "mint",
+      "at": 2
+     },
+     {
+      "name": "Meritz",
+      "lo": 218500,
+      "hi": 310000,
+      "tone": "purple",
+      "at": 2
+     },
+     {
+      "name": "KB / NH",
+      "lo": 218500,
+      "hi": 300000,
+      "tone": "orange",
+      "at": 3
+     },
+     {
+      "name": "Samsung Sec.",
+      "lo": 218500,
+      "hi": 270000,
+      "tone": "pink",
+      "at": 3
+     }
+    ],
+    "marker": {
+     "v": 218500,
+     "label": "Close ₩218,500",
+     "at": 0
+    }
+   },
+   "lines": [
+    {
+     "say": "After those results, Korean brokers lined up to raise their Celltrion targets.",
+     "cap": "Brokers raised Celltrion targets after Q3"
+    },
+    {
+     "say": "Mirae Asset has the highest target at 350,000 won, about 60% above the latest close.",
+     "cap": "Mirae Asset ₩350,000, about 60% above the close"
+    },
+    {
+     "say": "Yuanta sits at 320,000 won, and Meritz at 310,000 won.",
+     "cap": "Yuanta ₩320,000 · Meritz ₩310,000"
+    },
+    {
+     "say": "KB and NH are at 300,000, while Samsung Securities is the most cautious at 270,000 won.",
+     "cap": "KB · NH ₩300,000 · Samsung Securities ₩270,000"
+    },
+    {
+     "say": "The bull case: newer biosimilars are a growing share of sales, which lifts margins. Targets are opinions, not promises.",
+     "cap": "Bull case: newer biosimilars lift margins. Targets aren't promises"
+    }
+   ]
+  },
+  {
+   "id": "sambio",
+   "type": "big_number",
+   "title": "Samsung Biologics: target trimmed",
+   "chapter": "Samsung Biologics: deal and delays",
+   "data": {
+    "value": 1.8,
+    "decimals": 1,
+    "prefix": "₩",
+    "suffix": "M",
+    "label": "KB Securities target (cut from ₩1.9M)",
+    "sub": "Close Dec 11: about ₩1.45M",
+    "tone": "gold",
+    "bullets": [
+     {
+      "text": "₩2.67T share sale to buy PolyPeptide",
+      "at": 2
+     },
+     {
+      "text": "Plant 6 construction start delayed",
+      "at": 3
+     },
+     {
+      "text": "2027E revenue ₩6.17T (+12.1%)",
+      "at": 4
+     },
+     {
+      "text": "2027E op. profit ₩2.85T (+17.3%)",
+      "at": 4
+     }
+    ]
+   },
+   "lines": [
+    {
+     "say": "Next, Samsung Biologics, Korea's largest contract drug manufacturer, known as a CDMO.",
+     "cap": "Samsung Biologics: Korea's largest CDMO"
+    },
+    {
+     "say": "On December 9, KB Securities cut its target to 1.8 million won from 1.9 million, but kept its buy rating.",
+     "cap": "KB: target ₩1.8M (from ₩1.9M), Buy kept"
+    },
+    {
+     "say": "The company raised about 2.67 trillion won in new shares to buy PolyPeptide, a Swiss peptide manufacturer.",
+     "cap": "₩2.67T new shares to acquire Swiss PolyPeptide"
+    },
+    {
+     "say": "KB also pointed to a later than expected construction start for its sixth plant.",
+     "cap": "Plant 6 start later than expected"
+    },
+    {
+     "say": "Excluding the deal, KB sees 2027 revenue of 6.17 trillion won, up 12%, and operating profit up about 17%.",
+     "cap": "2027E ex-deal: revenue ₩6.17T (+12.1%), OP ₩2.85T (+17.3%)"
+    },
+    {
+     "say": "Samsung Securities also has a 1.8 million won target. The stock closed near 1.45 million won.",
+     "cap": "Samsung Securities also ₩1.8M · close about ₩1.45M"
+    }
+   ]
+  },
+  {
+   "id": "alteo",
+   "type": "flow",
+   "title": "Alteogen: the US drug-price shock",
+   "chapter": "Alteogen and the US drug-price rule",
+   "data": {
+    "quote": {
+     "text": "A US rule change hit KOSDAQ's biotech star",
+     "at": 0
+    },
+    "steps": [
+     {
+      "text": "US rule, Nov 5",
+      "tone": "purple",
+      "at": 1
+     },
+     {
+      "text": "SC priced with IV",
+      "tone": "orange",
+      "at": 1
+     },
+     {
+      "text": "Royalty fears",
+      "tone": "down",
+      "at": 2
+     },
+     {
+      "text": "-16% in a day",
+      "tone": "down",
+      "at": 2
+     },
+     {
+      "text": "Targets cut",
+      "tone": "gold",
+      "at": 3
+     }
+    ]
+   },
+   "lines": [
+    {
+     "say": "Alteogen's technology turns IV drugs into quick injections under the skin, including Merck's Keytruda Qlex.",
+     "cap": "Alteogen: IV drugs → under-the-skin injections (Keytruda Qlex)"
+    },
+    {
+     "say": "In November, a final US Medicare rule let the injectable version be priced together with IV Keytruda from 2029.",
+     "cap": "US rule: SC version negotiated with IV Keytruda from 2029"
+    },
+    {
+     "say": "Investors feared smaller royalties, and the stock dropped 16% on November 9.",
+     "cap": "Royalty fears → -16% on Nov 9"
+    },
+    {
+     "say": "Shinhan cut its target to 430,000 won and IBK to 320,000, both keeping buy ratings and calling the impact limited.",
+     "cap": "Shinhan ₩430,000 · IBK ₩320,000, both Buy"
+    }
+   ]
+  },
+  {
+   "id": "dates",
+   "type": "timeline",
+   "title": "Key dates to watch",
+   "chapter": "Key dates: BIOSECURE list and JPM week",
+   "data": {
+    "events": [
+     {
+      "date": "By Dec 18",
+      "title": "US BIOSECURE list",
+      "sub": "Chinese biotech 'of concern'",
+      "stars": 3,
+      "tone": "orange",
+      "at": 0
+     },
+     {
+      "date": "Jan 11-14",
+      "title": "JPM Healthcare Conf.",
+      "sub": "San Francisco",
+      "stars": 3,
+      "tone": "gold",
+      "at": 1
+     },
+     {
+      "date": "Jan 12",
+      "title": "Samsung Bio · Celltrion",
+      "sub": "Main-track presentations",
+      "stars": 3,
+      "tone": "up",
+      "at": 2
+     },
+     {
+      "date": "Jan 14",
+      "title": "Hanmi · Lotte Bio · SK Biopharm",
+      "sub": "Asia-Pacific track",
+      "stars": 2,
+      "tone": "mint",
+      "at": 3
+     },
+     {
+      "date": "Q1 2027",
+      "title": "PolyPeptide deal close",
+      "sub": "End-2026 or Q1, per reports",
+      "stars": 2,
+      "tone": "purple",
+      "at": 4
+     }
+    ]
+   },
+   "lines": [
+    {
+     "say": "By December 18, the US is due to publish its BIOSECURE list of Chinese biotech companies of concern, which could shift orders toward Korean CDMOs.",
+     "cap": "By Dec 18: US BIOSECURE list, possible orders for Korean CDMOs"
+    },
+    {
+     "say": "Then, from January 11 to 14, the JP Morgan Healthcare Conference in San Francisco, where licensing and M&A deals are discussed.",
+     "cap": "Jan 11-14: JPM Healthcare Conference, San Francisco"
+    },
+    {
+     "say": "On January 12, Samsung Biologics and Celltrion present on the main track.",
+     "cap": "Jan 12: Samsung Biologics & Celltrion, main track"
+    },
+    {
+     "say": "On January 14, Hanmi, Lotte Biologics and SK Biopharm present on the Asia Pacific track.",
+     "cap": "Jan 14: Hanmi, Lotte Biologics, SK Biopharm"
+    },
+    {
+     "say": "And the PolyPeptide deal is expected to close at the end of this year or in the first quarter.",
+     "cap": "PolyPeptide deal close: end-2026 or Q1 2027"
+    }
+   ]
+  },
+  {
+   "id": "procon",
+   "type": "pros_cons",
+   "title": "Tailwinds & risks",
+   "chapter": "Tailwinds and risks",
+   "data": {
+    "pros": [
+     {
+      "text": "Record profits, low valuations",
+      "at": 1
+     },
+     {
+      "text": "BIOSECURE may shift orders",
+      "at": 1
+     },
+     {
+      "text": "JPM licensing & deal flow",
+      "at": 2
+     }
+    ],
+    "cons": [
+     {
+      "text": "US drug-pricing rules",
+      "at": 3
+     },
+     {
+      "text": "Stronger won trims exports",
+      "at": 4
+     },
+     {
+      "text": "Dilution, delays, deal hype",
+      "at": 5
+     }
+    ]
+   },
+   "lines": [
+    {
+     "say": "Let's weigh the tailwinds against the risks.",
+     "cap": "Tailwinds vs risks"
+    },
+    {
+     "say": "On the plus side: record profits at the leaders, low valuations, and a US law that may push customers away from Chinese CDMOs.",
+     "cap": "Plus: record profits, low valuations, BIOSECURE"
+    },
+    {
+     "say": "JPM week can also bring licensing news. Hanmi, NH's mid cap pick, signed about 5 trillion won in tech export deals this year.",
+     "cap": "JPM licensing news · Hanmi ₩5T in deals this year (NH)"
+    },
+    {
+     "say": "On the risk side, US drug pricing rules, as Alteogen showed.",
+     "cap": "Risk: US drug-pricing rules"
+    },
+    {
+     "say": "A stronger won can also shrink export earnings when converted back to won.",
+     "cap": "Risk: a stronger won trims export earnings"
+    },
+    {
+     "say": "And watch for share dilution, plant delays, and deal headlines that fall short of hype.",
+     "cap": "Risk: dilution, delays, deal hype"
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "type": "checklist",
+   "title": "Checklist for foreign investors",
+   "chapter": "Checklist for foreign investors",
+   "data": {
+    "head": "Screenshot this!",
+    "items": [
+     {
+      "text": "Check the BIOSECURE list by Dec 18",
+      "at": 1
+     },
+     {
+      "text": "Watch JPM headlines, Jan 11-14",
+      "at": 2
+     },
+     {
+      "text": "Separate deal size from upfront cash",
+      "at": 3
+     },
+     {
+      "text": "Track the won and US drug-pricing news",
+      "at": 4
+     },
+     {
+      "text": "Leaders and small biotechs move differently",
+      "at": 5
+     }
+    ]
+   },
+   "lines": [
+    {
+     "say": "Here's a checklist for foreign investors. Screenshot this.",
+     "cap": "Checklist for foreign investors — screenshot this!"
+    },
+    {
+     "say": "One, check the BIOSECURE list and which companies it names.",
+     "cap": "1. Check the BIOSECURE list"
+    },
+    {
+     "say": "Two, watch JPM headlines from January 11 to 14.",
+     "cap": "2. Watch JPM headlines, Jan 11-14"
+    },
+    {
+     "say": "Three, separate a deal's headline value from the upfront cash actually paid.",
+     "cap": "3. Headline value vs upfront cash"
+    },
+    {
+     "say": "Four, track the won and US drug pricing news.",
+     "cap": "4. Track the won and US drug pricing"
+    },
+    {
+     "say": "And five, remember that profitable leaders and small biotechs can move very differently.",
+     "cap": "5. Leaders and small biotechs move differently"
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "type": "outro",
+   "title": "",
+   "chapter": "Wrap-up",
+   "data": {
+    "vs": [
+     "Rebound",
+     "Value trap"
+    ],
+    "next": "Next: Korea Shipbuilding Stocks 2027 Outlook"
+   },
+   "lines": [
+    {
+     "say": "So, Korean bio stocks in January. Rebound or value trap? What's your call?",
+     "cap": "Korean bio stocks: rebound or value trap?"
+    },
+    {
+     "say": "Tell us what you think in the comments.",
+     "cap": "Tell us in the comments!"
+    },
+    {
+     "say": "For more chart analysis, visit our blog, written in Korean, linked in the description.",
+     "cap": "More charts on our blog (Korean), link in the description"
+    },
+    {
+     "say": "If this helped, please subscribe, hit like, and turn on notifications.",
+     "cap": "Subscribe · Like · Turn on notifications!"
+    },
+    {
+     "say": "Subscribers get a new Korea stock outlook every day. Thanks for watching, and see you next time.",
+     "cap": "A new Korea stock outlook every day. Thanks for watching!"
+    }
+   ]
+  }
+ ]
+}
