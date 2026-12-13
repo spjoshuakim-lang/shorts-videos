@@ -12,8 +12,8 @@ import render_story as R
 
 W, H, FPS = R.W, R.H, R.FPS
 
-TX_KO = dict(title="쇼츠에서 구독하는 법", sub_line="모르면 손해 보는 돈 정보 #shorts", on="구독중", off="구독", done="구독 완료!",
-             here="여기!", cap1="화면 아래 채널 이름 옆\n'구독' 버튼을 눌러주세요!", cap2="매일 모르면 손해 보는\n정보를 올려드릴게요!",
+TX_KO = dict(title="쇼츠에서 구독하는 법", sub_line="매일 알아두면 좋은 이야기 #shorts", on="구독중", off="구독", done="구독 완료!",
+             here="여기!", cap1="화면 아래 채널 이름 옆\n'구독' 버튼을 눌러주세요!", cap2="매일 알아두면 좋은\n이야기를 올려드릴게요!",
              bell="알림 설정까지 하면 새 영상을 바로 받아요")
 TX_EN = dict(title="How to subscribe on Shorts", sub_line="Korea stock outlook #shorts", on="Subscribed", off="Subscribe",
              done="Subscribed!", here="Tap here!", cap1="Tap 'Subscribe' next to\nthe channel name below!",
