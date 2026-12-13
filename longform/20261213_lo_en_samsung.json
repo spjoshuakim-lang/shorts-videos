@@ -1,0 +1,696 @@
+{
+ "title": "Samsung Electronics 2027 Outlook",
+ "lang": "en",
+ "theme": "navy",
+ "music": "house",
+ "seed": 7319,
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+5%",
+ "brand": "Korea Stock Insight",
+ "blog": "blog.naver.com/spjoshuakim",
+ "disclaimer": "As of Dec 11, 2026 close (KRX). Broker targets as of Nov 2026. For information only, not investment advice. Do your own research.",
+ "thumb": {
+  "tag": "2027 OUTLOOK",
+  "l1": "Samsung Electronics",
+  "big": "Bargain or Trap?",
+  "strip": [
+   {
+    "t": "-51%",
+    "tone": "down"
+   },
+   {
+    "t": "₩640T",
+    "tone": "up"
+   },
+   {
+    "t": "3x P/E",
+    "tone": "gold"
+   }
+  ],
+  "sub": "Korea stock outlook",
+  "art": "candles",
+  "palette": "navy"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "hook",
+   "title": "",
+   "chapter": "Down 51% while profits explode?",
+   "data": {
+    "cards": [
+     {
+      "big": "-51%",
+      "sub": "from June peak",
+      "tone": "down"
+     },
+     {
+      "big": "14x",
+      "sub": "profit, 2025 → 2027E",
+      "tone": "up"
+     },
+     {
+      "big": "~3x",
+      "sub": "P/E, per KB Securities",
+      "tone": "gold"
+     }
+    ],
+    "headline": "Samsung Electronics 2027",
+    "headline2": "Bargain or Value Trap?",
+    "tag": "2027 Korea stock outlook",
+    "chips": [
+     "Price check",
+     "Profit boom",
+     "Why HBM",
+     "Broker targets",
+     "Cheap or trap",
+     "Payouts",
+     "Key dates",
+     "Checklist"
+    ],
+    "head_at": 2,
+    "chips_at": 4
+   },
+   "lines": [
+    {
+     "say": "Samsung's stock has fallen about 51% from its June peak, yet analysts expect profits to grow roughly fourteenfold by 2027.",
+     "cap": "Stock -51% from peak, profits seen up ~14x"
+    },
+    {
+     "say": "On one broker's math, the world's biggest memory maker now trades at about three times next year's earnings.",
+     "cap": "About 3x forward earnings, per KB Securities"
+    },
+    {
+     "say": "So is Samsung Electronics the bargain of 2027, or a value trap at the top of the memory cycle?",
+     "cap": "Bargain of 2027, or a value trap?"
+    },
+    {
+     "say": "Today we'll look at the numbers, what Korean and global brokers expect, the key dates, and the real risks.",
+     "cap": "Numbers · broker views · key dates · risks"
+    },
+    {
+     "say": "Stay to the end for a simple checklist you can use before making any decision.",
+     "cap": "Checklist at the end!"
+    }
+   ]
+  },
+  {
+   "id": "price",
+   "type": "line_chart",
+   "title": "A Wild Ride in 2026",
+   "chapter": "Where the stock stands now",
+   "data": {
+    "points": [
+     {
+      "x": "Dec 30 '25",
+      "v": 119900,
+      "label": "₩119,900",
+      "at": 0
+     },
+     {
+      "x": "Jun 18",
+      "v": 362500,
+      "label": "₩362,500",
+      "at": 1
+     },
+     {
+      "x": "Nov 6",
+      "v": 188700,
+      "label": "₩188,700",
+      "at": 2
+     },
+     {
+      "x": "Nov 13",
+      "v": 206000,
+      "label": "₩206,000",
+      "at": 2
+     },
+     {
+      "x": "Dec 10",
+      "v": 186900,
+      "label": "₩186,900",
+      "at": 3
+     },
+     {
+      "x": "Dec 11",
+      "v": 175900,
+      "label": "₩175,900",
+      "at": 3
+     }
+    ],
+    "callouts": [
+     {
+      "i": 1,
+      "text": "Peak close",
+      "tone": "up",
+      "at": 1
+     },
+     {
+      "i": 5,
+      "text": "-5.89% in a day",
+      "tone": "down",
+      "at": 3
+     }
+    ],
+    "side": {
+     "title": "-51%",
+     "sub": "from June peak close",
+     "tone": "down",
+     "at": 4
+    }
+   },
+   "lines": [
+    {
+     "say": "Samsung ended 2025 at 119,900 won. Then the memory boom took over.",
+     "cap": "End of 2025: ₩119,900"
+    },
+    {
+     "say": "By June 18 it closed at a record 362,500 won, about three times its price at the start of the year.",
+     "cap": "Jun 18: record close ₩362,500"
+    },
+    {
+     "say": "Since then, fears about AI spending have hit hard. It fell below 200,000 won in early November.",
+     "cap": "AI spending fears: below ₩200,000 in November"
+    },
+    {
+     "say": "On December 11 alone it dropped 5.89% to 175,900 won, as KOSPI fell more than 5% that day.",
+     "cap": "Dec 11: -5.89% to ₩175,900, KOSPI -5.36%"
+    },
+    {
+     "say": "That's about 51% below the June peak, but still up roughly 47% for the year.",
+     "cap": "-51% from peak, still about +47% year to date"
+    }
+   ]
+  },
+  {
+   "id": "profit",
+   "type": "bars",
+   "title": "Operating Profit Is Exploding",
+   "chapter": "The profit boom in numbers",
+   "data": {
+    "unit": "T",
+    "rows": [
+     {
+      "name": "2025 actual",
+      "value": 43.7,
+      "label": "₩43.7T",
+      "tone": "white",
+      "at": 0
+     },
+     {
+      "name": "2026E (KB)",
+      "value": 382,
+      "label": "₩382T",
+      "tone": "gold",
+      "at": 1
+     },
+     {
+      "name": "2027E consensus",
+      "value": 606.6,
+      "label": "₩606.6T",
+      "tone": "up",
+      "at": 2
+     },
+     {
+      "name": "2027E (KB)",
+      "value": 640,
+      "label": "₩640T",
+      "tone": "mint",
+      "at": 3
+     }
+    ]
+   },
+   "lines": [
+    {
+     "say": "Now the other side of the story. In 2025, Samsung earned 43.7 trillion won in operating profit.",
+     "cap": "2025 operating profit: ₩43.7 trillion"
+    },
+    {
+     "say": "For 2026, KB Securities expects about 382 trillion won. In the third quarter alone, Samsung made a record 107.4 trillion.",
+     "cap": "2026E ₩382T · Q3 alone a record ₩107.4T"
+    },
+    {
+     "say": "For 2027, the FnGuide consensus in early November stood at about 606.6 trillion won.",
+     "cap": "2027E consensus: about ₩606.6T"
+    },
+    {
+     "say": "KB Securities is even higher, at 640 trillion won, which it says could top Nvidia's profit next year.",
+     "cap": "KB: ₩640T in 2027, possibly above Nvidia"
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "type": "flow",
+   "title": "Why Memory Profits Are Surging",
+   "chapter": "Why HBM changes everything",
+   "data": {
+    "quote": {
+     "text": "Samsung says its HBM supply for next year is sold out",
+     "at": 4
+    },
+    "steps": [
+     {
+      "text": "AI needs HBM",
+      "tone": "purple",
+      "at": 0
+     },
+     {
+      "text": "HBM takes capacity",
+      "tone": "orange",
+      "at": 1
+     },
+     {
+      "text": "Inventory < 10 days",
+      "tone": "gold",
+      "at": 2
+     },
+     {
+      "text": "Prices jump",
+      "tone": "up",
+      "at": 3
+     },
+     {
+      "text": "Record profits",
+      "tone": "mint",
+      "at": 3
+     }
+    ]
+   },
+   "lines": [
+    {
+     "say": "Why is this happening? AI servers need high bandwidth memory, or HBM, stacked right next to the GPU.",
+     "cap": "AI servers need HBM, high bandwidth memory"
+    },
+    {
+     "say": "Making HBM takes a lot of factory space. KB expects about 32% of DRAM capacity to go to HBM.",
+     "cap": "KB: about 32% of DRAM capacity to HBM"
+    },
+    {
+     "say": "That leaves less regular DRAM. Memory inventories have reportedly fallen below 10 days, a record low.",
+     "cap": "Memory inventories reportedly below 10 days"
+    },
+    {
+     "say": "So prices are rising. KB expects Samsung's average HBM price to rise about 150% in 2027.",
+     "cap": "KB: Samsung HBM prices +150% in 2027"
+    },
+    {
+     "say": "And Samsung itself said on its third quarter call that its HBM supply for next year is sold out.",
+     "cap": "Samsung: next year's HBM supply sold out"
+    }
+   ]
+  },
+  {
+   "id": "targets",
+   "type": "range_bars",
+   "title": "What Brokers Expect",
+   "chapter": "Broker target prices",
+   "data": {
+    "rows": [
+     {
+      "name": "2026 closes",
+      "lo": 119900,
+      "hi": 362500,
+      "tone": "gold",
+      "at": 0
+     },
+     {
+      "name": "21 broker targets",
+      "lo": 270000,
+      "hi": 690000,
+      "tone": "up",
+      "at": 1
+     },
+     {
+      "name": "MS ↔ KB",
+      "lo": 309000,
+      "hi": 600000,
+      "tone": "purple",
+      "at": 3
+     }
+    ],
+    "marker": {
+     "v": 175900,
+     "label": "Now ₩175,900",
+     "at": 4
+    },
+    "min": 100000,
+    "max": 700000,
+    "step": 100000
+   },
+   "lines": [
+    {
+     "say": "Here's how far apart price and targets are. This year Samsung closed between about 120,000 and 362,500 won.",
+     "cap": "2026 closing range: ₩119,900 to ₩362,500"
+    },
+    {
+     "say": "In early November, 21 Korean brokers had targets from 270,000 won at BNK to 690,000 won at Yuanta.",
+     "cap": "21 broker targets: ₩270,000 to ₩690,000"
+    },
+    {
+     "say": "Their average was about 472,000 won, and 20 of the 21 rated the stock a buy.",
+     "cap": "Average about ₩472,000 · 20 of 21 say buy"
+    },
+    {
+     "say": "Morgan Stanley cut its target to 309,000 won but kept Samsung as its top pick. KB holds at 600,000.",
+     "cap": "Morgan Stanley ₩309,000 · KB ₩600,000"
+    },
+    {
+     "say": "The stock sits at 175,900 won, below even the lowest target. Either brokers are too bullish, or the market is too scared.",
+     "cap": "Now ₩175,900, below every target"
+    }
+   ]
+  },
+  {
+   "id": "cheap",
+   "type": "big_number",
+   "title": "Cheap or a Value Trap?",
+   "chapter": "Why the market doubts it",
+   "data": {
+    "value": 3,
+    "decimals": 0,
+    "prefix": "~",
+    "suffix": "x",
+    "label": "Forward P/E",
+    "sub": "KB Securities estimate",
+    "tone": "gold",
+    "bullets": [
+     {
+      "text": "Fear: memory cycle peaks",
+      "at": 2
+     },
+     {
+      "text": "New supply from late 2027",
+      "at": 2
+     },
+     {
+      "text": "AI spending doubts",
+      "at": 3
+     },
+     {
+      "text": "Foreign selling",
+      "at": 4
+     }
+    ]
+   },
+   "lines": [
+    {
+     "say": "KB estimates Samsung's price to earnings ratio is near three times. For a global tech giant, that is extremely low.",
+     "cap": "P/E near 3x, per KB Securities"
+    },
+    {
+     "say": "Why so cheap? Memory is a cycle business. Investors worry that today's peak profits won't last.",
+     "cap": "Memory is cyclical: will peak profits last?"
+    },
+    {
+     "say": "Morgan Stanley flags new capacity arriving from late 2027, which could weigh on prices and profits from 2028.",
+     "cap": "Morgan Stanley: new supply from late 2027"
+    },
+    {
+     "say": "Then there's AI spending. Reports of stalled data center projects and slowing AI revenue have spooked the market.",
+     "cap": "Stalled data centers, AI revenue doubts"
+    },
+    {
+     "say": "And foreigners are selling. On December 11, they sold about 926 billion won of Samsung shares in one day.",
+     "cap": "Dec 11: foreigners sold ~₩926B of Samsung"
+    }
+   ]
+  },
+  {
+   "id": "payout",
+   "type": "cards",
+   "title": "Shareholder Returns to Watch",
+   "chapter": "Dividends and buybacks",
+   "data": {
+    "cards": [
+     {
+      "title": "₩90-110T",
+      "sub": "2026 return program",
+      "tone": "mint",
+      "at": 1
+     },
+     {
+      "title": "₩35T",
+      "sub": "returned by Q3",
+      "tone": "gold",
+      "at": 1
+     },
+     {
+      "title": "₩4,601",
+      "sub": "Q3 dividend per share",
+      "tone": "up",
+      "at": 2
+     },
+     {
+      "title": "Late Jan",
+      "sub": "new 3-year policy expected",
+      "tone": "purple",
+      "at": 3
+     }
+    ]
+   },
+   "lines": [
+    {
+     "say": "Another thing foreign investors watch closely is shareholder returns, a big part of Korea's value-up push.",
+     "cap": "Shareholder returns: key for the 'Korea discount'"
+    },
+    {
+     "say": "Samsung set a 2026 return program of 90 to 110 trillion won, and had returned about 35 trillion by the third quarter.",
+     "cap": "2026 program ₩90-110T · about ₩35T done by Q3"
+    },
+    {
+     "say": "Its third quarter dividend alone was 4,601 won per share, and the CFO signaled large buybacks and cancellations.",
+     "cap": "Q3 dividend ₩4,601 · buybacks signaled"
+    },
+    {
+     "say": "KB expects a new three-year return policy around late January. That could be a major catalyst, either way.",
+     "cap": "New 3-year policy expected around late January"
+    }
+   ]
+  },
+  {
+   "id": "dates",
+   "type": "timeline",
+   "title": "Key Dates Ahead",
+   "chapter": "Key dates to watch",
+   "data": {
+    "events": [
+     {
+      "date": "Dec 14 (US)",
+      "title": "Oracle earnings",
+      "sub": "AI data center spending",
+      "stars": 2,
+      "tone": "orange",
+      "at": 1
+     },
+     {
+      "date": "Dec 17 (US)",
+      "title": "Micron earnings",
+      "sub": "Memory price check",
+      "stars": 3,
+      "tone": "up",
+      "at": 1
+     },
+     {
+      "date": "Early Jan",
+      "title": "Q4 preliminary results",
+      "sub": "KB sees ~₩128T profit",
+      "stars": 3,
+      "tone": "gold",
+      "at": 2
+     },
+     {
+      "date": "Late Jan",
+      "title": "Full results + payout policy",
+      "sub": "3-year return plan",
+      "stars": 3,
+      "tone": "mint",
+      "at": 3
+     },
+     {
+      "date": "H1 2027",
+      "title": "HBM4E mass production",
+      "sub": "Next-gen AI memory",
+      "stars": 2,
+      "tone": "purple",
+      "at": 4
+     }
+    ]
+   },
+   "lines": [
+    {
+     "say": "Here are the dates that could move the stock.",
+     "cap": "Dates that could move Samsung"
+    },
+    {
+     "say": "First, U.S. earnings from Oracle on December 14 and Micron on December 17. Micron is a direct read on memory prices.",
+     "cap": "Oracle Dec 14 · Micron Dec 17 (US time)"
+    },
+    {
+     "say": "In early January, Samsung reports preliminary fourth quarter results. KB expects about 128 trillion won in profit.",
+     "cap": "Early Jan: Q4 preliminary results, KB ~₩128T"
+    },
+    {
+     "say": "Around late January come full results and, possibly, the new shareholder return policy.",
+     "cap": "Late Jan: full results + payout policy"
+    },
+    {
+     "say": "And in the first half of 2027, Samsung plans mass production of HBM4E, its next generation AI memory.",
+     "cap": "H1 2027: HBM4E mass production"
+    }
+   ]
+  },
+  {
+   "id": "procon",
+   "type": "pros_cons",
+   "title": "Tailwinds vs Risks",
+   "chapter": "Tailwinds and risks",
+   "data": {
+    "pros": [
+     {
+      "text": "HBM sold out for 2027",
+      "at": 1
+     },
+     {
+      "text": "Memory shortage, low inventory",
+      "at": 1
+     },
+     {
+      "text": "Bigger shareholder returns",
+      "at": 2
+     }
+    ],
+    "cons": [
+     {
+      "text": "AI spending slowdown",
+      "at": 3
+     },
+     {
+      "text": "New supply from late 2027",
+      "at": 4
+     },
+     {
+      "text": "Foreign selling, high volatility",
+      "at": 4
+     }
+    ]
+   },
+   "lines": [
+    {
+     "say": "Let's put it together.",
+     "cap": "Tailwinds vs risks"
+    },
+    {
+     "say": "On the bullish side, HBM is sold out for next year, and memory remains in short supply.",
+     "cap": "HBM sold out · memory shortage"
+    },
+    {
+     "say": "Bigger dividends and buybacks could also help close the so-called Korea discount.",
+     "cap": "Bigger payouts could ease the Korea discount"
+    },
+    {
+     "say": "On the risk side, any slowdown in AI data center spending would hit memory demand quickly.",
+     "cap": "Risk: AI spending slowdown"
+    },
+    {
+     "say": "New supply from late 2027 and heavy foreign selling could keep the stock volatile.",
+     "cap": "Risk: new supply · foreign selling"
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "type": "checklist",
+   "title": "Checklist for Foreign Investors",
+   "chapter": "Checklist for foreign investors",
+   "data": {
+    "head": "Screenshot this!",
+    "items": [
+     {
+      "text": "Track Micron results and memory prices"
+     },
+     {
+      "text": "Watch AI data center spending news"
+     },
+     {
+      "text": "Check Q4 results in early January"
+     },
+     {
+      "text": "Read the new payout policy"
+     },
+     {
+      "text": "Follow foreign net buying in Korea"
+     },
+     {
+      "text": "Mind the won: FX affects your return"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "say": "Here's a checklist for foreign investors. Grab a screenshot.",
+     "cap": "Checklist for foreign investors"
+    },
+    {
+     "say": "One, track Micron's results and memory price trends.",
+     "cap": "Micron results · memory prices"
+    },
+    {
+     "say": "Two, watch for news on AI data center spending.",
+     "cap": "AI data center spending news"
+    },
+    {
+     "say": "Three, check Samsung's fourth quarter numbers in early January.",
+     "cap": "Q4 results in early January"
+    },
+    {
+     "say": "Four, read the new shareholder return policy when it comes out.",
+     "cap": "New shareholder return policy"
+    },
+    {
+     "say": "Five, follow whether foreign investors turn back to net buying in Korea.",
+     "cap": "Foreign net buying in Korea"
+    },
+    {
+     "say": "And six, remember the won. Currency moves can add to or cut your return in dollars.",
+     "cap": "Currency moves affect your dollar return"
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "type": "outro",
+   "title": "",
+   "chapter": "Wrap-up",
+   "data": {
+    "vs": [
+     "Bargain",
+     "Value trap"
+    ],
+    "next": "Next: Korea Shipbuilding Stocks 2027 Outlook"
+   },
+   "lines": [
+    {
+     "say": "So, Samsung Electronics heading into 2027. Bargain or value trap? What's your call?",
+     "cap": "Samsung in 2027: bargain or value trap?"
+    },
+    {
+     "say": "Tell us what you think in the comments.",
+     "cap": "Tell us in the comments!"
+    },
+    {
+     "say": "For more chart analysis, visit our blog, written in Korean, linked in the description.",
+     "cap": "More charts on our blog (Korean), link in the description"
+    },
+    {
+     "say": "If this helped, please subscribe, hit like, and turn on notifications.",
+     "cap": "Subscribe · Like · Turn on notifications!"
+    },
+    {
+     "say": "Subscribers get a new Korea stock outlook every day. Thanks for watching, and see you next time.",
+     "cap": "A new Korea stock outlook every day. Thanks for watching!"
+    }
+   ]
+  }
+ ]
+}
