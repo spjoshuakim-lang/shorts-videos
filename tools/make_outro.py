@@ -12,8 +12,8 @@ import render_story as R
 
 W, H, FPS = R.W, R.H, R.FPS
 
-TX_KO = dict(title="쇼츠에서 구독하는 법", sub_line="오늘의 주식 순위 #shorts", on="구독중", off="구독", done="구독 완료!",
-             here="여기!", cap1="화면 아래 채널 이름 옆\n'구독' 버튼을 눌러주세요!", cap2="매일 새로운 주식 영상을\n올려드릴게요!",
+TX_KO = dict(title="쇼츠에서 구독하는 법", sub_line="모르면 손해 보는 돈 정보 #shorts", on="구독중", off="구독", done="구독 완료!",
+             here="여기!", cap1="화면 아래 채널 이름 옆\n'구독' 버튼을 눌러주세요!", cap2="매일 모르면 손해 보는\n정보를 올려드릴게요!",
              bell="알림 설정까지 하면 새 영상을 바로 받아요")
 TX_EN = dict(title="How to subscribe on Shorts", sub_line="Korea stock outlook #shorts", on="Subscribed", off="Subscribe",
              done="Subscribed!", here="Tap here!", cap1="Tap 'Subscribe' next to\nthe channel name below!",
@@ -29,8 +29,10 @@ def main(vdir, out, lang="ko"):
     dur = t_o2 + v["o2"] + 0.8
     BG = R.make_bg(R.T["bg2"], seed=7)
     PX0, PY0, PX1, PY1 = 230, 250, 850, 1380
-    NAME = R.text_im("Korea Stock Insight" if lang == "en" else "@주식의 원리", 24 if lang == "en" else 38, (255, 255, 255))
+    NAME = R.text_im("Korea Stock Insight" if lang == "en" else "@지금_뜨는_이야기", 24 if lang == "en" else 30, (255, 255, 255))
     BX, BY = PX0 + 120 + NAME.width + 80, 1250  # subscribe button centre, right after the channel name
+    if lang != "en":  # keep the Korean pill inside the phone even with a long channel handle
+        BX = min(BX, PX1 - 30 - 70)
     if lang == "en":  # wider English pill: keep it clear of the name and inside the phone
         half = max(R.text_im(X["off"], 28, (255, 255, 255)).width, R.text_im(X["on"], 28, (255, 255, 255)).width) / 2 + 22
         BX = min(PX0 + 120 + NAME.width + 18 + half, PX1 - 10 - half)
@@ -53,7 +55,8 @@ def main(vdir, out, lang="ko"):
         img.alpha_composite(lay)
         R.paste_c(img, R.emoji("📈", 50), PX0 + 66, BY)
         R.paste_c(img, NAME, PX0 + 120 + NAME.width / 2, BY)
-        R.txt(img, PX0 + 200, BY + 70, X["sub_line"], 30, (200, 200, 210), bold=False)
+        SUB = R.text_im(X["sub_line"], 28, (200, 200, 210), bold=False)
+        R.txt(img, PX0 + 40 + SUB.width / 2, BY + 70, X["sub_line"], 28, (200, 200, 210), bold=False)
         done = t >= TAP + 0.1
         bw, bh = (230 if lang == "en" else 140), 64
         if not done and t > 0.6:  # pulse ring
@@ -72,7 +75,7 @@ def main(vdir, out, lang="ko"):
             R.paste_c(img, R.emoji("✅", 120), W / 2, 560, scale=k)
             R.txt(img, W / 2, 700, X["done"], 80, R.GOLD, scale=k)
         else:
-            R.txt(img, BX - (150 if lang == "en" else 40), BY - 150, X["here"], 56, R.GOLD, scale=1 + 0.06 * math.sin(t * 8))
+            R.txt(img, BX - (150 if lang == "en" else 130), BY - 150, X["here"], 56, R.GOLD, scale=1 + 0.06 * math.sin(t * 8))
             R.paste_c(img, R.emoji("⬇️", 70), BX, BY - 85 + 8 * math.sin(t * 8))
         # finger: slides in, taps, leaves
         if 2.4 < t < TAP + 1.4:
