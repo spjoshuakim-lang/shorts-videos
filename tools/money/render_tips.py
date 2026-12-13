@@ -133,7 +133,7 @@ def caption(cv, c, li, lt):
 
 def header(cv, c, t):
     d = ImageDraw.Draw(cv, "RGBA")
-    brand = c.spec.get("brand", "주식의 원리")
+    brand = c.spec.get("brand", "지금 뜨는 이야기")
     im = text_img(brand, 34, (255, 255, 255), "M"); bw = im.width + 60
     paste(cv, rbox(bw, 64, (0, 0, 0, 110), 32), W // 2, 120)
     paste(cv, im, W // 2, 120)
