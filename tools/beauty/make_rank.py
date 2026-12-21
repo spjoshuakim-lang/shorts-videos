@@ -22,7 +22,8 @@ def run(*a):
 def main():
     spec_path, out = sys.argv[1], sys.argv[2]; flags = sys.argv[3:]
     spec = json.load(open(spec_path, encoding="utf-8")); sc = scenes(spec)
-    assert 3 <= len(spec["items"]) <= 6, "3~6 items"
+    f = spec.get("format", "rank"); n = len(spec["items"])
+    assert (n == 2) if f == "vs" else (3 <= n <= 6), "vs: 2 items, others: 3~6 items"
     os.makedirs(out, exist_ok=True); vdir = f"{out}/voice"; keys = {}
     for i, (_, d) in enumerate(sc):
         assert d.get("lines"), f"scene {i} has no lines"
