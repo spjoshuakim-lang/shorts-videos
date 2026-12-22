@@ -3,10 +3,13 @@ GitHub Actions(.github/workflows/instagram.yml)에서만 실행. 토큰은 Secre
 한 번 결과가 남은 job 은 다시 게시하지 않습니다(중복 게시 방지)."""
 import glob, json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
-API = os.environ.get("IG_API", "https://graph.instagram.com")
 VER = os.environ.get("IG_VERSION", "v26.0")
 POLL = float(os.environ.get("IG_POLL", "20"))
 TOKEN = os.environ.get("IG_ACCESS_TOKEN", "").strip()
+# 통합 로그인(시스템 사용자) 토큰은 graph.facebook.com + 계정 ID, Instagram 로그인 토큰(IG...)은 graph.instagram.com + /me
+IG_LOGIN = TOKEN.startswith("IG")
+API = os.environ.get("IG_API") or ("https://graph.instagram.com" if IG_LOGIN else "https://graph.facebook.com")
+USER_ID = os.environ.get("IG_USER_ID", "").strip()
 
 
 class IGError(Exception):
@@ -64,9 +67,13 @@ def container(uid, job, resumable):
 
 
 def publish(job):
-    me = call("GET", f"{API}/{VER}/me", {"fields": "user_id,username"})
-    me = me["data"][0] if isinstance(me.get("data"), list) else me
-    uid = me["user_id"]
+    if IG_LOGIN:
+        me = call("GET", f"{API}/{VER}/me", {"fields": "user_id,username"})
+        me = me["data"][0] if isinstance(me.get("data"), list) else me
+        uid = me["user_id"]
+    else:
+        uid = USER_ID
+        me = call("GET", f"{API}/{VER}/{uid}", {"fields": "username"})
     # 컨테이너는 게시 전 단계라 다시 만들어도 중복 게시가 되지 않음
     try:
         cid = container(uid, job, False)
@@ -131,7 +138,7 @@ def main():
             except Exception as e:
                 res = {"ok": False, "status": "failed", "error": clean(f"{type(e).__name__}: {e}")[:1200]}
         res["at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-        if worked:
+        if worked and IG_LOGIN:  # 시스템 사용자 토큰은 만료되지 않아 연장이 필요 없음
             res["token"] = refresh()
         json.dump(res, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(os.path.basename(q), res["status"], flush=True)
