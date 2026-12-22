@@ -15,3 +15,8 @@
 - `tools/longform/render_lo.py` 상단에 장면 유형(hook, cards, line_chart, range_bars, bars, flow, timeline, pros_cons, checklist, big_number, outro)과 테마 설명
 - 예시: `tools/longform/example_spec_lo.json`
 - 음성: `tools/tts_cloud.py` + `.github/workflows/tts.yml` (edge-tts, ko-KR-SunHiNeural 등)
+
+## 인스타그램 릴스 자동 게시 (공식 API, Zapier 미사용)
+- `tools/ig_publish.py BODY.mp4 COVER.jpg CAPTION.txt NAME` — 게시 요청 → `.github/workflows/instagram.yml` 이 게시 → 결과 `ig_out/NAME.json`
+- 토큰은 저장소 Settings → Secrets and variables → Actions 의 `IG_ACCESS_TOKEN` 에만 저장 (코드·로그·채팅에 넣지 않기). 60일 유효, 게시할 때마다 연장 시도
+- 선택: `IG_SECRETS_PAT` (이 저장소 Secrets 쓰기 권한만 있는 GitHub 토큰) — 연장 때 토큰 문자열이 바뀌면 Secret 을 자동 교체
