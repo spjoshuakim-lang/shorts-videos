@@ -121,6 +121,23 @@ def refresh():
     return out
 
 
+def check():
+    """게시 없이 토큰만 점검. 값은 남기지 않고 형식(앞 2글자·길이·이상 문자)과 두 서버의 응답만 기록."""
+    raw = os.environ.get("IG_ACCESS_TOKEN", "")
+    out = {"ok": False, "status": "check", "kind": TOKEN[:2] if TOKEN[:2] in ("IG", "EA") else "other", "length": len(TOKEN),
+           "edge_space": raw != raw.strip(), "inner_space": any(c.isspace() for c in TOKEN),
+           "odd_chars": sum(not (c.isascii() and c.isalnum()) for c in TOKEN)}
+    for k, u, f in (("facebook", f"https://graph.facebook.com/{VER}/{USER_ID}", "username"),
+                    ("instagram", f"https://graph.instagram.com/{VER}/me", "user_id,username")):
+        try:
+            call("GET", u, {"fields": f})
+            out[k] = "ok"
+            out["ok"] = True
+        except IGError as e:
+            out[k] = str(e)[:250]
+    return out
+
+
 def main():
     os.makedirs("ig_out", exist_ok=True)
     worked = False
@@ -131,6 +148,8 @@ def main():
         job = json.load(open(q, encoding="utf-8"))
         if not TOKEN:
             res = {"ok": False, "status": "no_token", "error": "Secret IG_ACCESS_TOKEN 없음"}
+        elif job.get("check"):
+            res = check()
         else:
             try:
                 res = publish(job)
