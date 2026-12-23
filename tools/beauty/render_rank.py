@@ -2,6 +2,9 @@
 usage: python3 tools/beauty/render_rank.py SPEC.json TIMING.json OUT_DIR [--stills]
 Normally called by make_rank.py. Writes OUT_DIR/video_only.mp4 (silent, 30fps) or OUT_DIR/stills/*.jpg, and OUT_DIR/thumb.jpg.
 
+★ 2026-12-23 동수 요청으로 기본 렌더러는 render_comic.py(귀여운 캐릭터 코믹 버전, 템플릿 5종)입니다. make_rank.py 가 spec 에 "style" 이
+없으면 코믹으로 그립니다(이 화면은 "style": "classic" 일 때만). 아래 FORMATS·SPEC 항목 키는 코믹 버전에서도 그대로 씁니다.
+
 Look: soft pastel gradient background with slowly drifting colour blobs, twinkling sparkles, iris transition between
 scenes, gradient + shimmer rank numbers, cards that float up, confetti + crown on the No.1 reveal.
 

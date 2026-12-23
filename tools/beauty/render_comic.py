@@ -1015,9 +1015,15 @@ class Ctx:
         s.t = 0; s.speaking = None
         sw = bool(spec.get("swap")); s.side_role = {"left": "host" if sw else "guest", "right": "guest" if sw else "host"}
 
+def has_dialog(spec):
+    if "_dialog" not in spec:
+        spec["_dialog"] = any(l.get("by") for _, d in scenes(spec) for l in d["lines"])
+    return spec["_dialog"]
+
 def speaker_of(c, li):
     l = c.lines[li]
     if l.get("by") in ("host", "guest"): return l["by"]
+    if not has_dialog(c.spec): return "host"          # narration-only spec: the host talks, the guest reacts
     f = fmt(c.spec)
     if c.kind == "hook": return "guest" if (len(c.lines) > 1 and li == 0) else "host"
     if c.kind in ("summary", "board", "table", "cta"): return "host"

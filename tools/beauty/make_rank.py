@@ -5,6 +5,11 @@ usage (run from the shorts-videos clone, videos branch):
   add --reuse-voice to skip TTS when OUT_DIR/voice/*.wav already exist
 Outputs: OUT_DIR/final.mp4, OUT_DIR/thumb.jpg (1080x1920), OUT_DIR/timing.json
 spec keys: see render_rank.py docstring + voice (default ko-KR-SunHiNeural), rate (+10%), pitch (+0Hz), music (calm|bright|lofi|house), seed, music_gain
+★ 2026-12-23 동수 요청("귀여운 캐릭터로 코믹버전, 매번 템플릿(패턴)을 다르게") — 기본이 COMIC 버전입니다.
+  spec 에 "style" 이 없으면 "comic" (기존 화면은 "style": "classic"). "template"·"cast"·"voice2" 가 없으면 이 스크립트가
+  저장소의 최근 beauty spec(YYYY-MM/*_beauty_*.json)을 보고 겹치지 않게 골라 SPEC.json 에 적어 둡니다(직전 4편과 다른 템플릿,
+  직전 3편과 다른 캐릭터 짝). 대화형으로 만들려면 줄마다 "by": "host"|"guest" (render_comic.py 상단·example_spec_comic.json 참고).
+  "by" 가 하나도 없으면 진행자 혼자 말하고 게스트는 표정·리액션만 합니다.
 COMIC version: spec "style": "comic" -> render_comic.py (cute characters, templates, speech bubbles, sound effects).
   Lines are spoken by the host (voice/rate/pitch) or the guest (voice2/rate2/pitch2, line "by": "guest") — one TTS job per voice.
   With --reuse-voice only missing OUT_DIR/voice/<key>.wav lines are synthesised (rename kept wavs to the new line keys first).
@@ -19,12 +24,57 @@ SR = 24000
 sys.path.insert(0, HERE)
 from render_rank import scenes
 
+TEMPLATES = ("manhwa", "chat", "classroom", "quizshow", "diary")
+TOPIC_CHAR = [("lipstick", ("립", "입술", "틴트", "글로스")), ("soap", ("클렌징", "세안", "샴푸", "클렌저", "비누", "폼", "두피", "헤어", "모발")),
+              ("tube", ("선크림", "자외선", "선스틱", "선케어", "핸드크림", "튜브")), ("puff", ("쿠션", "파운데이션", "퍼프", "베이스", "메이크업", "브러시", "컨실러")),
+              ("bottle", ("세럼", "앰플", "에센스", "토너", "오일", "향수")), ("jar", ("크림", "보습", "바디", "밤")), ("drop", ("수분", "미스트", "물", "건조"))]
+HOST_NAME = {"jar": "촉촉쌤", "drop": "방울쌤", "lipstick": "립스쌤", "tube": "쭈욱쌤", "puff": "퐁퐁쌤", "bottle": "세럼쌤", "soap": "몽글쌤"}
+GUEST_NAME = {"jar": "크림이", "drop": "방울이", "lipstick": "립이", "tube": "쭈욱이", "puff": "퐁퐁이", "bottle": "세럼이", "soap": "몽글이"}
+
+def resolve_comic(spec, spec_path):
+    """default = comic. Fill template / cast / voice2 so they differ from the recent videos, and record them in SPEC.json."""
+    if spec.get("style") == "classic": return
+    import glob, random
+    import chars
+    changed = spec.get("style") != "comic"; spec["style"] = "comic"
+    repo = os.path.dirname(TOOLS); recent = []
+    for p in sorted(glob.glob(os.path.join(repo, "20??-??", "*_beauty_*.json")), key=os.path.basename):
+        if os.path.abspath(p) == os.path.abspath(spec_path): continue
+        try: d = json.load(open(p, encoding="utf-8"))
+        except Exception: continue
+        if d.get("style") == "comic": recent.append(d)
+    rnd = random.Random(int(spec.get("seed", 7)) * 31 + len(recent))
+    if spec.get("template") not in TEMPLATES:
+        used = [d.get("template") for d in recent[-4:]]; pairs = {(d.get("format"), d.get("template")) for d in recent[-10:]}
+        c1 = [t for t in TEMPLATES if t not in used] or list(TEMPLATES)
+        c2 = [t for t in c1 if (spec.get("format", "rank"), t) not in pairs] or c1
+        spec["template"] = rnd.choice(c2); changed = True
+    cast = spec.get("cast") or {}
+    if not (cast.get("host", {}).get("char") in chars.PALETTES and cast.get("guest", {}).get("char") in chars.PALETTES):
+        txt = json.dumps({k: spec.get(k) for k in ("title", "hook", "items")}, ensure_ascii=False)
+        score = {c: sum(txt.count(w) for w in ws) for c, ws in TOPIC_CHAR}
+        recent_pairs = {(d.get("cast", {}).get("host", {}).get("char"), d.get("cast", {}).get("guest", {}).get("char")) for d in recent[-3:]}
+        names = list(chars.PALETTES); best = sorted(names, key=lambda c: (-score.get(c, 0), rnd.random()))
+        host = cast.get("host", {}).get("char") if cast.get("host", {}).get("char") in names else best[0]
+        guests = [g for g in names if g != host and (host, g) not in recent_pairs]; rnd.shuffle(guests)
+        guest = cast.get("guest", {}).get("char") if cast.get("guest", {}).get("char") in names else (guests or [g for g in names if g != host])[0]
+        hc = rnd.choice(list(chars.PALETTES[host])); gcs = [c for c in chars.PALETTES[guest] if c != hc] or list(chars.PALETTES[guest])
+        cast = {"host": dict({"char": host, "name": HOST_NAME[host], "color": hc, "acc": rnd.choice(["glasses", "bowtie", "headband", "bow"])}, **{k: v for k, v in cast.get("host", {}).items() if k != "char"}),
+                "guest": dict({"char": guest, "name": GUEST_NAME[guest], "color": rnd.choice(gcs)}, **{k: v for k, v in cast.get("guest", {}).items() if k != "char"})}
+        spec["cast"] = cast; changed = True
+    if "voice2" not in spec:
+        v1 = spec.get("voice", "ko-KR-SunHiNeural"); spec["voice2"] = "ko-KR-InJoonNeural" if "SunHi" in v1 else "ko-KR-SunHiNeural"; changed = True
+    if "swap" not in spec: spec["swap"] = rnd.random() < 0.35; changed = True
+    if changed:
+        json.dump(spec, open(spec_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print("comic:", spec["template"], spec["cast"]["host"]["name"], "/", spec["cast"]["guest"]["name"], flush=True)
+
 def run(*a):
     print("+", " ".join(map(str, a))[:200], flush=True); subprocess.run(list(map(str, a)), check=True)
 
 def main():
     spec_path, out = sys.argv[1], sys.argv[2]; flags = sys.argv[3:]
-    spec = json.load(open(spec_path, encoding="utf-8")); sc = scenes(spec)
+    spec = json.load(open(spec_path, encoding="utf-8")); resolve_comic(spec, spec_path); sc = scenes(spec)
     f = spec.get("format", "rank"); n = len(spec["items"])
     assert (n == 2) if f == "vs" else (3 <= n <= 6), "vs: 2 items, others: 3~6 items"
     os.makedirs(out, exist_ok=True); vdir = f"{out}/voice"; keys = {}
