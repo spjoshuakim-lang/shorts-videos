@@ -1,6 +1,6 @@
 """Natural Korean narration (Microsoft neural voice) made by GitHub Actions, for render_story.py / render_outlook.py.
 
-usage: python3 tools/tts_cloud.py SPEC.json VOICE_DIR [VOICE] [RATE]
+usage: python3 tools/tts_cloud.py SPEC.json VOICE_DIR [VOICE] [RATE] [PITCH]   (PITCH e.g. "+12Hz", default "+0Hz")
   - reads spec["voice"] = {v1: [text, asr_ref], ...} (or {v1: "text"}) and writes VOICE_DIR/<key>.wav (24 kHz mono PCM16)
   - VOICE default ko-KR-SunHiNeural (여성, 또렷). 남성: ko-KR-InJoonNeural / ko-KR-HyunsuMultilingualNeural. RATE default +8%
   - This voice reads digits, %, English names correctly ("5,241.55", "SK하이닉스", "FOMC") — no need to spell numbers in Hangul.
@@ -17,13 +17,14 @@ def main():
     spec_path, out = sys.argv[1], sys.argv[2]
     voice = sys.argv[3] if len(sys.argv) > 3 else "ko-KR-SunHiNeural"
     rate = sys.argv[4] if len(sys.argv) > 4 else "+8%"
+    pitch = sys.argv[5] if len(sys.argv) > 5 else "+0Hz"
     spec = json.load(open(spec_path, encoding="utf-8"))
     lines = {k: (v[0] if isinstance(v, list) else v) for k, v in spec["voice"].items()}
     os.makedirs(out, exist_ok=True)
     job = time.strftime("%Y%m%d_%H%M%S") + f"_{random.randint(1000, 9999)}"
     os.makedirs("tts_queue", exist_ok=True)
     qp = f"tts_queue/{job}.json"
-    json.dump({"voice": voice, "rate": rate, "lines": lines}, open(qp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump({"voice": voice, "rate": rate, "pitch": pitch, "lines": lines}, open(qp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     sh("git", "-c", "user.name=spjoshuakim-lang", "-c", "user.email=spjoshuakim-lang@users.noreply.github.com", "add", qp)
     sh("git", "-c", "user.name=spjoshuakim-lang", "-c", "user.email=spjoshuakim-lang@users.noreply.github.com",
        "commit", "-q", "-m", f"tts request {job}", "--", qp)
