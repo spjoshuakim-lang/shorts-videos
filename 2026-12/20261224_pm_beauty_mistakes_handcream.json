@@ -1,0 +1,111 @@
+{
+ "style": "comic",
+ "template": "chat",
+ "format": "mistakes",
+ "title": "겨울 손 관리, 다들 하는 핸드크림 실수 5가지",
+ "theme": "peach",
+ "music": "bright",
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+10%",
+ "pitch": "+0Hz",
+ "voice2": "ko-KR-InJoonNeural",
+ "rate2": "+12%",
+ "pitch2": "+5Hz",
+ "seed": 52817,
+ "swap": false,
+ "brand": "지금 뜨는 이야기",
+ "cast": {
+  "host": {"char": "tube", "name": "말랑쌤", "color": "mint", "acc": "bowtie"},
+  "guest": {"char": "soap", "name": "보글이", "color": "pink"}
+ },
+ "disclaimer": "2026년 12월 기준 · 자료: 미국피부과학회(AAD)·오하이오주립대 웩스너 의료센터 · 광고 아님 · 피부에 따라 맞지 않을 수 있어요 · AI 음성으로 제작",
+ "hook": {
+  "tag": "손 건조 주의보",
+  "l1": "다들 하는",
+  "big": "핸드크림 실수",
+  "l3": "5가지",
+  "lines": [
+   {"say": "손 씻을 때마다 더 건조해진다면, 크림을 바르는 타이밍이 문제일 수 있어요.", "cap": "타이밍이 문제예요!", "by": "host", "face": "think", "react": "shock"},
+   {"say": "헐, 나 핸드크림 매일 바르는데? 뭐가 틀린 건데?", "cap": "나 매일 바르는데?", "by": "guest", "face": "shock", "fx": "헉!"}
+  ]
+ },
+ "items": [
+  {
+   "emoji": "🔥",
+   "name": "뜨거운 물로 씻기",
+   "short": "뜨거운 물",
+   "big": "손이 더 마를 수 있어요",
+   "fix": "미지근한 물 + 순한 비누",
+   "fix_short": "미지근한 물로",
+   "bullets": ["20초 이상 꼼꼼히 씻기"],
+   "where": "AAD·오하이오주립대",
+   "lines": [
+    {"say": "겨울엔 손 시리니까 뜨거운 물로 박박 씻어야 개운하지!", "cap": "뜨거운 물로 박박!", "by": "guest", "face": "happy", "react": "worry"},
+    {"say": "그러면 손이 더 마를 수 있어요. 미지근한 물과 순한 비누로 씻어 주세요.", "cap": "미지근한 물로 씻기!", "by": "host", "react": "shock"}
+   ]
+  },
+  {
+   "emoji": "🧻",
+   "name": "한참 뒤에 바르기",
+   "short": "나중에 바르기",
+   "big": "촉촉할 때를 놓쳐요",
+   "fix": "물기 살짝 남았을 때 바로",
+   "fix_short": "씻자마자 바로",
+   "bullets": ["수건으로 톡톡 두드려 말리기"],
+   "where": "AAD·오하이오주립대",
+   "lines": [
+    {"say": "나는 물기 싹 닦고, 한참 있다가 생각나면 발라.", "cap": "생각나면 바르는데?", "by": "guest", "face": "think", "fx": "띠용!"},
+    {"say": "물기가 살짝 남아 있을 때 바로 발라야 해요. 씻은 직후가 골든타임!", "cap": "씻자마자 바로!", "by": "host", "face": "proud", "react": "sparkle"}
+   ]
+  },
+  {
+   "emoji": "🧴",
+   "name": "묽은 펌프 로션만 쓰기",
+   "short": "묽은 로션",
+   "big": "많이 건조하면 부족해요",
+   "fix": "튜브형 크림이나 연고",
+   "fix_short": "크림·연고로",
+   "bullets": ["향·색소 없는 제품으로"],
+   "where": "미국피부과학회(AAD)",
+   "lines": [
+    {"say": "향 좋은 펌프 로션 쭉쭉 짜서 바르면 되는 거 아니야?", "cap": "펌프 로션 쭉쭉~", "by": "guest", "face": "happy"},
+    {"say": "많이 건조하면 튜브에 든 크림이나 연고가 더 좋아요. 향 없는 걸로요.", "cap": "향 없는 크림·연고!", "by": "host", "react": "think"}
+   ]
+  },
+  {
+   "emoji": "✋",
+   "name": "손등에만 쓱 바르기",
+   "short": "손등만",
+   "big": "손끝·손톱을 놓쳐요",
+   "fix": "손끝과 손톱까지 문지르기",
+   "fix_short": "손끝·손톱까지",
+   "bullets": ["밤엔 두껍게 바르고 면장갑"],
+   "where": "AAD·오하이오주립대",
+   "lines": [
+    {"say": "핸드크림은 손등에 쓱 바르면 끝이잖아.", "cap": "손등에 쓱, 끝!", "by": "guest", "face": "wink"},
+    {"say": "손끝이랑 손톱까지 꼼꼼히요! 밤엔 두껍게 바르고 면장갑을 껴도 좋아요.", "cap": "손끝·손톱까지!", "by": "host", "face": "happy", "react": "love"}
+   ]
+  },
+  {
+   "emoji": "🫧",
+   "name": "소독제 쓰고 그냥 두기",
+   "short": "소독제 후 방치",
+   "big": "소독제는 손을 말려요",
+   "fix": "다 마르면 바로 크림",
+   "fix_short": "마르면 크림!",
+   "bullets": ["소독제 옆에 핸드크림 챙기기"],
+   "where": "미국피부과학회(AAD)",
+   "lines": [
+    {"say": "손소독제는 바르고 나서 그냥 마르게 두면 되지?", "cap": "소독제는 그냥 두면 돼?", "by": "guest", "face": "think"},
+    {"say": "소독제는 손을 많이 말려요. 다 마르고 나면 바로 핸드크림을 발라 주세요.", "cap": "마르면 바로 크림!", "by": "host", "react": "worry"}
+   ]
+  }
+ ],
+ "summary": {"head": "손 지키는 5가지", "lines": [{"say": "미지근한 물, 바로 바르기, 크림, 손끝까지, 소독제 뒤에도! 저장해 두세요.", "cap": "저장해 두세요!", "by": "host", "react": "happy"}]},
+ "cta": {
+  "top": "여러분 손은 어때요?",
+  "l1": "댓글로 알려 주세요!",
+  "l2": "매일 화장품 꿀팁",
+  "lines": [{"say": "구독하시면 매일 화장품 꿀팁을 알려드릴게요.", "cap": "구독하면 매일 꿀팁!", "by": "host"}]
+ }
+}
