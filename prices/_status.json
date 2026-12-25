@@ -1,5 +1,5 @@
 {
- "updated_kst": "2026-12-25 09:19",
+ "updated_kst": "2026-12-26 00:08",
  "stocks": {
   "KOSPI": {
    "name": "코스피 지수",
@@ -8,7 +8,7 @@
    "first": "2014-10-07",
    "last": "2026-12-24",
    "check_src": "yahoo",
-   "check_rows": 3428,
+   "check_rows": 3429,
    "check_mismatch_since_2016": 0,
    "check_mismatch_last_dates": []
   },
@@ -19,7 +19,7 @@
    "first": "2014-10-07",
    "last": "2026-12-24",
    "check_src": "yahoo",
-   "check_rows": 3428,
+   "check_rows": 3429,
    "check_mismatch_since_2016": 0,
    "check_mismatch_last_dates": []
   },
