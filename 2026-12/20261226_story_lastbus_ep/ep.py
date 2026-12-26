@@ -30,7 +30,6 @@ if os.path.exists(f'{_d}/voice/d1.wav') and all(os.path.exists(f'{_d}/voice/{k}.
             for j,h in enumerate(c): CAPS.append((V[k]+sp[j],V[k]+sp[j+1]-(.05 if j<len(c)-1 else 0),h,'say' if LINES[k][0]!='narr' else 'n'))
             t+=D+(.4 if i<len(ks)-1 else b)
         CUTS.append(round(t,2))
-    CAPS.append((CUTS[-1]-2.2,CUTS[-1]-.6,'AI 음성으로 제작','foot'))
 FADES=(8,11,14)
 G=lambda s,f='b10':f'<g filter="url(#{f})">{s}</g>'
 def eyes(p,f,x,y,s,**k):
