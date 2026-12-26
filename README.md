@@ -16,7 +16,7 @@
 - 예시: `tools/longform/example_spec_lo.json`
 - 음성: `tools/tts_cloud.py` + `.github/workflows/tts.yml` (edge-tts, ko-KR-SunHiNeural 등)
 
-## 인스타그램 릴스 자동 게시 (공식 API, Zapier 미사용)
-- `tools/ig_publish.py BODY.mp4 COVER.jpg CAPTION.txt NAME` — 게시 요청 → `.github/workflows/instagram.yml` 이 게시 → 결과 `ig_out/NAME.json`
-- 토큰은 저장소 Settings → Secrets and variables → Actions 의 `IG_ACCESS_TOKEN` 에만 저장 (코드·로그·채팅에 넣지 않기). 통합 로그인 시스템 사용자 토큰은 만료 없음(IG 로 시작하는 토큰이면 60일, 게시 때 연장 시도)
-- 선택: `IG_SECRETS_PAT` (이 저장소 Secrets 쓰기 권한만 있는 GitHub 토큰) — 연장 때 토큰 문자열이 바뀌면 Secret 을 자동 교체
+## 인스타그램 릴스 (2026-12-26부터 공용 워크플로)
+- 규칙: 비공개 저장소 beauty-daily-shorts 의 CLAUDE_REELS.md. 게시: Shared Instagram Reel 워크플로
+- `tools/ig_publish.py BODY.mp4 COVER.jpg CAPTION.txt NAME` = 검사만, 승인된 영상만 끝에 `--publish`. 기록은 `reels_shared/NAME.json`
+- 예전 `ig_queue/` → `.github/workflows/instagram.yml` 방식은 중단(실행되지 않음). 실패했던 영상을 다시 보내지 않음
