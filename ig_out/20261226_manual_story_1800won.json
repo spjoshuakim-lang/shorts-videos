@@ -1,0 +1,6 @@
+{
+ "ok": false,
+ "status": "failed",
+ "error": "IGError: HTTP 400: {\"error\":{\"message\":\"API access blocked.\",\"code\":200,\"type\":\"OAuthException\",\"fbtrace_id\":\"A6sVBqKZj5WCG-yPrlIhHtv\"}}",
+ "at": "2026-12-26T05:38:44Z"
+}
