@@ -1,97 +1,151 @@
-"""인스타그램 릴스 게시 요청 (GitHub Actions + 인스타 공식 API, Zapier 사용 안 함).
+"""인스타그램 릴스 제출 (2026-12-26부터 Codex 의 Shared Instagram Reel 워크플로 사용. 예전 ig_queue 방식은 중단).
 
-usage: python3 tools/ig_publish.py BODY.mp4 COVER.jpg CAPTION.txt NAME
-  - videos 브랜치가 checkout 된 저장소 안에서 실행. NAME 예: 20261223_am_beauty_vs_sunscreen (영문·숫자·_ 만)
-  - 영상은 YYYY-MM/ig/NAME.mp4, 표지는 YYYY-MM/ig/NAME.jpg 로 커밋 → ig_queue/NAME.json push → 결과 ig_out/NAME.json 대기
-  - 끝의 유튜브 '구독하기' 장면은 자동으로 잘라 냄: BODY 옆 timing.json(make_rank.py 가 만듦)의 마지막 장면(cta) 직전까지 사용.
-    timing.json 이 없으면 IG_END=<초> 로 지정(둘 다 없으면 자르지 않음). IG_PREVIEW=<폴더> 면 파일만 만들고 끝냄
-  - 마지막 줄에 결과 JSON 출력. 종료 코드: 0 게시됨, 3 토큰 없음(건너뜀), 1 실패
-  - 같은 NAME 은 두 번 게시되지 않음. 실패해도 새 NAME 으로 다시 올리지 말 것(이미 게시됐을 수 있음)."""
-import json, os, re, subprocess, sys, time
+usage: python3 tools/ig_publish.py BODY.mp4 COVER.jpg CAPTION.txt NAME [--publish]
+  - --publish 가 없으면 검사만 하고 아무것도 올리지 않음(종료 코드 4). --publish 는 동수가 릴스 공개를 승인한 영상에만 사용
+  - 먼저 비공개 저장소 spjoshuakim-lang/beauty-daily-shorts 를 add_repo(push)로 연결하고 clone 해 둘 것
+    (기본 위치: 이 저장소 옆 폴더, 다른 곳이면 BDS_DIR 로 지정). 규칙은 그 저장소 main 의 CLAUDE_REELS.md
+  - 그 저장소에는 reel_inbox/ 파일만 추가함. submit_reel.py 등 다른 파일은 고치지 않음. 인증정보는 다루지 않음
+  - COVER 는 공용 워크플로가 받지 않아 쓰지 않음(예전 명령과 순서를 맞추려고 남김)
+  - 끝의 유튜브 '구독하기' 장면 자르기: BODY 옆 timing.json 또는 IG_END=<초>
+  - 중복 방지: 같은 NAME 이 ig_queue/·ig_out/(예전 방식)·reels_shared/(새 방식)에 있거나, 같은 파일이 이미 제출됐으면 중단
+종료 코드: 0 게시 확인(state=done, permalink 출력) / 4 검사만 / 1 중단·실패·확인 안 됨
+★ 1 로 끝나면 다시 제출하거나 기록을 지우지 말고 사용자에게 알릴 것(이미 게시됐을 수 있음)."""
+import glob, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
 
-REPO = "spjoshuakim-lang/shorts-videos"
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BDS = os.environ.get("BDS_DIR") or os.path.join(os.path.dirname(HERE), "beauty-daily-shorts")
+SLUG = "spjoshuakim-lang/beauty-daily-shorts"
 ID = ["-c", "user.name=spjoshuakim-lang", "-c", "user.email=spjoshuakim-lang@users.noreply.github.com"]
 
 
-def git(*a, check=True):
-    return subprocess.run(["git", *ID, *a], check=check, capture_output=True, text=True)
+def git(d, *a, check=True):
+    r = subprocess.run(["git", "-C", d, *ID, *a], capture_output=True, text=True)
+    if check and r.returncode:
+        sys.exit(f"git {a[0]} 실패: {r.stderr[-300:]}")
+    return r
 
 
-def push():
-    for _ in range(4):
-        r = git("-c", "push.negotiate=true", "push", "-q", "origin", "HEAD:videos", check=False)
-        if r.returncode == 0:
+def push(d, branch):
+    for _ in range(3):
+        if git(d, "push", "-q", "origin", f"HEAD:{branch}", check=False).returncode == 0:
             return
-        git("fetch", "-q", "--depth=50", "origin", "videos", check=False)
-        git("rebase", "-q", "--autostash", "FETCH_HEAD", check=False)
-    sys.exit("push failed: " + r.stderr[-300:])
+        git(d, "fetch", "-q", "origin", branch)
+        git(d, "rebase", "-q", "--autostash", "FETCH_HEAD")
+    sys.exit("push 실패")
 
 
 def end_time(body):
     if os.environ.get("IG_END"):
         return float(os.environ["IG_END"])
-    t = os.path.join(os.path.dirname(body), "timing.json")
+    t = os.path.join(os.path.dirname(os.path.abspath(body)), "timing.json")
     if not os.path.exists(t):
         return None
     d = json.load(open(t))
     return sum(d[k]["dur"] for k in sorted(d, key=int)[:-1]) - 0.1
 
 
-def make_media(body, cover, mp4, jpg):
-    # 인스타 규격: moov 앞쪽, edit list 없음, AAC 128k/48k 이하
-    end, cut = end_time(body), ["-c:v", "copy"]
-    if end:
-        cut = ["-t", f"{end:.2f}", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
-               "-af", f"afade=t=out:st={end - 0.6:.2f}:d=0.6"]
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", body, *cut, "-c:a", "aac", "-b:a", "128k",
-                    "-ar", "48000", "-use_editlist", "0", "-movflags", "+faststart", mp4], check=True)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", cover, "-q:v", "3", jpg], check=True)
+def make_media(body, mp4):
+    end = end_time(body)
+    if not end:
+        shutil.copy(body, mp4)
+        return
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", body, "-t", f"{end:.2f}", "-c:v", "libx264", "-preset", "medium",
+                    "-crf", "19", "-pix_fmt", "yuv420p", "-af", f"afade=t=out:st={end - 0.6:.2f}:d=0.6", "-c:a", "aac",
+                    "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart", mp4], check=True)
+
+
+def check_media(mp4):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_name,width,height", "-of", "json", mp4],
+                       capture_output=True, text=True, check=True)
+    s = json.loads(r.stdout)["streams"]
+    v = [x for x in s if x.get("width")]
+    if not v or v[0]["codec_name"] != "h264" or v[0]["height"] <= v[0]["width"] or not any(x["codec_name"] == "aac" for x in s):
+        sys.exit("H.264/AAC 세로 MP4 가 아님")
+    if os.path.getsize(mp4) >= 99_000_000:
+        sys.exit("99MB 이상")
+
+
+def ledger(name, item, msg):
+    os.makedirs(f"{HERE}/reels_shared", exist_ok=True)
+    p = f"reels_shared/{name}.json"
+    json.dump(item, open(f"{HERE}/{p}", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    git(HERE, "add", p)
+    git(HERE, "commit", "-q", "-m", msg, "--", p)
+    push(HERE, "videos")
 
 
 def main():
-    body, cover, cap, name = sys.argv[1:5]
+    a = [x for x in sys.argv[1:] if x != "--publish"]
+    go = "--publish" in sys.argv
+    if len(a) != 4:
+        sys.exit(__doc__)
+    body, _, cap, name = a
     if not re.fullmatch(r"\d{8}_[A-Za-z0-9_]+", name):
         sys.exit("NAME 형식 오류")
+    if not os.path.exists(f"{BDS}/submit_reel.py"):
+        sys.exit(f"{SLUG} 를 {BDS} 에 clone 해 둘 것")
+    if git(HERE, "rev-parse", "--abbrev-ref", "HEAD").stdout.strip() != "videos":
+        sys.exit("shorts-videos 는 videos 브랜치여야 함")
+    # 최신 기록으로 맞춘 뒤 중복 확인
+    git(HERE, "fetch", "-q", "origin", "videos")
+    git(HERE, "rebase", "-q", "--autostash", "FETCH_HEAD")
+    git(BDS, "fetch", "-q", "origin", "main")
+    for p in (f"ig_queue/{name}.json", f"ig_out/{name}.json", f"reels_shared/{name}.json"):
+        if os.path.exists(f"{HERE}/{p}"):
+            sys.exit(f"중단: 이미 처리한 이름 ({p}). 다시 제출하지 않음")
+    tmp = tempfile.mkdtemp()
+    mp4, txt = f"{tmp}/reel.mp4", f"{tmp}/caption.txt"
+    make_media(body, mp4)
+    check_media(mp4)
     caption = open(cap, encoding="utf-8").read().strip()
-    if not caption or len(caption) > 2200 or caption.count("#") > 30:
-        sys.exit("caption 은 1~2200자, 해시태그 30개 이하")
-    if os.environ.get("IG_PREVIEW"):
-        o = os.environ["IG_PREVIEW"]
-        os.makedirs(o, exist_ok=True)
-        make_media(body, cover, f"{o}/{name}.mp4", f"{o}/{name}.jpg")
-        sys.exit(0)
-    q = f"ig_queue/{name}.json"
-    if os.path.exists(q):
-        sys.exit(f"{name} 은 이미 요청됨")
-    d = f"{name[:4]}-{name[4:6]}/ig"
-    os.makedirs(d, exist_ok=True)
-    os.makedirs("ig_queue", exist_ok=True)
-    mp4, jpg = f"{d}/{name}.mp4", f"{d}/{name}.jpg"
-    make_media(body, cover, mp4, jpg)
-    git("add", mp4, jpg)
-    git("commit", "-q", "-m", f"instagram media {name}", "--", mp4, jpg)
-    push()
-    sha = git("rev-parse", "HEAD").stdout.strip()
-    raw = f"https://raw.githubusercontent.com/{REPO}/{sha}/"
-    json.dump({"video": mp4, "video_url": raw + mp4, "cover_url": raw + jpg, "caption": caption},
-              open(q, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    git("add", q)
-    git("commit", "-q", "-m", f"instagram request {name}", "--", q)
-    push()
-    print("queued", name, flush=True)
-    end = time.time() + int(os.environ.get("IG_WAIT", "1500"))
-    while time.time() < end:
-        time.sleep(15)
-        if git("fetch", "-q", "--depth=1", "origin", "videos", check=False).returncode:
-            continue
-        r = git("show", f"FETCH_HEAD:ig_out/{name}.json", check=False)
+    open(txt, "w", encoding="utf-8").write(caption)
+    key = hashlib.sha256(open(mp4, "rb").read()).hexdigest()
+    for f in glob.glob(f"{HERE}/reels_shared/*.json"):
+        if json.load(open(f, encoding="utf-8")).get("digest") == key:
+            sys.exit(f"중단: 같은 영상이 이미 제출됨 ({os.path.basename(f)})")
+    names = git(BDS, "ls-tree", "-r", "--name-only", "FETCH_HEAD").stdout.split()
+    for f in names:
+        if f.startswith("reels_history/") and f.endswith(".json") and key in git(BDS, "show", f"FETCH_HEAD:{f}").stdout:
+            sys.exit(f"중단: 공용 기록에 이미 있음 ({f})")
+    # 저장소에 있는 최신 submit_reel.py 를 별도 작업 폴더에서 그대로 사용
+    wt = f"{tmp}/bds"
+    git(BDS, "worktree", "add", "-q", "--detach", wt, "FETCH_HEAD")
+    try:
+        r = subprocess.run([sys.executable, "submit_reel.py", mp4, txt], cwd=wt, capture_output=True, text=True)
+        print(r.stdout.strip() or r.stderr.strip())
+        if r.returncode:
+            sys.exit("submit_reel.py 검사 실패")
+        if not go:
+            print("검사만 완료 (게시하지 않음)")
+            sys.exit(4)
+        item = {"digest": key, "state": "submitted", "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        ledger(name, item, f"reel submit {name}")
+        # 이 환경의 프록시는 Git Data API 쓰기를 막으므로 reel_inbox 는 git push 로 넣음 → submit_reel.py 는 실행 요청만 함
+        os.makedirs(f"{wt}/reel_inbox", exist_ok=True)
+        shutil.copy(mp4, f"{wt}/reel_inbox/{key}.mp4")
+        shutil.copy(txt, f"{wt}/reel_inbox/{key}.txt")
+        git(wt, "add", f"reel_inbox/{key}.mp4", f"reel_inbox/{key}.txt")
+        git(wt, "commit", "-q", "-m", f"Stage shared Instagram Reel {key[:12]}")
+        push(wt, "main")
+        r = subprocess.run([sys.executable, "submit_reel.py", mp4, txt, "--publish"], cwd=wt, capture_output=True, text=True)
+        print((r.stdout + r.stderr).strip(), flush=True)
+        res = {}
         if r.returncode == 0:
-            git("fetch", "-q", "--depth=50", "origin", "videos", check=False)
-            git("rebase", "-q", "--autostash", "FETCH_HEAD", check=False)
-            res = json.loads(r.stdout)
-            print(json.dumps(res, ensure_ascii=False))
-            sys.exit(0 if res.get("ok") else 3 if res.get("status") == "no_token" else 1)
-    sys.exit("timeout waiting for Instagram result")
+            end = time.time() + int(os.environ.get("IG_WAIT", "480"))
+            while time.time() < end and res.get("state") != "done":
+                time.sleep(15)
+                if git(wt, "fetch", "-q", "origin", "main", check=False).returncode:
+                    continue
+                q = git(wt, "show", f"FETCH_HEAD:reels_history/shared-{key}.json", check=False)
+                if q.returncode == 0:
+                    res = json.loads(q.stdout)
+        ok = res.get("state") == "done" and bool(res.get("permalink"))
+        item.update(state="done" if ok else "unconfirmed", stage=res.get("stage"), permalink=res.get("permalink"))
+        ledger(name, item, f"reel result {name}")
+        print(json.dumps(item, ensure_ascii=False))
+        sys.exit(0 if ok else 1)
+    finally:
+        git(BDS, "worktree", "remove", "--force", wt, check=False)
 
 
 if __name__ == "__main__":

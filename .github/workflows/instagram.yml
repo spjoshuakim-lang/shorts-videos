@@ -2,10 +2,9 @@ name: Instagram Reels
 
 # 자동 쇼츠 작업이 ig_queue/<job>.json 을 push 하면 인스타그램 릴스로 게시하고 결과를 ig_out/<job>.json 에 남깁니다.
 # 필요한 Secret: IG_ACCESS_TOKEN  (선택: IG_SECRETS_PAT = 갱신된 토큰을 Secret 에 다시 저장할 때만)
+# ★ 2026-12-26 중단: 릴스는 beauty-daily-shorts 의 Shared Instagram Reel 만 사용(tools/ig_publish.py). 중복 게시 방지를 위해 실행되지 않음.
 on:
-  push:
-    branches: [videos]
-    paths: ["ig_queue/*.json"]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -16,6 +15,7 @@ concurrency:
 
 jobs:
   publish:
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
