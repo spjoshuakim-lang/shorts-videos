@@ -1,0 +1,8 @@
+{
+ "voice": "ko-KR-HyunsuMultilingualNeural",
+ "rate": "-12%",
+ "pitch": "-12Hz",
+ "lines": {
+  "d1": "죄송합니다. 신호가 좀 걸려서요."
+ }
+}
