@@ -7,12 +7,13 @@ _d=os.path.dirname(os.path.abspath(__file__))
 def _wav(k):
     w=wave.open(f'{_d}/voice/{k}.wav'); return np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768,w.getframerate()
 # (컷별 대사, 앞 여백, 뒤 여백)
-PLAN=[(['n1'],.7,.35),(['p1'],.35,.35),(['d1'],.5,.6),(['n2'],.35,.45),(['n3'],.35,.6),(['n4'],.5,.75),(['n5'],.5,1.5),(['n6','n7'],.45,.7),(['w1'],.5,.5),(['n8'],.45,1.1),(['n9'],.8,.7),(['n10'],.3,.25),(['p2','n11'],.35,.7),(['n12'],1.0,3.0)]
+PLAN=[(['n1'],.9,.6),(['p1'],.45,.5),(['d1'],.5,.6),(['n2'],.45,.7),(['n3'],.4,.9),(['n4'],.5,.75),(['n5'],.5,1.5),(['n6','n7'],.45,.7),(['w1'],.5,.5),(['n8'],.45,1.1),(['n9'],.9,1.0),(['n10'],.4,.3),(['p2','n11'],.35,.7),(['n12'],1.0,3.0)]
 TXT={'n1':['밤 11시 막차는','매일 <b>3분씩</b> 늦었습니다'],'p1':['“기사님, 또 3분이에요.”','“대체 뭘<br>기다리시는 거예요?”'],'d1':['“죄송합니다.<br>신호가 좀 걸려서요.”'],
 'n2':['<b>거짓말</b>이었습니다','버스는 늘, 빌딩 앞 정류장에<br>문을 연 채 서 있었으니까요'],'n3':['민원은 쌓였고','기사는 시말서를 썼습니다'],'n4':['그래도 다음 날','또 <b>3분</b>'],
 'n5':['그날 밤, 그 승객이<br>처음으로 창밖을 봤습니다'],'n6':['불 꺼진 빌딩에서','청소 일을 마친 아주머니가<br>절뚝이며 뛰어오고 있었습니다'],'n7':['일이 끝나는 시간은','<b>11시 2분</b>'],
 'w1':['“아이고,<br>오늘도 안 놓쳤네.”','“제가 운이 참 좋아요.”'],'n8':['기사는, 그냥 웃기만 했습니다'],'n9':['봄이 되고','기사는 정년퇴직을 했습니다'],'n10':['새 기사의 첫날','11시 정각,<br>문이 닫히려던 순간'],
 'p2':['“기사님, 잠깐만요.”','“이 버스는 원래,<br><b>3분 늦게</b> 가요.”'],'n11':['가장 크게 화를 내던<br><b>그 승객</b>이었습니다'],'n12':['막차는 오늘도','<b>3분</b> 늦습니다']}
+SPLIT={'p2':[1]}
 CUTS=[0]; V={}; CAPS=[]
 if os.path.exists(f'{_d}/voice/d1.wav') and all(os.path.exists(f'{_d}/voice/{k}.wav') for k in LINES):
     for ks,a,b in PLAN:
@@ -23,9 +24,11 @@ if os.path.exists(f'{_d}/voice/d1.wav') and all(os.path.exists(f'{_d}/voice/{k}.
             for j,z in enumerate(q):
                 if z and st is None: st=j
                 if not z and st is not None:
-                    if st*.02>.3: gaps.append((j-st,j*.02))
+                    if st*.02>.3 and (j-st)*.02>=.1 and j*.02<D-.4: gaps.append((j-st,j*.02))
                     st=None
-            c=TXT[k]; sp=sorted(g[1] for g in sorted(gaps,reverse=True)[:len(c)-1]); sp=[0]+sp; assert len(sp)==len(c),k
+            c=TXT[k]; sp=[gaps[j][1] for j in SPLIT[k]] if k in SPLIT else sorted(g[1] for g in sorted(gaps,reverse=True)[:len(c)-1]); sp=[0]+sp
+            if len(sp)!=len(c):
+                import re; w=[len(re.sub('<.*?>','',h)) for h in c]; sp=[D*sum(w[:j])/sum(w) for j in range(len(c))]; print('쉼 부족→비례',k)
             sp.append(D+(.35 if i<len(ks)-1 or b<.6 else .55))
             for j,h in enumerate(c): CAPS.append((V[k]+sp[j],V[k]+sp[j+1]-(.05 if j<len(c)-1 else 0),h,'say' if LINES[k][0]!='narr' else 'n'))
             t+=D+(.4 if i<len(ks)-1 else b)

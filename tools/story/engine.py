@@ -10,7 +10,7 @@ usage (저장소 루트에서): python3 tools/story/engine.py EP_DIR 명령
 
 EP_DIR/ep.py 가 정의할 것 (tools/story/example/ep.py 참고):
   CUTS=[0, .., 끝초]            컷 경계. 컷 번호는 1부터
-  VOICES={역할:('ko-KR-Chirp3-HD-이름',속도 0.92~1.05,None)} (tools/tts_google.py, 기본) 또는 (edge voice,'-4%','+0Hz')  LINES={key:(역할,문장)}  V={key:시작초}
+  VOICES={역할:('ko-KR-Chirp3-HD-이름',속도 0.92~1.05,None)} (tools/tts_google.py, 기본) 또는 (edge voice,'-4%','+0Hz')  LINES={key:(역할,문장[,이 줄만의 속도])}  V={key:시작초}
   CAPS=[(시작,끝,HTML,'n|say|big|foot')]   <b>강조</b>, <br>
   FADES=(컷,..) 부드럽게 넘어갈 컷   LAYERS={'컷_이름':svg}   (좌표 1080x1920, 배경은 -80..1160 x -140..2060)
   scene(E,c,t,l,u) -> 이미지      E.new/put/M/flakes/dust/steam/wipe/blink/talking/ease/out/grade 사용
@@ -128,12 +128,12 @@ def rast(pre):
             g.screenshot(path=f'{OUT}/L/cap{i}.png',omit_background=True)
 def tts():
     os.makedirs(OUT+'/voice',exist_ok=True)
-    g={k:{'text':x,'voice':EP.VOICES[r][0],'speed':EP.VOICES[r][1]} for k,(r,x) in EP.LINES.items() if 'Chirp3-HD' in EP.VOICES[r][0] and not os.path.exists(f'{OUT}/voice/{k}.wav')}
+    g={k:{'text':x,'voice':EP.VOICES[r][0],'speed':(sp or [EP.VOICES[r][1]])[0]} for k,(r,x,*sp) in EP.LINES.items() if 'Chirp3-HD' in EP.VOICES[r][0] and not os.path.exists(f'{OUT}/voice/{k}.wav')}
     if g:
         f=tempfile.mktemp('.json'); json.dump({'lines':g},open(f,'w'),ensure_ascii=False); run('python3','tools/tts_google.py',f,OUT+'/voice',cwd=ROOT)
     for role,(v,rate,pitch) in EP.VOICES.items():
         if 'Chirp3-HD' in v: continue
-        d={k:x for k,(r,x) in EP.LINES.items() if r==role and not os.path.exists(f'{OUT}/voice/{k}.wav')}
+        d={k:x for k,(r,x,*_) in EP.LINES.items() if r==role and not os.path.exists(f'{OUT}/voice/{k}.wav')}
         if not d: continue
         f=tempfile.mktemp('.json'); json.dump({'voice':d},open(f,'w'),ensure_ascii=False)
         run('python3','tools/tts_cloud.py',f,OUT+'/voice',v,rate,pitch,cwd=ROOT)

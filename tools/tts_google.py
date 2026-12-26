@@ -17,6 +17,15 @@ def git(d, *a, check=True, text=True):
     if check and r.returncode: sys.exit(f"git {a[0]} 실패: {(r.stderr if text else r.stderr.decode())[-300:]}")
     return r
 
+def trim(p):
+    """앞뒤 숨소리 구간을 정리해 자막과 입 모양이 맞게 함"""
+    import numpy as np, soundfile as sf
+    x, s = sf.read(p); n = int(.02 * s); e = [np.sqrt((x[i:i + n] ** 2).mean()) for i in range(0, len(x) - n, n)]
+    on = [i for i, v in enumerate(e) if v > .012]
+    if not on: return
+    a, b = max(0, on[0] * n - int(.07 * s)), min(len(x), (on[-1] + 1) * n + int(.16 * s)); y = x[a:b].copy()
+    f = int(.02 * s); y[:f] *= np.linspace(0, 1, f); y[-f * 3:] *= np.linspace(1, 0, f * 3); sf.write(p, y, s)
+
 def main():
     spec = json.load(open(sys.argv[1], encoding="utf-8")); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
     ref = f"+refs/heads/{B}:refs/remotes/origin/{B}"
@@ -37,6 +46,7 @@ def main():
             mp3 = git(BDS, "show", f"origin/{B}:out/{job}/{k}.mp3", text=False).stdout
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "pipe:0", "-af", "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse,adelay=60,apad=pad_dur=0.12",
                             "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", f"{out}/{k}.wav"], input=mp3, check=True)
+            trim(f"{out}/{k}.wav")
         print("DONE", len(spec["lines"]))
     finally:
         git(BDS, "worktree", "remove", "--force", wt, check=False)
