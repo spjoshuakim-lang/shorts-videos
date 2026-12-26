@@ -24,8 +24,10 @@ jobs:
           fetch-depth: 1
           lfs: false
       - name: Install edge-tts
-        run: pip install -q edge-tts
+        run: pip install -q edge-tts google-auth requests
       - name: Synthesize
+        env:
+          GOOGLE_TTS_SA_JSON: ${{ secrets.GOOGLE_TTS_SA_JSON }}
         run: python3 .github/tts/make_tts.py
       - name: Commit
         run: |

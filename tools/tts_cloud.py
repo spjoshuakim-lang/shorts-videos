@@ -4,6 +4,7 @@ usage: python3 tools/tts_cloud.py SPEC.json VOICE_DIR [VOICE] [RATE] [PITCH]   (
   - reads spec["voice"] = {v1: [text, asr_ref], ...} (or {v1: "text"}) and writes VOICE_DIR/<key>.wav (24 kHz mono PCM16)
   - VOICE default ko-KR-SunHiNeural (여성, 또렷). 남성: ko-KR-InJoonNeural / ko-KR-HyunsuMultilingualNeural. RATE default +8%
   - This voice reads digits, %, English names correctly ("5,241.55", "SK하이닉스", "FOMC") — no need to spell numbers in Hangul.
+- Google Chirp 3 HD: VOICE "ko-KR-Chirp3-HD-<Aoede|Sulafat|Charon|Algenib|...>" (PITCH 무시, 무료 한도 안에서만). 실패 "no_google_key" = Secret 미등록
 How: pushes tts_queue/<job>.json to the videos branch -> .github/workflows/tts.yml makes tts_out/<job>/*.mp3 (~1 min)
 -> this script polls, converts to wav, then rebases the local branch onto origin/videos (autostash).
 Exit code != 0 on any failure (timeout 9 min) -> fall back to tools/tts_best.py (offline voice).
