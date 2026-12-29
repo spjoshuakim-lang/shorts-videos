@@ -16,7 +16,9 @@ EP_DIR/ep.py 가 정의할 것 (tools/story/example/ep.py 참고):
   scene(E,c,t,l,u) -> 이미지      E.new/put/M/flakes/dust/steam/wipe/blink/talking/ease/out/grade 사용
   sound(A)                        A.add/piano/pad/chime/beep/coin/noise/wind + A.bgm/A.fx, A.bgm_env, A.silence
 그림 부품은 art.py: man_*, alba_*(20대 여성), boy, grandma_head, youngman_head, recolor, dosirak, milk, coin, cup, shelves, interior, counter, store, night, ground, receipt 등.
-새 이야기마다 인물·장소·소품을 바꾸고, 없는 것은 ep.py 안에 SVG 로 새로 그린다."""
+새 이야기마다 인물·장소·소품을 바꾸고, 없는 것은 ep.py 안에 SVG 로 새로 그린다.
+★ 이야기 4편이 모이면 가로 롱폼(감동 사연 모음, WIDE.md)으로 다시 쓰므로: 배경 층(_bg)은 x -620~1700 까지 넓게 그려 두고(세로 화면에는 가운데만 보임),
+  저장할 때 이름_ep/ 에 ep.py·draw.py·lines.py 와 함께 voice/*.wav 도 넣는다(가로판에서 같은 음성·같은 시간표를 그대로 씀)."""
 import cv2,numpy as np,sys,subprocess,os,math,importlib.util,json,tempfile,soundfile as sf
 cv2.setNumThreads(1)
 FPS=30; W,H=1080,1920

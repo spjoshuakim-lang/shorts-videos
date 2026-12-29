@@ -1,7 +1,8 @@
-import sys,importlib.util,random,math; sys.path.insert(0,'/home/claude/shorts-videos/tools/story')
+import sys,os,importlib.util,random,math; sys.path.insert(0,'/home/claude/shorts-videos/tools/story')
 from art import *
+WORK=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def mod(n):
-    sys.path.insert(0,f'/home/claude/long/{n}'); s=importlib.util.spec_from_file_location('d_'+n,f'/home/claude/long/{n}/draw.py'); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+    sys.path.insert(0,f'{WORK}/{n}'); s=importlib.util.spec_from_file_location('d_'+n,f'{WORK}/{n}/draw.py'); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 D1,D2,D3,D4=[mod(n) for n in ('s1','s2','s3','s4')]
 SERIF='font-family="Noto Serif CJK KR" font-weight="900"'; SANS='font-family="Noto Sans CJK KR" font-weight="700"'
 WX=[-325,135,595,1055]; WY=210; WW,WH=380,440      # 네 창문 (화면 왼쪽 끝 = -420)

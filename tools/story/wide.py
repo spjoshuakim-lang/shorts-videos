@@ -1,7 +1,7 @@
 """감동 사연 모음(가로 1920x1080) 엔진: 세로 쇼츠의 ep.py(그림·장면·소리)를 가로 화면으로 다시 그림. 유료 서비스 없음.
 usage: python3 tools/story/wide.py EP_DIR 명령
   rast [컷번호..]        EP.LAYERS(SVG) → EP_DIR/W/*.png (가로로 넓힌 원판), 자막 PNG
-  still 초 초 ..         EP_DIR/st.jpg (3열 바둑판)
+  still 초 초 ..|all     EP_DIR/st.jpg (3열 바둑판, all = 컷마다 한 장)
   part 시작 끝 out.mp4   프레임 구간 렌더(중간 파일, 소리 없음)
 소리는 세로판과 같이 tools/story/audio.py EP_DIR → mix.wav, 음성 길이는 engine.py EP_DIR dur
 ep.py 에 더 정의할 것
@@ -128,7 +128,11 @@ if __name__=='__main__':
     c,a=sys.argv[2],sys.argv[3:]
     if c=='rast': rast(a)
     elif c=='still':
-        f=[cv2.resize(frame(int(float(t)*30)),(800,450),interpolation=cv2.INTER_AREA) for t in a]; f+=[np.zeros_like(f[0])]*(-len(f)%3); cv2.imwrite(OUT+'/st.jpg',np.vstack([np.hstack(f[i:i+3]) for i in range(0,len(f),3)]))
+        if a==['all']: a=[EP.CUTS[i]+(EP.CUTS[i+1]-EP.CUTS[i])*.55 for i in range(len(EP.CUTS)-1)]
+        def tile(t): # 한 컷이 오류여도 나머지 컷은 보이게
+            try: return cv2.resize(frame(int(float(t)*30)),(800,450),interpolation=cv2.INTER_AREA)
+            except Exception as e: c=max(j for j in range(1,len(EP.CUTS)) if EP.CUTS[j-1]<=float(t)); print(f'컷 {c} ({float(t):.1f}초) 오류: {type(e).__name__} {str(e)[:160]}',flush=True); q=np.zeros((450,800,3),np.uint8); cv2.putText(q,f'cut {c} ERROR',(200,240),0,2,(80,80,255),4); return q
+        f=[tile(t) for t in a]; f+=[np.zeros_like(f[0])]*(-len(f)%3); cv2.imwrite(OUT+'/st.jpg',np.vstack([np.hstack(f[i:i+3]) for i in range(0,len(f),3)]))
     elif c=='part':
         p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-preset','veryfast','-crf','15','-pix_fmt','yuv420p','-threads','1',a[2]],stdin=subprocess.PIPE)
         for i in range(int(a[0]),int(a[1])): p.stdin.write(cv2.cvtColor(frame(i),cv2.COLOR_BGR2RGB).tobytes())

@@ -17,9 +17,9 @@
 - 음성: `tools/tts_cloud.py` + `.github/workflows/tts.yml` (edge-tts, ko-KR-SunHiNeural 등)
 
 ## 롱폼 '감동 사연 모음' (가로 16:9, 2026-12-29부터)
-- `tools/story/wide.py EP_DIR rast|still|part` — 세로 감동 쇼츠의 ep.py·draw.py 를 가로 1920×1080 으로 다시 그리는 엔진(상단 설명 참고)
-- 예시: `longform/20261229_story_collection1_src/` (host = 여는 화면·제목 화면·끝 화면, s1~s4 = 사연, render_all.py → assemble.py → 2단계 인코딩, 100MB 미만). 작업 폴더는 `/home/claude/long`
-- 업로드: `tools/yt_publish.py longform/이름.mp4 longform/이름_thumb.jpg longform/이름_yt.json 이름 [--publish]`
+- 새 감동 쇼츠 4편이 모이면 가로 화면으로 다시 그려 한 편으로 묶어 올림. 만드는 법: `tools/story/WIDE.md`
+- `tools/story/collect.py` — 새 이야기 세기·복사·음성·렌더·인코딩·썸네일·기록 / `tools/story/wide.py` — 가로 엔진
+- 어떤 이야기를 이미 묶었는지: `longform/story_collections.json`. 예시 원본: `longform/20261229_story_collection1_src/`
 
 ## 인스타그램 릴스 (2026-12-26부터 공용 워크플로)
 - 규칙: 비공개 저장소 beauty-daily-shorts 의 CLAUDE_REELS.md. 게시: Shared Instagram Reel 워크플로
