@@ -16,6 +16,11 @@
 - 예시: `tools/longform/example_spec_lo.json`
 - 음성: `tools/tts_cloud.py` + `.github/workflows/tts.yml` (edge-tts, ko-KR-SunHiNeural 등)
 
+## 롱폼 '감동 사연 모음' (가로 16:9, 2026-12-29부터)
+- `tools/story/wide.py EP_DIR rast|still|part` — 세로 감동 쇼츠의 ep.py·draw.py 를 가로 1920×1080 으로 다시 그리는 엔진(상단 설명 참고)
+- 예시: `longform/20261229_story_collection1_src/` (host = 여는 화면·제목 화면·끝 화면, s1~s4 = 사연, render_all.py → assemble.py → 2단계 인코딩, 100MB 미만). 작업 폴더는 `/home/claude/long`
+- 업로드: `tools/yt_publish.py longform/이름.mp4 longform/이름_thumb.jpg longform/이름_yt.json 이름 [--publish]`
+
 ## 인스타그램 릴스 (2026-12-26부터 공용 워크플로)
 - 규칙: 비공개 저장소 beauty-daily-shorts 의 CLAUDE_REELS.md. 게시: Shared Instagram Reel 워크플로
 - `tools/ig_publish.py BODY.mp4 COVER.jpg CAPTION.txt NAME` = 검사만, 승인된 영상만 끝에 `--publish`. 기록은 `reels_shared/NAME.json`
